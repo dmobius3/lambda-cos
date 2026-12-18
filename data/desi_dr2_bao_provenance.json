@@ -1,0 +1,125 @@
+{
+ "what": "provenance of data/desi_dr2_bao.csv and data/desi_dr2_bao_cov.npy",
+ "source": {
+  "repository": "https://github.com/CobayaSampler/bao_data",
+  "path": "desi_bao_dr2",
+  "commit": "b7b8a36e9bccb063081f811f323cada21ab5fbdd",
+  "files": {
+   "desi_gaussian_bao_ALL_GCcomb_mean.txt": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+   "desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
+  }
+ },
+ "generator": {
+  "script": "scripts/make_desi_dr2_bao.py",
+  "sha256": "94f2efbc5a1b0a16ba2ebee3488ec26b22bfc93f0a701cce08f08a4d5a34ee15"
+ },
+ "order": [
+  [
+   "BGS",
+   0.295,
+   "DV"
+  ],
+  [
+   "LRG1",
+   0.51,
+   "DM"
+  ],
+  [
+   "LRG1",
+   0.51,
+   "DH"
+  ],
+  [
+   "LRG2",
+   0.706,
+   "DM"
+  ],
+  [
+   "LRG2",
+   0.706,
+   "DH"
+  ],
+  [
+   "LRG3+ELG1",
+   0.934,
+   "DM"
+  ],
+  [
+   "LRG3+ELG1",
+   0.934,
+   "DH"
+  ],
+  [
+   "ELG2",
+   1.321,
+   "DM"
+  ],
+  [
+   "ELG2",
+   1.321,
+   "DH"
+  ],
+  [
+   "QSO",
+   1.484,
+   "DM"
+  ],
+  [
+   "QSO",
+   1.484,
+   "DH"
+  ],
+  [
+   "LyA",
+   2.33,
+   "DM"
+  ],
+  [
+   "LyA",
+   2.33,
+   "DH"
+  ]
+ ],
+ "source_rows_by_order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  12,
+  11
+ ],
+ "outputs_sha256": {
+  "desi_dr2_bao.csv": "35b4e621ccc2f42f863168981620a51df599dcd416a12249316592fa891d5307",
+  "desi_dr2_bao_cov.npy": "8e19d10465fbfeac8fddd93c747bddfe08933a1d54905d87b398a0ffc53d590c"
+ },
+ "table4_v3_cross_check": {
+  "agree_at_three_places": 12,
+  "exception": [
+   "LyA",
+   "DM"
+  ],
+  "table_error_over_likelihood_error": {
+   "BGS DV": 0.9856,
+   "LRG1 DM": 0.9919,
+   "LRG1 DH": 0.991,
+   "LRG2 DM": 0.9837,
+   "LRG2 DH": 0.9884,
+   "LRG3+ELG1 DM": 0.9395,
+   "LRG3+ELG1 DH": 0.96,
+   "ELG2 DM": 0.9798,
+   "ELG2 DH": 0.9842,
+   "QSO DM": 0.9953,
+   "QSO DH": 0.9961,
+   "LyA DM": 0.9987,
+   "LyA DH": 0.9994
+  }
+ },
+ "replaces": "the files added in b54c813 (2026-04-26): Table 4 v3 values and errors, correlations from no DESI source"
+}
