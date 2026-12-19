@@ -7,8 +7,10 @@ Compressed CMB priors (Planck 2018):
     Treated as independent Gaussians.
 
 R   = sqrt(Ω_m) * ∫₀^z* dz/E(z),                    z* = 1090
-l_A ≈ π * c / (H0 r_d) * ∫₀^z* dz/E(z),             treating r_d ≈ r_s(z*)
-                                                    (sub-percent for standard cosmology)
+l_A = π * c / (H0 r_s(z*)) * ∫₀^z* dz/E(z),        r_s(z*) = r_d / (r_drag / r*)
+    r_drag / r* = 147.05 / 144.39 Mpc: Planck 2018 VI, Table 2, base ΛCDM, TT,TE,EE+lowE, the likelihood
+    the R and l_A priors come from (Chen, Huang & Wang 2019, JCAP 02, 028). A fixed ΛCDM ratio,
+    so the CMB test is conditional on it.
 Radiation Ω_r = 9.15e-5 is included in E(z) for the high-z integral.
 
 Run:
@@ -46,6 +48,7 @@ print(f"ΛCDM+CMB: non_flat={non_flat}, output prefix = {out_prefix}")
 R_obs, R_err = 1.7502, 0.0046
 lA_obs, lA_err = 301.47, 0.09
 z_star = 1090.0
+R_DRAG_OVER_R_STAR = 147.05 / 144.39   # r_drag / r*, Planck 2018 VI Table 2, TT,TE,EE+lowE
 Omega_r = 9.15e-5
 c = 299792.458
 
@@ -97,7 +100,7 @@ def cmb_chi2(Om, OL, H0rd):
     I = cumulative_trapezoid(1/Ez, zgrid_high, initial=0)
     int_to_zstar = float(I[-1])
     R_model = np.sqrt(Om) * int_to_zstar
-    lA_model = np.pi * c / H0rd * int_to_zstar
+    lA_model = np.pi * c / (H0rd / R_DRAG_OVER_R_STAR) * int_to_zstar   # H0 r_s(z*) = H0 r_d / (r_drag / r*)
     return float(((R_model - R_obs)/R_err)**2 + ((lA_model - lA_obs)/lA_err)**2)
 
 def chi2_split(theta):
