@@ -16,6 +16,7 @@ This folder is a corrected-input record: the registered instrument, run on the c
   - `scripts/diagnose_clock_asymmetry.py` L60: `LCDM_CHI2_MIN = 1772.456` → `LCDM_CHI2_MIN = 1772.865`
 - **Gate anchors.** The gates read `tables/clock_exponent_appendix_A_fits.csv`. Its Δχ² column held A 239.24, B 2118.79, C 7938.14, D 0.32, the values this repository's table carries.
 - **Seeds.** Each job seeded numpy's global random state first: gates 20261248, tier 1 20261249, tier 2 20261250, audit 20261251, Ω_Λ scan 20261242, split 20261244.
+- **Tier 2.** One walker (25) starts at ε = −1.159 and stays where the tier-1 profile's Δχ² exceeds 100 until step 1678 (672 post-burn samples), then joins the rest. `clock_asymmetry_tier2_summary.json`'s 95% interval, [−0.1634, −0.0211], includes it; without it the interval is [−0.1590, −0.0209]. The upper bound, which the registered reading uses, moves by 0.0002 and stays below zero. The registered record's tier-2 chain carries one such walker too (walker 24).
 - `logs/` holds each job's console output.
 
 ## Files

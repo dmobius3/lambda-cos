@@ -120,6 +120,7 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 │   ├── clock_exponent_results.csv             Appendix A summary across all four models
 │   ├── prior_sensitivity.csv                  §V.C reweighted-prior medians and 95% upper limits
 │   ├── bayes_factor.csv                       §V.E B_01 across bandwidths for stability
+│   ├── bayes_factor_seeds.csv                 §V.E five seeds of the baseline fit: s₀ median, 95% UL, B_01 (bandwidth mean)
 │   ├── template_bias.csv, template_bias.{png,pdf}     §IV.B fits and Fig. 1
 │   ├── threshold_scan.csv, threshold_scan.{png,pdf}   §IV.C scan and Fig. 2
 │   ├── residuals.{png,pdf}                    Fig. 4
@@ -399,7 +400,7 @@ The files under `data/` are formatted derivatives of the public sources above, r
 
 ## Reproducibility notes
 
-- **Random seeding**: `fit_clock_exponents.py` sets `RNG_SEED = 12345`, which pins the walker initialization only; the `emcee` chain evolution itself is not seeded. The other MCMC scripts (`fit_lcdm.py`, `fit_lcos.py`, `fit_wcdm.py`) initialize walkers from `np.random.randn` without an explicit seed. In all cases run-to-run variations are within the posterior thickness and do not change the reported summary values; for boundary-saturated fits (e.g. clock-exponent models B and D) the best-fit s₀ in the flat-likelihood region near the prior floor can vary between runs, while χ² and Δχ² reproduce to ~0.001.
+- **Random seeding**: `fit_clock_exponents.py` sets `RNG_SEED = 12345`, which pins the walker initialization only; the `emcee` chain evolution itself is not seeded. The other MCMC scripts (`fit_lcdm.py`, `fit_lcos.py`, `fit_wcdm.py`) initialize walkers from `np.random.randn` without an explicit seed. In all cases run-to-run variations are within the posterior thickness, but they reach the quoted precision: five seeds of the canonical Λcos fit give an s₀ median of 0.066 ± 0.001, a 95% upper limit of 0.170 ± 0.001 and B₀₁ of 7.9 ± 0.2 (mean ± sample sd; `results/bayes_factor_seeds.csv`), and the reported values are the first run's. For boundary-saturated fits (e.g. clock-exponent models B and D) the best-fit s₀ in the flat-likelihood region near the prior floor can vary between runs, while χ² and Δχ² reproduce to ~0.001.
 - **MCMC configuration**: 32 walkers, 5000 steps, 1000 burn-in across all fit scripts.
 - **Numerical accuracy**: distance integrals use SciPy's `cumulative_trapezoid` on a 4000-point grid in z ∈ [0, 2.5] (or up to z\_max ≈ 2.4 from the BAO range). For the clock-exponent run the grid extends to 1.002 × max(z\_data).
 - **Working directory**: scripts are run from the `scripts/` subdirectory; paths resolve via `../data/` and `../results/`.

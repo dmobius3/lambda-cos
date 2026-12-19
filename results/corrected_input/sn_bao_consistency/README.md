@@ -5,7 +5,7 @@ This folder is a corrected-input record: the registered instrument, run on the c
 ## The registered run
 
 - `scripts/sn_bao_consistency.py` with `scripts/sn_bao_generator.py`; results commit `00fcf21` (2026-11-18), “Single results commit: the SN-BAO consistency run, executed from e3ef4e5”.
-- Registered in MIT's `files/framework/files/working/files/sn-bao-consistency.md`.
+- Registered in MIT's `files/framework/files/working/files/sn-bao-consistency.md` at `b6f15db4`.
 
 ## This run
 
