@@ -41,6 +41,8 @@ used purely as a diagnostic for how much of the DESI-era preference for dynamica
 
 On the full Pantheon+ + DESI DR2 BAO vector the deformation prefers $\gamma < 3$ at $\Delta\chi^2 \approx -8.75$. The standard $z > 0.01$ cosmology cut (removing 111 low-$z$ SNe on the usual peculiar-velocity/calibration grounds) reduces this to $\Delta\chi^2 \approx -2.97$, and a $z > 0.1$ stress cut to $-1.89$; a Savage-Dickey comparison favors ΛCDM under both a narrow and a wide prior on $\gamma$. Conclusion: the large apparent preference is substantially a property of the very-low-redshift supernova sample, not evidence for this or any nonstandard late-time expansion history. The note is offered as a small independent data point for the low-redshift supernova-systematics discussion, not as a candidate cosmology.
 
+**Note (2026-12-19).** The DESI DR2 BAO files used above were replaced by DESI's released DR2 Gaussian likelihood (`data/desi_dr2_bao_provenance.json`). The γ gate's instrument, rerun on the corrected files, gives Δχ² ≈ −9.36 on the full vector, −3.21 under the z > 0.01 cut and −2.04 under the z > 0.1 cut. The Savage-Dickey comparison still favors ΛCDM under both priors, and each gate's pass or fail is unchanged. The registered result above stands as registered; the corrected-input record is in [`results/corrected_input/gamma_gate/`](results/corrected_input/gamma_gate/).
+
 Supporting analysis: [`scripts/gamma_gate.py`](scripts/gamma_gate.py), [`scripts/diagnose_clock_asymmetry.py`](scripts/diagnose_clock_asymmetry.py), [`scripts/fit_clock_asymmetry.py`](scripts/fit_clock_asymmetry.py), [`scripts/lcos_z001_robustness.py`](scripts/lcos_z001_robustness.py), with outputs under `results/gamma_gate_*` and `results/clock_asymmetry_*`. The note is not yet separately archived with its own DOI; its data-availability statement points to this repository and to the Zenodo deposit of the pipeline above (design commit `343c9d8`, results commit `69c4604`).
 
 ---
@@ -77,10 +79,13 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 ├── data/
 │   ├── pantheon_plus.csv                      Pantheon+ SNe Ia magnitudes
 │   ├── pantheon_plus_cov.npy                  1701 × 1701 statistical + systematic covariance
-│   ├── desi_dr2_bao.csv                       DESI DR2 BAO observables
-│   ├── desi_dr2_bao_cov.npy                   Inter-observable covariance for the 13 BAO points
+│   ├── desi_dr2_bao.csv                       DESI DR2 BAO observables, from DESI's released Gaussian likelihood at full precision
+│   ├── desi_dr2_bao_cov.npy                   Their covariance, from the same likelihood (no correlation between redshift bins)
+│   ├── desi_dr2_bao_provenance.json           Source repository, commit and SHA-256 of the two files above
+│   ├── desi_dr2_bao_source/                   DESI's released DR2 likelihood files (CobayaSampler/bao_data), as fetched
 │   └── desi_dr1_fs_fsigma8.csv                DESI DR1 ShapeFit+BAO compressed fσ_s8 amplitudes at 6 tracer effective redshifts (§VI.C)
 ├── scripts/
+│   ├── make_desi_dr2_bao.py                   Writes the two DESI DR2 BAO data files from desi_dr2_bao_source/
 │   ├── fit_lcdm.py                            Flat ΛCDM MCMC fit (§V.B)
 │   ├── fit_lcos.py                            Λcos MCMC fit; --omega_lambda VALUE (default 0.685, §V.B)
 │   ├── fit_wcdm.py                            wCDM MCMC fit (§V.G)
@@ -94,7 +99,7 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 │   ├── threshold_scan.py                      CPL threshold scan + Fig. 2 (§IV.C)
 │   ├── make_plots.py                          Λcos corner (Fig. 3) and residuals (Fig. 4)
 │   ├── growth.py                              Linear-growth ODE solver for arbitrary E(z); validates against textbook Ω_m(z)^0.55 (§VI.C)
-│   ├── compute_rsd_chi2.py                    χ²_RSD comparison vs DESI DR1 FS at the SN+BAO best fit (§VI.C)
+│   ├── compute_rsd_chi2.py                    χ²_RSD comparison vs DESI DR1 FS at the Λcos posterior median and 95% upper limit (§VI.C)
 │   ├── make_growth_figures.py                 Fig. 5 (fσ_8 trajectories + DR1 FS data) and Fig. 6 (Ω_m(z) diagnostic) (§VI.C)
 │   ├── _summary.py                            Shared harmonized summary-JSON schema helper
 │   ├── lcos_z001_robustness.py                Paper 1 robustness under the z>0.01 cut (apples-to-apples s0 UL)
@@ -119,14 +124,15 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 │   ├── threshold_scan.csv, threshold_scan.{png,pdf}   §IV.C scan and Fig. 2
 │   ├── residuals.{png,pdf}                    Fig. 4
 │   ├── growth_LCDM_Om0p315.csv                §VI.C growth trajectory at Ω_m = 0.315
-│   ├── growth_Lcos_s00p076.csv                §VI.C growth trajectory at the Λcos posterior median
-│   ├── growth_Lcos_s00p185.csv                §VI.C growth trajectory at the 95% upper limit
+│   ├── growth_Lcos_s00p067.csv                §VI.C growth trajectory at the Λcos posterior median
+│   ├── growth_Lcos_s00p171.csv                §VI.C growth trajectory at the 95% upper limit
 │   ├── rsd_chi2.csv, rsd_residuals.csv        §VI.C χ²_RSD summary and per-tracer pulls
 │   ├── fig5_fsigma8.{png,pdf}                 Fig. 5 (fσ_8 + DR1 FS data)
 │   ├── fig6_omegam_z.{png,pdf}                Fig. 6 (Ω_m(z) diagnostic)
 │   ├── lcos_z001_robustness.{json,log}, lcos_z001_s0_profile.csv, lcos_all_s0_profile.csv   Paper 1 z>0.01 robustness
 │   ├── clock_asymmetry_*.{json,csv,log,npy}   ε-fit tiers, gates, and post-run diagnostics (audit, Ω_Λ-free scan, SN/BAO split)
-│   └── gamma_gate_*.{json,csv,log}            γ-CDM gate: fits, evidence (primary/robust priors), threshold-scan splits
+│   ├── gamma_gate_*.{json,csv,log}            γ-CDM gate: fits, evidence (primary/robust priors), threshold-scan splits
+│   └── corrected_input/<test>/                The four registered tests rerun on the corrected DESI DR2 BAO files, beside their registered records; not re-grades
 ├── tables/
 │   ├── clock_exponent_appendix_A_fits.csv     Curated Appendix A reference values
 │   └── omega_lambda_scan.csv                  Aggregated §V.D Ω_Λ sensitivity table
@@ -207,21 +213,21 @@ python fit_wcdm.py
 Reference summary values from the deposited posteriors:
 
 ```
-Λcos:    s0 median ≈ 0.076  (68% CI: 0.023, 0.143)
-         s0 95% UL ≈ 0.185  (flat prior)
-         H0 r_d    ≈ 10008  km/s
+Λcos:    s0 median ≈ 0.067  (68% CI: 0.021, 0.130)
+         s0 95% UL ≈ 0.171  (flat prior)
+         H0 r_d    ≈ 10005  km/s
          M_B       ≈ -19.353
-         tau_max   ≈ 46.9
-ΛCDM:    Ω_m       ≈ 0.312  (68% CI: 0.304, 0.321)
-         H0 r_d    ≈ 10043  km/s
+         tau_max   ≈ 47.1
+ΛCDM:    Ω_m       ≈ 0.311  (68% CI: 0.303, 0.319)
+         H0 r_d    ≈ 10050  km/s
          M_B       ≈ -19.355
-         tau_max   ≈ 35.9
+         tau_max   ≈ 39.5
 wCDM:    Ω_m       ≈ 0.297
-         w         ≈ -0.855  (68% CI: -0.89, -0.82)
-         Δχ²       ≈ -13.05 vs flat ΛCDM
-         ΔAIC      ≈ -11.05
-         ΔBIC      ≈  -5.61
-         tau_max   ≈ 47.4
+         w         ≈ -0.854  (68% CI: -0.89, -0.82)
+         Δχ²       ≈ -13.62 vs flat ΛCDM
+         ΔAIC      ≈ -11.62
+         ΔBIC      ≈  -6.17
+         tau_max   ≈ 52.3
 ```
 
 ---
@@ -282,7 +288,7 @@ Models A (n = 0), B (n = −1), C (n = +1), D (n = −1/2) are fit with the same
 - `clock_exponent_{A,B,C,D}_postburn.csv` — post-burn samples
 - `clock_exponent_results.csv` — summary with one row per model: best-fit parameters, χ² split (SN, BAO, total), Δχ² vs ΛCDM, acceptance fraction
 
-The curated paper-facing values are also deposited at `tables/clock_exponent_appendix_A_fits.csv`.
+The curated paper-facing values are also deposited at `tables/clock_exponent_appendix_A_fits.csv`. Its Δχ² column keeps the header `Delta_chi2_vs_LCDM_1772p456`, which the registered ε fit reads; the column is measured against the flat ΛCDM minimum on the current BAO input, 1772.865.
 
 ---
 
@@ -345,13 +351,13 @@ python growth.py --validate
 
 # Step 2: compute fσ_8(z) trajectories for ΛCDM and Λcos at two s₀ values
 python growth.py --model LCDM --Om 0.315
-python growth.py --model Lcos --s0 0.076 --OL 0.685
-python growth.py --model Lcos --s0 0.185 --OL 0.685
+python growth.py --model Lcos --s0 0.067 --OL 0.685
+python growth.py --model Lcos --s0 0.171 --OL 0.685
 # -> results/growth_LCDM_Om0p315.csv
-# -> results/growth_Lcos_s00p076.csv  (posterior median)
-# -> results/growth_Lcos_s00p185.csv  (95% upper limit)
+# -> results/growth_Lcos_s00p067.csv  (posterior median)
+# -> results/growth_Lcos_s00p171.csv  (95% upper limit)
 
-# Step 3: χ²_RSD against DESI DR1 FS at the SN+BAO best fit
+# Step 3: χ²_RSD against DESI DR1 FS at the posterior median and the 95% upper limit
 python compute_rsd_chi2.py
 # -> results/rsd_chi2.csv          (per-model χ²_RSD and Δχ²)
 # -> results/rsd_residuals.csv     (per-tracer pulls)
@@ -367,11 +373,11 @@ Reference values:
 ```
 χ²_RSD (6 tracer bins, diagonal-error consistency check):
   ΛCDM (Ω_m = 0.315)                4.64
-  Λcos (s₀ = 0.076, median)         4.68    Δχ² = +0.04
-  Λcos (s₀ = 0.185, 95% UL)         4.90    Δχ² = +0.26
+  Λcos (s₀ = 0.067, median)         4.67    Δχ² = +0.03
+  Λcos (s₀ = 0.171, 95% UL)         4.85    Δχ² = +0.21
 
 Ω_m(z) split at z = 2.3:
-  Λcos – ΛCDM at s₀ = 0.185         −2.9%
+  Λcos – ΛCDM at s₀ = 0.171         −2.5%
 ```
 
 Note on data provenance: DESI DR2 (March 2025) released BAO distances only, not a DR2 full-shape product. The growth comparison therefore uses DR1 FS; the combination of DR2 BAO with DR1 FS follows the collaboration's own precedent (Elbers et al., arXiv:2503.14744; Forero-Sánchez et al., arXiv:2602.18761 for the rigorous joint treatment).
