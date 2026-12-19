@@ -4,14 +4,18 @@
 Compressed CMB priors (Planck 2018):
     R   = 1.7502 ± 0.0046     shift parameter
     l_A = 301.47 ± 0.09       acoustic scale
-    Treated as independent Gaussians.
+    Correlated Gaussians, corr(R, l_A) = 0.46: the R-l_A block of Chen, Huang & Wang's Table 1 covariance, which
+    marginalizes their Ω_b h² prior (these fits carry no Ω_b h²).
 
-R   = sqrt(Ω_m) * ∫₀^z* dz/E(z),                    z* = 1090
-l_A = π * c / (H0 r_s(z*)) * ∫₀^z* dz/E(z),        r_s(z*) = r_d / (r_drag / r*)
+R   = sqrt(Ω_m) * S_k(∫₀^z* dz/E(z)),               z* = 1090
+l_A = π * c / (H0 r_s(z*)) * S_k(∫₀^z* dz/E(z)),   r_s(z*) = r_d / (r_drag / r*)
     r_drag / r* = 147.05 / 144.39 Mpc: Planck 2018 VI, Table 2, base ΛCDM, TT,TE,EE+lowE, the likelihood
     the R and l_A priors come from (Chen, Huang & Wang 2019, JCAP 02, 028). A fixed ΛCDM ratio,
     so the CMB test is conditional on it.
 Radiation Ω_r = 9.15e-5 is included in E(z) for the high-z integral.
+S_k is the transverse comoving distance in units of c/H0: sinh(√Ω_k I)/√Ω_k for Ω_k > 0, sin for Ω_k < 0, and its
+Taylor series near Ω_k = 0, so it is continuous across the flat limit. It applies to the SN, BAO and CMB distances.
+The z* integral runs on 6000 points uniform in ln(1+z).
 
 Run:
     python fit_lcdm_cmb.py             # flat ΛCDM, 3 params (Ω_m, H0rd, MB)
@@ -49,6 +53,8 @@ R_obs, R_err = 1.7502, 0.0046
 lA_obs, lA_err = 301.47, 0.09
 z_star = 1090.0
 R_DRAG_OVER_R_STAR = 147.05 / 144.39   # r_drag / r*, Planck 2018 VI Table 2, TT,TE,EE+lowE
+RHO_R_LA = 0.46   # corr(R, l_A), Chen, Huang & Wang 2019 Table 1, base ΛCDM, TT,TE,EE+lowE
+CMB_ICOV = np.linalg.inv([[R_err**2, RHO_R_LA*R_err*lA_err], [RHO_R_LA*R_err*lA_err, lA_err**2]])
 Omega_r = 9.15e-5
 c = 299792.458
 
@@ -62,7 +68,18 @@ Cbao = np.load(data_dir+"desi_dr2_bao_cov.npy")
 Cbao_inv = np.linalg.inv(Cbao)
 
 zgrid_low = np.linspace(0, 2.5, 4000)
-zgrid_high = np.linspace(0, z_star, 6000)
+x_high = np.linspace(0, np.log1p(z_star), 6000)   # uniform in ln(1+z)
+zgrid_high = np.expm1(x_high)
+
+def transverse(I, Ok):
+    """Transverse comoving distance in units of c/H0 from the line-of-sight integral I: sinh(√Ω_k I)/√Ω_k for Ω_k > 0,
+    sin for Ω_k < 0. Near Ω_k = 0 its Taylor series, so it is continuous across the flat limit."""
+    I = np.asarray(I, dtype=float)
+    x2 = Ok * I**2
+    if np.max(np.abs(x2)) < 1e-4:
+        return I * (1 + x2/6 + x2**2/120 + x2**3/5040)
+    s = np.sqrt(abs(Ok))
+    return np.sinh(s*I)/s if Ok > 0 else np.sin(s*I)/s
 
 def E_lcdm(z, Om, OL):
     """ΛCDM (possibly non-flat) with radiation; Ω_k = 1 - Ω_m - Ω_Λ - Ω_r."""
@@ -72,14 +89,14 @@ def E_lcdm(z, Om, OL):
 def sn_chi2(Om, OL, MB):
     Ez = E_lcdm(zgrid_low, Om, OL)
     I = cumulative_trapezoid(1/Ez, zgrid_low, initial=0)
-    mu = 5*np.log10((1+z_sn)*(c/70)*np.interp(z_sn, zgrid_low, I)) + 25
+    mu = 5*np.log10((1+z_sn)*(c/70)*transverse(np.interp(z_sn, zgrid_low, I), 1 - Om - OL - Omega_r)) + 25
     d = m - MB - mu
     return float(d @ cho_solve(cfac, d))
 
 def bao_chi2(Om, OL, H0rd):
     Ez = E_lcdm(zgrid_low, Om, OL)
     I = cumulative_trapezoid(1/Ez, zgrid_low, initial=0)
-    DM = c/H0rd*np.interp(bao.z_eff, zgrid_low, I)
+    DM = c/H0rd*transverse(np.interp(bao.z_eff, zgrid_low, I), 1 - Om - OL - Omega_r)
     DH = c/H0rd/np.interp(bao.z_eff, zgrid_low, Ez)
     pred = []
     i = 0
@@ -97,11 +114,12 @@ def bao_chi2(Om, OL, H0rd):
 
 def cmb_chi2(Om, OL, H0rd):
     Ez = E_lcdm(zgrid_high, Om, OL)
-    I = cumulative_trapezoid(1/Ez, zgrid_high, initial=0)
-    int_to_zstar = float(I[-1])
+    I = cumulative_trapezoid((1+zgrid_high)/Ez, x_high, initial=0)   # dz = (1+z) d ln(1+z)
+    int_to_zstar = float(transverse(I[-1], 1 - Om - OL - Omega_r))
     R_model = np.sqrt(Om) * int_to_zstar
     lA_model = np.pi * c / (H0rd / R_DRAG_OVER_R_STAR) * int_to_zstar   # H0 r_s(z*) = H0 r_d / (r_drag / r*)
-    return float(((R_model - R_obs)/R_err)**2 + ((lA_model - lA_obs)/lA_err)**2)
+    d = np.array([R_model - R_obs, lA_model - lA_obs])
+    return float(d @ CMB_ICOV @ d)
 
 def chi2_split(theta):
     if non_flat:
@@ -123,7 +141,8 @@ def loglike(theta):
         Om, H0rd, MB = theta
         if not (0.05 < Om < 0.6 and 8000 < H0rd < 12000 and -20 < MB < -18):
             return -np.inf
-    return -0.5 * chi2_split(theta)["total"]
+    tot = chi2_split(theta)["total"]
+    return -0.5 * tot if np.isfinite(tot) else -np.inf   # a closed geometry past its antipode has no distance
 
 if non_flat:
     bounds_check = lambda x: 0.05 < x[0] < 0.6 and 0.4 < x[1] < 0.9 and 8000 < x[2] < 12000 and -20 < x[3] < -18
