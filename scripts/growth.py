@@ -16,7 +16,7 @@ perturbation parameters are needed (cf. paper §III, §VII.B).
 Run:
     python growth.py --validate
     python growth.py --model LCDM
-    python growth.py --model Lcos --s0 0.076
+    python growth.py --model Lcos --s0 0.067
 
 Outputs:
     results/growth_<model>.csv  (columns: z, delta, f, fsigma8)
@@ -155,7 +155,7 @@ def main():
                     help="Which model to solve.")
     ap.add_argument("--Om", type=float, default=0.315,
                     help="ΛCDM Ω_m (only used if --model LCDM).")
-    ap.add_argument("--s0", type=float, default=0.076,
+    ap.add_argument("--s0", type=float, default=0.067,
                     help="Λcos s_0 (only used if --model Lcos).")
     ap.add_argument("--OL", type=float, default=0.685,
                     help="Λcos Ω_Λ (only used if --model Lcos).")

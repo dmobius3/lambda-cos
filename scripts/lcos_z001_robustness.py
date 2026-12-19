@@ -7,8 +7,8 @@ Context: the gamma-gate run showed the shipped Pantheon+ file carries
 111 light curves below z = 0.01, and that a separate one-parameter
 deformation's apparent preference was low-redshift driven. Paper 1's
 claim is different in kind: Model D+Lambda is statistically equivalent
-to LCDM (published Delta chi2 = +0.11 with s0 constrained near the
-LCDM limit, s0 < 0.19 at 95% CL under a flat prior). This script asks
+to LCDM (published Delta chi2 = +0.32 with s0 constrained near the
+LCDM limit, s0 < 0.171 at 95% CL under a flat prior). This script asks
 whether that near-null status is stable under the standard cut.
 
 Model (Paper 1's Model D+Lambda, Omega_Lambda = 0.685 fixed):
@@ -52,7 +52,7 @@ H0_SN = 70.0
 OMEGA_LAMBDA = 0.685
 NWALKERS, NSTEPS, BURN, RNG_SEED = 32, 5000, 1000, 12345
 
-PUBLISHED = {"delta_chi2": 0.11, "s0_95UL": 0.19}
+PUBLISHED = {"delta_chi2": 0.32, "s0_95UL": 0.171}
 BARS = {"pass_dchi2": (-2.0, 3.0), "pass_UL": 0.25,
         "note_dchi2_hi": 9.0, "note_UL": 0.45}
 
@@ -144,7 +144,7 @@ def main():
         x, c_lcos = fit(e2_lcos, (0.001, 0.99), sn, [0.01, 0.10, 0.30, 0.50, 0.85])
         out[vname] = {"chi2_LCDM_freeOm": c_lcdm, "chi2_Lcos": c_lcos,
                       "delta_chi2": c_lcos - c_lcdm,
-                      "s0_best": x[0], "H0rd_best": x[1], "M_B_best": x[2]}
+                      "s0_best": x[0], "M_B_best": x[1], "H0rd_best": x[2]}
         print(f"  [{vname}] N_SN={sn.n}  LCDM={c_lcdm:.3f}  Lcos={c_lcos:.3f}  "
               f"dchi2={c_lcos - c_lcdm:+.3f}  s0_best={x[0]:.4f}")
 

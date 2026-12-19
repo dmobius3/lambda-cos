@@ -12,7 +12,7 @@ consistency-diagnostic conclusion at current precision.
 
 ShapeFit's compressed fσ_s8 parameter is, strictly, only equivalent to the
 physical fσ_8(z) at the fiducial cosmology of the compression. For Λcos at
-data-allowed s_0 < 0.19 the deviation from ΛCDM is < 1% per bin, well within
+data-allowed s_0 < 0.171 the deviation from ΛCDM is < 1% per bin, well within
 ShapeFit's nonlinear shape-correction error budget. We compare fσ_8(z) model
 predictions to fσ_s8 measurements directly.
 
@@ -32,8 +32,8 @@ OUT_DIR   = "../results/"
 
 GROWTH_FILES = {
     "ΛCDM (Ω_m=0.315)":         "growth_LCDM_Om0p315.csv",
-    "Λcos (s_0=0.076, median)": "growth_Lcos_s00p076.csv",
-    "Λcos (s_0=0.185, 95% UL)": "growth_Lcos_s00p185.csv",
+    "Λcos (s_0=0.067, median)": "growth_Lcos_s00p067.csv",
+    "Λcos (s_0=0.171, 95% UL)": "growth_Lcos_s00p171.csv",
 }
 
 data = pd.read_csv(DATA_PATH, comment="#")

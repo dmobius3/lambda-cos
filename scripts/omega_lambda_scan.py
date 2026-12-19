@@ -27,7 +27,7 @@ if os.path.exists(LCDM_PATH):
     with open(LCDM_PATH) as f:
         LCDM_chi2_baseline = json.load(f)["chi2"]["total"]
 else:
-    LCDM_chi2_baseline = 1772.456
+    LCDM_chi2_baseline = 1772.865
 
 rows = []
 for OL in OMEGA_VALUES:

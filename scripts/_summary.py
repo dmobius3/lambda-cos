@@ -31,7 +31,7 @@ Notes:
     not the chain argmax itself (so it is a true local minimum of chi2_total).
   - "extras" carries model-specific quantities that don't fit the common
     schema, e.g., {"s0_95UL": 0.181} for Λcos, or
-    {"delta_chi2_vs_LCDM": -13.05, ...} for wCDM.
+    {"delta_chi2_vs_LCDM": -13.62, ...} for wCDM.
   - "chi2.CMB" is null for SN+BAO-only fits, present for CMB-prior fits.
 """
 

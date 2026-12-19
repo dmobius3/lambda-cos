@@ -29,7 +29,7 @@ N_data = 1714  # 1701 SN + 13 BAO
 # with a hardcoded fallback if the file is unreadable or absent.
 import os
 def _lcdm_baseline():
-    HARDCODED = 1772.456
+    HARDCODED = 1772.865
     path = out_dir + "lcdm_summary.json"
     if not os.path.exists(path):
         return HARDCODED
@@ -114,21 +114,8 @@ pd.DataFrame(post, columns=["Om","w","H0rd","MB"]).to_csv(out_dir+"wcdm_post.csv
 
 log_prob_post = sampler.get_log_prob()[burn:].reshape(-1)
 acceptance = float(np.mean(sampler.acceptance_fraction))
-chi2_min_at_argmax = -2 * log_prob_post.max()
 
-# extras: Δχ²/ΔAIC/ΔBIC vs flat ΛCDM (1 extra parameter)
-delta_chi2 = chi2_min_at_argmax - LCDM_chi2_baseline
-delta_AIC = delta_chi2 + 2 * 1  # +2 per extra parameter
-delta_BIC = delta_chi2 + np.log(N_data) * 1
-
-extras = {
-    "delta_chi2_vs_LCDM": float(delta_chi2),
-    "delta_AIC_vs_LCDM": float(delta_AIC),
-    "delta_BIC_vs_LCDM": float(delta_BIC),
-    "LCDM_chi2_baseline": float(LCDM_chi2_baseline),
-}
-
-write_summary(
+summary = write_summary(
     out_path=out_dir+"wcdm_summary.json",
     model_name="wCDM",
     param_names=["Om", "w", "H0rd", "MB"],
@@ -138,8 +125,20 @@ write_summary(
     chi2_func=chi2_split,
     bounds_check=bounds_check,
     acceptance=acceptance,
-    extras=extras,
 )
+
+# extras: Δχ²/ΔAIC/ΔBIC vs flat ΛCDM (1 extra parameter), from the optimized
+# best fit whose chi2.total the summary reports; the baseline is ΛCDM's
+# chi2.total, the same kind of minimum.
+delta_chi2 = summary["chi2"]["total"] - LCDM_chi2_baseline
+summary["extras"] = {
+    "delta_chi2_vs_LCDM": float(delta_chi2),
+    "delta_AIC_vs_LCDM": float(delta_chi2 + 2 * 1),  # +2 per extra parameter
+    "delta_BIC_vs_LCDM": float(delta_chi2 + np.log(N_data) * 1),
+    "LCDM_chi2_baseline": float(LCDM_chi2_baseline),
+}
+with open(out_dir+"wcdm_summary.json", "w") as f:
+    json.dump(summary, f, indent=2, ensure_ascii=False)
 
 corner.corner(post, labels=["Ωm","w","H0rd","MB"])
 plt.savefig(out_dir+"wcdm_corner.png")
