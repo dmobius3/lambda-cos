@@ -1,0 +1,86 @@
+{
+ "what": "§V.E's comparison, non-flat ΛCDM against Λcos with Ω_Λ free, under each calibration of the distance priors",
+ "source": "Chen, Huang & Wang 2019, JCAP 2019(02) 028, Table 1",
+ "calibrations": {
+  "base LCDM": {
+   "priors": "the fit scripts' own",
+   "fits": {
+    "lcdm_cmb_nonflat": {
+     "best_fit": {
+      "Om": 0.3057962996800635,
+      "OmegaL": 0.691183693180697,
+      "H0rd": 10076.478236949111,
+      "MB": -19.356506398439404,
+      "Omega_k": 0.0029285071392395555
+     },
+     "chi2": {
+      "total": 1772.8516166746376,
+      "SN": 1761.4592963791422,
+      "BAO": 11.324408457527511,
+      "CMB": 0.06791183796805675
+     }
+    },
+    "lcos_cmb_freeOL": {
+     "best_fit": {
+      "s0": 0.0010000000047015241,
+      "OmegaL": 0.6959369322150797,
+      "H0rd": 10061.795080463373,
+      "MB": -19.35758869016287
+     },
+     "chi2": {
+      "total": 1777.93146808013,
+      "SN": 1762.6161053836809,
+      "BAO": 12.935193241433316,
+      "CMB": 2.3801694550156007
+     }
+    }
+   },
+   "dchi2_lcos_free_minus_nonflat": 5.079851405492263
+  },
+  "LCDM+Omega_k": {
+   "priors": {
+    "R": 1.7429,
+    "R_err": 0.0051,
+    "lA": 301.409,
+    "lA_err": 0.091,
+    "rho": 0.54
+   },
+   "fits": {
+    "lcdm_cmb_nonflat": {
+     "best_fit": {
+      "Om": 0.30225118863996964,
+      "OmegaL": 0.6962687654670723,
+      "H0rd": 10103.22045414532,
+      "MB": -19.357920475414634,
+      "Omega_k": 0.0013885458929580262
+     },
+     "chi2": {
+      "total": 1773.9884005496845,
+      "SN": 1763.0083305153341,
+      "BAO": 10.706617447096072,
+      "CMB": 0.27345258725423427
+     }
+    },
+    "lcos_cmb_freeOL": {
+     "best_fit": {
+      "s0": 0.0010000000117436699,
+      "OmegaL": 0.698806599696878,
+      "H0rd": 10100.040845037502,
+      "MB": -19.35852816038027
+     },
+     "chi2": {
+      "total": 1775.005053324744,
+      "SN": 1763.7017656061378,
+      "BAO": 11.215312734129885,
+      "CMB": 0.08797498447640727
+     }
+    }
+   },
+   "dchi2_lcos_free_minus_nonflat": 1.0166527750595833
+  }
+ },
+ "spans": {
+  "fit_lcdm_cmb.py": "fc31a8fa5c2f06d87893bec0845a308ff9b460ceb896de122dc046dd0c7f1342",
+  "fit_lcos_cmb.py": "697d67acd5f39bfbd90b19de58abb3ccb2d1f5ddabe20e99cf5372f7e96f3cbd"
+ }
+}
