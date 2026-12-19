@@ -4,7 +4,7 @@ CPL threshold scan (Fig. 2, §4.3 table).
 Repeats the CPL-vs-Λcos mock fit across s0 ∈ [0.01, 0.40] in steps of
 0.01, recording (w0, wa) at each point. Demonstrates that the formal
 phantom crossing w0 < −1 persists at every s0 > 0, with the induced
-distortion modest at the SN+BAO 95% CL upper limit (s0 < 0.18).
+distortion modest at the SN+BAO 95% CL upper limit (s0 < 0.171).
 
 Run:
     python scripts/threshold_scan.py
@@ -27,7 +27,7 @@ H0rd = H0 * rd       # 9914.54 km/s
 c = 299792.458
 
 s_min, s_max, s_step = 0.01, 0.40, 0.01
-SN_BAO_95_UL = 0.18  # vertical CL line in Fig. 2
+SN_BAO_95_UL = 0.171  # vertical CL line in Fig. 2
 
 data_dir = "../data/"
 out_dir = "../results/"

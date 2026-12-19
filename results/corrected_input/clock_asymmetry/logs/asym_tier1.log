@@ -1,0 +1,50 @@
+Tier 1: 367 grid points on [-1.6, 1.1]
+  [1/367] eps=-1.600  delta_lcdm=+9590.23
+  [21/367] eps=-1.400  delta_lcdm=+6447.27
+  [41/367] eps=-1.200  delta_lcdm=+3996.60
+  [61/367] eps=-1.000  delta_lcdm=+2243.20
+  [81/367] eps=-0.800  delta_lcdm=+1099.31
+  [101/367] eps=-0.600  delta_lcdm=+435.18
+  [121/367] eps=-0.400  delta_lcdm=+111.53
+  [141/367] eps=-0.200  delta_lcdm=+0.69
+  [161/367] eps=-0.096  delta_lcdm=-8.28
+  [181/367] eps=-0.056  delta_lcdm=-6.45
+  [201/367] eps=-0.016  delta_lcdm=-2.57
+  [221/367] eps=+0.024  delta_lcdm=+13.11
+  [241/367] eps=+0.064  delta_lcdm=+57.71
+  [261/367] eps=+0.104  delta_lcdm=+130.45
+  [281/367] eps=+0.240  delta_lcdm=+572.81
+  [301/367] eps=+0.440  delta_lcdm=+1692.65
+  [321/367] eps=+0.640  delta_lcdm=+3243.40
+  [341/367] eps=+0.840  delta_lcdm=+5300.21
+  [361/367] eps=+1.040  delta_lcdm=+8134.73
+{
+  "eps_hat": -0.106,
+  "chi2_min": 1764.5143427508622,
+  "delta_lcdm_at_min": -8.35065724913784,
+  "chi2_eps0": 1773.1849304809523,
+  "delta_eps0_at_min": -8.67058773009012,
+  "interval_68": [
+    -0.1383346876184458,
+    -0.07005307601639417
+  ],
+  "interval_95": [
+    -0.16860482899684526,
+    -0.03375358145060558
+  ],
+  "halfwidth_68_lower": 0.03233468761844581,
+  "halfwidth_68_upper": 0.03594692398360583,
+  "meaningful_measurement_bar": 0.05,
+  "grid": {
+    "coarse": 0.01,
+    "fine": 0.002,
+    "fine_window": [
+      -0.12,
+      0.12
+    ],
+    "prior": [
+      -1.6,
+      1.1
+    ]
+  }
+}

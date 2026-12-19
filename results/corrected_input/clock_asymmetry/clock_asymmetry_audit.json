@@ -1,0 +1,50 @@
+{
+  "mode": "audit",
+  "checks": [
+    {
+      "check": "tier1 eps_hat",
+      "recomputed": -0.106,
+      "committed": -0.106,
+      "pass": true
+    },
+    {
+      "check": "tier1 chi2_min",
+      "recomputed": 1764.5143427508622,
+      "committed": 1764.5143427508622,
+      "pass": true
+    },
+    {
+      "check": "tier1 chi2_eps0",
+      "recomputed": 1773.1849304809523,
+      "committed": 1773.1849304809523,
+      "pass": true
+    },
+    {
+      "check": "tier2 eps_median",
+      "recomputed": -0.09370640861656705,
+      "committed": -0.09370640861656711,
+      "pass": true
+    },
+    {
+      "check": "tier2 eps_95_lo",
+      "recomputed": -0.16338428746929748,
+      "committed": -0.16338428746929748,
+      "pass": true
+    },
+    {
+      "check": "tier2 eps_95_hi",
+      "recomputed": -0.0211090464034977,
+      "committed": -0.021109046403497728,
+      "pass": true
+    },
+    {
+      "check": "tier2 corr_s0_eps",
+      "recomputed": -0.8418721231546926,
+      "committed": -0.8418721231546927,
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "zero_excluded_95_tier1": true,
+  "zero_excluded_95_tier2": true
+}

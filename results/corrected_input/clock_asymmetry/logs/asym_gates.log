@@ -1,0 +1,7 @@
+Saved: <working copy>/results/clock_asymmetry_manifest.json
+  gate C (eps=-1.5): published +7938.14, reproduced +7938.14, diff -0.001, tol 7.938 -> PASS
+  gate A (eps=-0.5): published +239.24, reproduced +239.23, diff -0.005, tol 0.500 -> PASS
+  gate D (eps=+0.0): published +0.32, reproduced +0.32, diff -0.000, tol 0.500 -> PASS
+  gate B (eps=+0.5): published +2118.79, reproduced +2118.79, diff -0.004, tol 2.119 -> PASS
+
+GATES PASS. Saved: <working copy>/results/clock_asymmetry_gates.csv (+ provenance)

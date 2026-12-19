@@ -4,12 +4,16 @@
 Compressed CMB priors (Planck 2018):
     R   = 1.7502 ± 0.0046     shift parameter
     l_A = 301.47 ± 0.09       acoustic scale
-    Treated as independent Gaussians.
+    Correlated Gaussians, corr(R, l_A) = 0.46: the R-l_A block of Chen, Huang & Wang's Table 1 covariance, which
+    marginalizes their Ω_b h² prior (these fits carry no Ω_b h²).
 
 R   = sqrt(Ω_m) * ∫₀^z* dz/E(z),                    z* = 1090
-l_A ≈ π * c / (H0 r_d) * ∫₀^z* dz/E(z),             treating r_d ≈ r_s(z*)
-                                                    (sub-percent for standard cosmology)
+l_A = π * c / (H0 r_s(z*)) * ∫₀^z* dz/E(z),        r_s(z*) = r_d / (r_drag / r*)
+    r_drag / r* = 147.05 / 144.39 Mpc: Planck 2018 VI, Table 2, base ΛCDM, TT,TE,EE+lowE, the likelihood
+    the R and l_A priors come from (Chen, Huang & Wang 2019, JCAP 02, 028). A fixed ΛCDM ratio,
+    so the CMB test is conditional on it.
 Radiation Ω_r = 9.15e-5 is included in E(z) for the high-z integral.
+The z* integral runs on 6000 points uniform in ln(1+z).
 
 Run:
     python fit_lcos_cmb.py                       # Ω_Λ = 0.685 fixed, 3 params (s0, H0rd, MB)
@@ -58,6 +62,9 @@ print(f"Λcos+CMB: free_omega_lambda={free_OL}, ΩΛ_fixed={ΩΛ_fixed}, output 
 R_obs, R_err = 1.7502, 0.0046
 lA_obs, lA_err = 301.47, 0.09
 z_star = 1090.0
+R_DRAG_OVER_R_STAR = 147.05 / 144.39   # r_drag / r*, Planck 2018 VI Table 2, TT,TE,EE+lowE
+RHO_R_LA = 0.46   # corr(R, l_A), Chen, Huang & Wang 2019 Table 1, base ΛCDM, TT,TE,EE+lowE
+CMB_ICOV = np.linalg.inv([[R_err**2, RHO_R_LA*R_err*lA_err], [RHO_R_LA*R_err*lA_err, lA_err**2]])
 Omega_r = 9.15e-5
 c = 299792.458
 
@@ -71,7 +78,8 @@ Cbao = np.load(data_dir+"desi_dr2_bao_cov.npy")
 Cbao_inv = np.linalg.inv(Cbao)
 
 zgrid_low = np.linspace(0, 2.5, 4000)
-zgrid_high = np.linspace(0, z_star, 6000)
+x_high = np.linspace(0, np.log1p(z_star), 6000)   # uniform in ln(1+z)
+zgrid_high = np.expm1(x_high)
 
 def E_lcos(z, s0, OL):
     """Λcos H/H0 with radiation included for the high-z integral."""
@@ -106,12 +114,13 @@ def bao_chi2(s0, OL, H0rd):
 
 def cmb_chi2(s0, OL, H0rd):
     Ez = E_lcos(zgrid_high, s0, OL)
-    I = cumulative_trapezoid(1/Ez, zgrid_high, initial=0)
+    I = cumulative_trapezoid((1+zgrid_high)/Ez, x_high, initial=0)   # dz = (1+z) d ln(1+z)
     int_to_zstar = float(I[-1])
     Om = 1 - OL - Omega_r
     R_model = np.sqrt(Om) * int_to_zstar
-    lA_model = np.pi * c / H0rd * int_to_zstar
-    return float(((R_model - R_obs)/R_err)**2 + ((lA_model - lA_obs)/lA_err)**2)
+    lA_model = np.pi * c / (H0rd / R_DRAG_OVER_R_STAR) * int_to_zstar   # H0 r_s(z*) = H0 r_d / (r_drag / r*)
+    d = np.array([R_model - R_obs, lA_model - lA_obs])
+    return float(d @ CMB_ICOV @ d)
 
 def chi2_split(theta):
     if free_OL:

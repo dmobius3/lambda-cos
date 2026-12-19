@@ -1,0 +1,93 @@
+{
+  "N_all": 1701,
+  "N_z>0.01": 1590,
+  "N_z>0.10": 960,
+  "N_BAO": 13
+}
+  repro LCDM(all): 1772.863 vs 1772.865 (diff -0.002) -> PASS
+  repro gammaCDM(all): 1763.505 (gamma=2.823, Om=0.383) vs 1763.6 (diff -0.095) -> PASS
+REPRODUCTION GATES PASS
+  [all] LCDM: chi2=1772.863 dchi2=+0.000 dAIC=+0.000
+  [all] gammaCDM: chi2=1763.505 dchi2=-9.359 dAIC=-7.359
+  [all] wCDM: chi2=1759.246 dchi2=-13.617 dAIC=-11.617
+  [all] CPL: chi2=1755.664 dchi2=-17.199 dAIC=-13.199
+  [all] BA: chi2=1755.899 dchi2=-16.964 dAIC=-12.964
+  [all] JBP: chi2=1755.626 dchi2=-17.237 dAIC=-13.237
+  [all] oLCDM: chi2=1767.751 dchi2=-5.112 dAIC=-3.112
+  [z001] LCDM: chi2=1416.766 dchi2=+0.000 dAIC=+0.000
+  [z001] gammaCDM: chi2=1413.553 dchi2=-3.213 dAIC=-1.213
+  [z001] wCDM: chi2=1412.403 dchi2=-4.363 dAIC=-2.363
+  [z001] CPL: chi2=1412.219 dchi2=-4.547 dAIC=-0.547
+  [z001] BA: chi2=1412.096 dchi2=-4.669 dAIC=-0.669
+  [z001] JBP: chi2=1412.342 dchi2=-4.424 dAIC=-0.424
+  [z001] oLCDM: chi2=1415.068 dchi2=-1.697 dAIC=+0.303
+  [z010] LCDM: chi2=846.513 dchi2=+0.000 dAIC=+0.000
+  [z010] gammaCDM: chi2=844.468 dchi2=-2.045 dAIC=-0.045
+  [z010] wCDM: chi2=843.507 dchi2=-3.006 dAIC=-1.006
+  [z010] CPL: chi2=843.183 dchi2=-3.330 dAIC=+0.670
+  [z010] BA: chi2=842.962 dchi2=-3.551 dAIC=+0.449
+  [z010] JBP: chi2=843.435 dchi2=-3.078 dAIC=+0.922
+  [z010] oLCDM: chi2=845.811 dchi2=-0.702 dAIC=+1.298
+{
+  "gamma_hat_z001": 2.89476628604683,
+  "Om_hat_z001": 0.3444227455742713,
+  "cpl_image": {
+    "w0": -0.9714246593777407,
+    "wa": 0.3668857091442902,
+    "mock_fit_chi2": 0.0010231680451707498
+  },
+  "rhoDE_native_min_z<=1.5": 0.1608909072746627,
+  "rhoDE_fiducial_min_z<=1.5": 0.6206213068726525
+}
+You must install the tqdm library to use progress indicators with emcee
+  mcmc[primary]: gamma = 2.893 68% [2.836,2.950]  lnB01 = +1.00
+You must install the tqdm library to use progress indicators with emcee
+  mcmc[robust]: gamma = 2.893 68% [2.836,2.950]  lnB01 = +1.92
+{
+  "counts": {
+    "N_all": 1701,
+    "N_z>0.01": 1590,
+    "N_z>0.10": 960
+  },
+  "gateA": {
+    "pass": false,
+    "gamma_hat_z001": 2.89,
+    "gamma_68_z001": [
+      2.837116390427142,
+      2.95318084975747
+    ],
+    "dchi2_z001": -3.2125158605556408,
+    "dchi2_z010": -2.0448820106998937,
+    "dchi2_all_reference": -9.358551662850688
+  },
+  "gateB": {
+    "pass": false,
+    "dAIC_vs_LCDM_z001": -1.2125158605556408,
+    "AIC_gamma": 1421.5532501265154,
+    "min_AIC_zoo": 1420.4028972782262,
+    "delta_lnZ_primary": -1.003889038652021,
+    "delta_lnZ_robust": -1.9201797705261758
+  },
+  "gateC": {
+    "pass": true,
+    "sn_68": [
+      2.309330505412767,
+      3.1459464335911522
+    ],
+    "bao_68": [
+      2.8522170609062,
+      3.021351130516445
+    ]
+  },
+  "gateD": {
+    "pass": false,
+    "w0": -0.9714246593777407,
+    "wa": 0.3668857091442902,
+    "mock_fit_chi2": 0.0010231680451707498,
+    "rhoDE_native_min": 0.1608909072746627
+  },
+  "curvature_costume_flag": false,
+  "oLCDM_capture_fraction": 0.528401317815986,
+  "paper": false,
+  "tree": "A and B decide; C and D are strength modifiers; C-fail forces the tension-absorber discussion to lead"
+}

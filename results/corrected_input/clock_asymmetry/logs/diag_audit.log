@@ -1,0 +1,8 @@
+  audit tier1 eps_hat: recomputed -0.106000, committed -0.106000 -> PASS
+  audit tier1 chi2_min: recomputed +1764.514343, committed +1764.514343 -> PASS
+  audit tier1 chi2_eps0: recomputed +1773.184930, committed +1773.184930 -> PASS
+  audit tier2 eps_median: recomputed -0.093706, committed -0.093706 -> PASS
+  audit tier2 eps_95_lo: recomputed -0.163384, committed -0.163384 -> PASS
+  audit tier2 eps_95_hi: recomputed -0.021109, committed -0.021109 -> PASS
+  audit tier2 corr_s0_eps: recomputed -0.841872, committed -0.841872 -> PASS
+AUDIT PASS

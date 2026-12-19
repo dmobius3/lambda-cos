@@ -1,0 +1,13 @@
+{
+  "script_sha256": "b92477b3edb8544317d89e05230288658ea8627b852ae36ed4780cbc6bd40cc9",
+  "lambda_cos_commit_at_gate_run": "da0d5d1e602629b1de60dda8f1e54ff9976be158",
+  "data_md5": {
+    "desi_dr1_fs_fsigma8.csv": "48e884ace2b5c4aec40f07648f75dfdc",
+    "desi_dr2_bao.csv": "4e485841354ecbff8512b6116134f2ae",
+    "desi_dr2_bao_cov.npy": "735d83a0b99fdcd67262a6f044b7129d",
+    "pantheon_plus.csv": "8f99a6c1b40887e97ebebd58cc54f1e9",
+    "pantheon_plus_cov.npy": "feb572e8fc8d9134cd333b9862c6e102"
+  },
+  "all_pass": true,
+  "generated_utc": "2026-12-18T22:48:13.536512+00:00"
+}
