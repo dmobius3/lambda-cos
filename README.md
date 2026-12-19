@@ -92,6 +92,7 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 │   ├── fit_clock_exponents.py                 Clock exponent comparison (Appendix A)
 │   ├── fit_lcdm_cmb.py                        ΛCDM + CMB distance priors; --non_flat (§V.E)
 │   ├── fit_lcos_cmb.py                        Λcos + CMB distance priors; --free_omega_lambda (§V.E)
+│   ├── cmb_prior_calibration.py               §V.E's comparison under each calibration of the distance priors
 │   ├── omega_lambda_scan.py                   Aggregate §V.D Ω_Λ sensitivity table
 │   ├── prior_sensitivity.py                   §V.C prior-reweighting of the baseline Λcos chain
 │   ├── bayes_factor.py                        §V.E Savage-Dickey Bayes factor at the s₀ prior boundary
@@ -115,6 +116,7 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 │   ├── lcdm_cmb_nonflat_*.{npy,csv,json,png}  Non-flat ΛCDM + CMB priors (§V.E)
 │   ├── lcos_cmb_*.{npy,csv,json,png}          Λcos at Ω_Λ = 0.685 + CMB priors (§V.E)
 │   ├── lcos_cmb_freeOL_*.{npy,csv,json,png}   Λcos with Ω_Λ free + CMB priors (§V.E)
+│   ├── cmb_prior_calibration.json             §V.E's comparison under each calibration of the distance priors
 │   ├── clock_exponent_{A,B,C,D}_chain.npy
 │   ├── clock_exponent_{A,B,C,D}_postburn.csv
 │   ├── clock_exponent_results.csv             Appendix A summary across all four models
@@ -311,7 +313,7 @@ Outputs to `results/lcos_omegaL_<v>_*.{npy,csv,json,png}` for each non-canonical
 
 ## Reproducing §V.E (CMB distance priors)
 
-§V.E adds compressed Planck 2018 distance priors (R = 1.7502 ± 0.0046, ℓ_A = 301.47 ± 0.09; Chen, Huang & Wang 2019, from Planck 2018 TT,TE,EE+lowE) to the SN+BAO likelihood. Four fits in total:
+§V.E adds compressed Planck 2018 distance priors (R = 1.7502 ± 0.0046, ℓ_A = 301.47 ± 0.09; Chen, Huang & Wang 2019, derived in base ΛCDM from Planck 2018 TT,TE,EE+lowE) to the SN+BAO likelihood. Four fits in total:
 
 ```bash
 cd scripts
@@ -319,12 +321,14 @@ python fit_lcdm_cmb.py                       # Flat ΛCDM + CMB priors  (3 param
 python fit_lcdm_cmb.py --non_flat            # Non-flat ΛCDM + CMB     (4 params, Ω_k = 1 - Ω_m - Ω_Λ - Ω_r)
 python fit_lcos_cmb.py                       # Λcos at Ω_Λ = 0.685 + CMB priors (3 params)
 python fit_lcos_cmb.py --free_omega_lambda   # Λcos with Ω_Λ free + CMB priors  (4 params)
+python cmb_prior_calibration.py              # the two 4-parameter fits under each calibration of the priors (after both)
 ```
 
 Outputs:
 
 - `results/lcdm_cmb_*` and `results/lcdm_cmb_nonflat_*` for the two ΛCDM cases
 - `results/lcos_cmb_*` and `results/lcos_cmb_freeOL_*` for the two Λcos cases
+- `results/cmb_prior_calibration.json`: non-flat ΛCDM and Λcos with Ω_Λ free, minimized with the priors Chen, Huang & Wang derive in base ΛCDM (the fits' own) and in ΛCDM+Ω_k (R = 1.7429 ± 0.0051, ℓ_A = 301.409 ± 0.091, correlation 0.54); their χ² difference is +5.08 and +1.02
 
 Each summary JSON reports the χ² split (SN, BAO, CMB), the best-fit point from a post-MCMC optimizer pass, the integrated autocorrelation time per parameter, the acceptance fraction, and (for the 4-parameter fits) the Ω_Λ posterior quantiles.
 
