@@ -1,0 +1,44 @@
+  omegaL eps=-0.40: chi2=1880.577 (dLCDM +107.71), s0=0.868, OL=0.8000
+  omegaL eps=-0.38: chi2=1861.398 (dLCDM +88.53), s0=0.862, OL=0.8000
+  omegaL eps=-0.36: chi2=1844.326 (dLCDM +71.46), s0=0.855, OL=0.8000
+  omegaL eps=-0.34: chi2=1829.252 (dLCDM +56.39), s0=0.848, OL=0.8000
+  omegaL eps=-0.32: chi2=1816.069 (dLCDM +43.20), s0=0.840, OL=0.8000
+  omegaL eps=-0.30: chi2=1804.672 (dLCDM +31.81), s0=0.832, OL=0.8000
+  omegaL eps=-0.28: chi2=1794.959 (dLCDM +22.09), s0=0.823, OL=0.8000
+  omegaL eps=-0.26: chi2=1786.831 (dLCDM +13.97), s0=0.814, OL=0.8000
+  omegaL eps=-0.24: chi2=1780.191 (dLCDM +7.33), s0=0.804, OL=0.8000
+  omegaL eps=-0.22: chi2=1774.946 (dLCDM +2.08), s0=0.793, OL=0.8000
+  omegaL eps=-0.20: chi2=1771.004 (dLCDM -1.86), s0=0.782, OL=0.8000
+  omegaL eps=-0.18: chi2=1768.276 (dLCDM -4.59), s0=0.770, OL=0.8000
+  omegaL eps=-0.16: chi2=1766.673 (dLCDM -6.19), s0=0.744, OL=0.7911
+  omegaL eps=-0.14: chi2=1765.566 (dLCDM -7.30), s0=0.584, OL=0.7094
+  omegaL eps=-0.12: chi2=1764.552 (dLCDM -8.31), s0=0.369, OL=0.6409
+  omegaL eps=-0.10: chi2=1763.674 (dLCDM -9.19), s0=0.001, OL=0.6067
+  omegaL eps=-0.08: chi2=1763.592 (dLCDM -9.27), s0=0.001, OL=0.6248
+  omegaL eps=-0.06: chi2=1764.497 (dLCDM -8.37), s0=0.001, OL=0.6422
+  omegaL eps=-0.04: chi2=1766.362 (dLCDM -6.50), s0=0.001, OL=0.6587
+  omegaL eps=-0.02: chi2=1769.160 (dLCDM -3.71), s0=0.001, OL=0.6745
+  omegaL eps=+0.00: chi2=1772.863 (dLCDM -0.00), s0=0.001, OL=0.6896
+  omegaL eps=+0.02: chi2=1777.446 (dLCDM +4.58), s0=0.001, OL=0.7041
+  omegaL eps=+0.04: chi2=1782.881 (dLCDM +10.02), s0=0.001, OL=0.7178
+  omegaL eps=+0.06: chi2=1789.142 (dLCDM +16.28), s0=0.001, OL=0.7310
+  omegaL eps=+0.08: chi2=1796.202 (dLCDM +23.34), s0=0.001, OL=0.7436
+  omegaL eps=+0.10: chi2=1804.036 (dLCDM +31.17), s0=0.001, OL=0.7556
+  omegaL eps=+0.12: chi2=1812.616 (dLCDM +39.75), s0=0.001, OL=0.7670
+  omegaL eps=+0.14: chi2=1821.918 (dLCDM +49.05), s0=0.001, OL=0.7780
+  omegaL eps=+0.16: chi2=1831.917 (dLCDM +59.05), s0=0.001, OL=0.7884
+  omegaL eps=+0.18: chi2=1842.586 (dLCDM +69.72), s0=0.001, OL=0.7984
+  omegaL eps=+0.20: chi2=1856.118 (dLCDM +83.25), s0=0.001, OL=0.8000
+{
+  "question": "does the epsilon valley survive when Omega_Lambda is free?",
+  "eps_hat_OLfree": -0.08,
+  "valley_depth_vs_eps0_OLfree": -9.271261553881686,
+  "OL_at_min": 0.6248345357953851,
+  "s0_at_min": 0.0010000001329808184,
+  "delta_lcdm_at_min": -9.272993436190518,
+  "fixed_OL_reference": {
+    "eps_hat": -0.106,
+    "valley_depth_vs_eps0": -7.85
+  },
+  "note": "diagnosis, not authority"
+}

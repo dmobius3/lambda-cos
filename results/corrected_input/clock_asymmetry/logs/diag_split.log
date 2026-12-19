@@ -1,0 +1,23 @@
+{
+  "question": "do SN and BAO independently lean negative, or disagree?",
+  "eps_SN": {
+    "hat": -0.4,
+    "68_lo": null,
+    "68_hi": -0.23044070951600887,
+    "depth_vs_eps0": -4.142349212194404
+  },
+  "eps_BAO": {
+    "hat": -0.03,
+    "68_lo": -0.08275530158742804,
+    "68_hi": -0.012652061463876815,
+    "depth_vs_eps0": -4.411704193598435
+  },
+  "eps_joint_reference": {
+    "hat": -0.106,
+    "68": [
+      -0.139,
+      -0.069
+    ]
+  },
+  "note": "diagnosis, not authority; grid edges at [-0.40, +0.20]"
+}

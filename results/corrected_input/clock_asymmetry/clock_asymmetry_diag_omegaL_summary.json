@@ -1,0 +1,13 @@
+{
+  "question": "does the epsilon valley survive when Omega_Lambda is free?",
+  "eps_hat_OLfree": -0.08,
+  "valley_depth_vs_eps0_OLfree": -9.271261553881686,
+  "OL_at_min": 0.6248345357953851,
+  "s0_at_min": 0.0010000001329808184,
+  "delta_lcdm_at_min": -9.272993436190518,
+  "fixed_OL_reference": {
+    "eps_hat": -0.106,
+    "valley_depth_vs_eps0": -7.85
+  },
+  "note": "diagnosis, not authority"
+}
