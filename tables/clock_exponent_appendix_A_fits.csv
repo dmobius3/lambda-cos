@@ -1,6 +1,6 @@
 Model,n,Best-fit s0,Best-fit H0rd,Best-fit M_B,chi2_SN,chi2_BAO,chi2_total,Delta_chi2_vs_LCDM_1772p456,Acceptance fraction,tau_max,Convergence status
-A,0,0.822764,9279.25,-19.27642,1814.74,176.40,1991.15,218.69,0.647,39.13,stable
-B,-1,0.001,8554.93,-19.30456,1834.47,1759.91,3594.38,1821.93,0.618,45.34,boundary-limited at s0 prior floor; sampler stable
-C,1,0.962272,9219.68,-19.04014,2737.09,6312.00,9049.09,7276.63,0.646,40.02,stable
-D,-0.5,0.007739†,10024.91,-19.353,1759.03,13.54,1772.57,0.11,0.615,46.98,chain argmax s0 = 0.008; likelihood surface flat near s0 = 0; posterior median 0.076 (§5.2)
-ΛCDM (baseline),—,(Ω_m = 0.312),10046,-19.355,1759.9,12.6,1772.5,0,0.646,35.79,reference baseline
+A,0,0.828400,9253.77,-19.27171,1826.73,185.37,2012.10,239.24,0.649,41.90,stable
+B,-1,0.001,8463.26,-19.30471,1834.48,2057.18,3891.66,2118.79,0.616,45.67,boundary-limited at s0 prior floor; sampler stable
+C,1,0.963588,9444.51,-19.02828,2816.00,6895.01,9711.00,7938.14,0.644,37.36,stable
+D,-0.5,0.005103†,10018.83,-19.35392,1759.03,14.16,1773.19,0.32,0.615,39.59,chain argmax s0 = 0.005; likelihood surface flat near s0 = 0; posterior median 0.067 (§5.2)
+ΛCDM (baseline),—,(Ω_m = 0.310),10054,-19.356,1760.5,12.4,1772.9,0,0.646,39.47,reference baseline
