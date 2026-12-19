@@ -311,7 +311,7 @@ Outputs to `results/lcos_omegaL_<v>_*.{npy,csv,json,png}` for each non-canonical
 
 ## Reproducing §V.E (CMB distance priors)
 
-§V.E adds compressed Planck 2018 distance priors (R = 1.7502 ± 0.0046, ℓ_A = 301.47 ± 0.09) to the SN+BAO likelihood. Four fits in total:
+§V.E adds compressed Planck 2018 distance priors (R = 1.7502 ± 0.0046, ℓ_A = 301.47 ± 0.09; Chen, Huang & Wang 2019, from Planck 2018 TT,TE,EE+lowE) to the SN+BAO likelihood. Four fits in total:
 
 ```bash
 cd scripts
@@ -332,10 +332,10 @@ The CMB priors are implemented with the standard compressed-prior forms
 
 ```
 R   = sqrt(Ω_m) * ∫₀^z* dz/E(z)
-ℓ_A ≈ π c / (H0 r_d) * ∫₀^z* dz/E(z)        (treating r_d ≈ r_s(z*); ~2% offset for standard cosmology)
+ℓ_A = π c / (H0 r_s(z*)) * ∫₀^z* dz/E(z),  r_s(z*) = r_d / (r_drag / r*)
 ```
 
-with z* = 1090 and Ω_r = 9.15 × 10⁻⁵ included in E(z) for the high-z integral.
+with z* = 1090 and Ω_r = 9.15 × 10⁻⁵ included in E(z) for the high-z integral. r_drag / r* = 147.05 / 144.39 is Planck 2018's base-ΛCDM ratio (TT,TE,EE+lowE), so the test assumes base-ΛCDM physics before recombination.
 
 ---
 
@@ -392,7 +392,7 @@ Note on data provenance: DESI DR2 (March 2025) released BAO distances only, not 
 | Pantheon+ SNe Ia | [pantheonplussh0es.github.io](https://pantheonplussh0es.github.io/) | Brout et al., *Astrophys. J.* **938**, 110 (2022) |
 | DESI DR2 BAO | [data.desi.lbl.gov](https://data.desi.lbl.gov/) | DESI Collaboration, arXiv:2503.14738 (2025) |
 | DESI DR1 ShapeFit+BAO fσ_s8 | DESI 2024 Paper V, Appendix A | DESI Collaboration, *J. Cosmol. Astropart. Phys.* **2025**, 008, arXiv:2411.12021 |
-| Planck 2018 distance priors | Compressed (R, ℓ_A) from Planck VI | Planck Collaboration VI, *Astron. Astrophys.* **641**, A6 (2020) |
+| Planck 2018 distance priors | Compressed (R, ℓ_A) from Planck 2018 TT,TE,EE+lowE | Chen, Huang & Wang, *J. Cosmol. Astropart. Phys.* **2019**, 028, arXiv:1808.05724; r_drag/r* from Planck Collaboration VI, *Astron. Astrophys.* **641**, A6 (2020) |
 
 The files under `data/` are formatted derivatives of the public sources above, repackaged for direct loading by the fit scripts. No proprietary data is included.
 
