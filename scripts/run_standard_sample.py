@@ -5,12 +5,15 @@ Pantheon+ likelihood uses it, with DESI DR2 BAO. Every record goes to results/st
 Each job runs as `python -u <script> <args>` from scripts/, single-threaded, four at a time,
 once the jobs it reads from have finished, with
     LCOS_SN_ZMIN=0.01  LCOS_SN_ZHEL=1  LCOS_OUT=standard_sample
-and, for a chain, its pinned LCOS_SEED and its LCOS_STEPS_SCALE. The primary Λcos chain
-starts at k = 24. On v2.1.0's chain (k = 1) the 95% bound's Monte Carlo error is 0.0022, the
-larger of the batch-means estimates over 20 blocks (0.0019) and 10 blocks (0.0022), and 0.0024
-from the chain's effective size and the posterior density at the bound; rule R asks for 0.0005
-(chain_diagnostics.py), and the error falls as 1/√k, so k = 24 gives about 0.00045 to 0.00049.
-A primary chain rule R sends back reruns at k = 48.
+and, for a chain, its pinned LCOS_SEED and its LCOS_STEPS_SCALE. The primary Λcos chain runs
+at k = 32. On v2.1.0's chain (k = 1) the 95% bound's Monte Carlo error is 0.0022, the larger
+of the batch-means estimates over 20 blocks (0.0019) and 10 blocks (0.0022), and 0.0024 from
+the chain's effective size and the posterior density at the bound; rule R asks for 0.0005
+(chain_diagnostics.py), and the error falls as 1/√k, so k = 24 would give about 0.00045 to
+0.00049, and k = 32 leaves a margin. A primary chain rule R sends back reruns at a larger k.
+CPL and Λcos with CMB priors at fixed Ω_Λ run at k = 2; Λcos with CMB priors and Ω_Λ free,
+whose s0 reaches τ of about 130 steps, at k = 8; the rest at k = 1. The --bare_R chain is that
+last fit with v2.1.0's shift parameter, on its earlier seed.
 
 Every file a job writes is registered to that job alone. provenance.json records, for each
 finished job, its arguments, seed and k; the code, data and library stack it ran on (the
@@ -89,15 +92,16 @@ CLOCK = ([f"clock_exponent_{m}_{x}" for m in "ABCD" for x in ("chain.npy", "post
          + ["clock_exponent_results.csv", "clock_exponent_sample.json"])
 #        name                 argv (or a function giving it)                                      seed        k   outputs                       after
 JOBS = [("lcdm",              ["fit_lcdm.py"],                                                     2026122001, 1, fit("lcdm"),                   []),
-        ("lcos",              ["fit_lcos.py"],                                                     2026122002, 24, fit("lcos"),                  []),
+        ("lcos",              ["fit_lcos.py"],                                                     2026122002, 32, fit("lcos"),                  []),
         *[(f"lcos_{o.replace('.', 'p')}", ["fit_lcos.py", "--omega_lambda", o],                    2026122003 + i, 1,
            fit(f"lcos_omegaL_{o.replace('.', 'p')}"), []) for i, o in enumerate(OMEGA)],
         ("lcdm_cmb",          ["fit_lcdm_cmb.py"],                                                 2026122011, 1, fit("lcdm_cmb"),               []),
         ("lcdm_cmb_nonflat",  ["fit_lcdm_cmb.py", "--non_flat"],                                   2026122012, 1, fit("lcdm_cmb_nonflat"),       []),
-        ("lcos_cmb",          ["fit_lcos_cmb.py"],                                                 2026122013, 1, fit("lcos_cmb"),               []),
-        ("lcos_cmb_freeOL",   ["fit_lcos_cmb.py", "--free_omega_lambda"],                          2026122014, 1, fit("lcos_cmb_freeOL"),        []),
+        ("lcos_cmb",          ["fit_lcos_cmb.py"],                                                 2026122013, 2, fit("lcos_cmb"),               []),
+        ("lcos_cmb_freeOL",   ["fit_lcos_cmb.py", "--free_omega_lambda"],                          2026122015, 8, fit("lcos_cmb_freeOL"),        []),
+        ("lcos_cmb_freeOL_bareR", ["fit_lcos_cmb.py", "--free_omega_lambda", "--bare_R"],          2026122014, 1, fit("lcos_cmb_freeOL_bareR"),  []),
         ("wcdm",              ["fit_wcdm.py"],                                                     2026122021, 1, fit("wcdm"),                   ["lcdm"]),
-        ("cpl",               ["fit_cpl.py"],                                                      2026122022, 1, fit("cpl"),                    ["lcdm"]),
+        ("cpl",               ["fit_cpl.py"],                                                      2026122022, 2, fit("cpl"),                    ["lcdm"]),
         ("clock",             ["fit_clock_exponents.py"],                                          2026122031, 1, CLOCK,                         ["lcdm"]),
         ("model_comparison",  ["model_comparison.py"],                                             None, None, ["model_comparison.json"],        []),
         ("omega_lambda_scan", ["omega_lambda_scan.py"],                                            None, None, ["omega_lambda_scan.csv"],
@@ -113,9 +117,12 @@ JOBS = [("lcdm",              ["fit_lcdm.py"],                                  
          ["lcos", "growth_lcdm", "growth_median", "growth_bound"]),
         ("forecast",          ["forecast_1z.py"],                                                  None, None, ["forecast_1z.json"],             ["lcos"]),
         ("threshold_scan",    ["threshold_scan.py"],                                               None, None, ["threshold_scan.csv", "threshold_scan.pdf", "threshold_scan.png"], ["lcos"]),
+        ("template_bias",     ["template_bias.py"],                                                None, None, ["template_bias.csv", "template_bias.pdf", "template_bias.png"], []),
+        ("template_conditions", ["template_conditions.py"],                                        None, None,
+         ["template_conditions.csv", "template_conditions.pdf", "template_conditions.png"], ["lcos", "threshold_scan"]),
         ("make_plots",        ["make_plots.py"],                                                   None, None, ["lcos_corner.pdf", "residuals.pdf", "residuals.png"], ["lcdm", "lcos"]),
         ("diagnostics",       ["chain_diagnostics.py"],                                            None, None, ["diagnostics.json"],
-         ["lcdm", "lcos", "wcdm", "cpl", "clock", "lcdm_cmb", "lcdm_cmb_nonflat", "lcos_cmb", "lcos_cmb_freeOL"]
+         ["lcdm", "lcos", "wcdm", "cpl", "clock", "lcdm_cmb", "lcdm_cmb_nonflat", "lcos_cmb", "lcos_cmb_freeOL", "lcos_cmb_freeOL_bareR"]
          + [f"lcos_{o.replace('.', 'p')}" for o in OMEGA])]
 NAMES = [j[0] for j in JOBS]
 BY = {j[0]: j for j in JOBS}

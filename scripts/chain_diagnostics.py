@@ -1,8 +1,8 @@
 """
 Rule R: are the chains converged, and do the printed bounds have the precision they are printed to?
 
-The chains are named, not found: the 16 of the standard-sample runs (with no LCOS_* option set,
-v2.1.0's 15, which have no CPL chain). Each must exist with its records: a summary with the
+The chains are named, not found: the 17 of the standard-sample runs (with no LCOS_* option set,
+v2.1.0's 15, which have no CPL chain and no --bare_R one). Each must exist with its records: a summary with the
 expected parameter names (the clock chains: their post-burn CSV, the results table and, with
 options set, clock_exponent_sample.json), 32 walkers and 5000k steps. With options set, every
 record's "sample" field must match this run's options at the chain's k and name the frozen
@@ -56,8 +56,9 @@ EXPECTED = {"lcdm": ["Om", "H0rd", "MB"], "lcos": L3,
             "wcdm": ["Om", "w", "H0rd", "MB"], "cpl": ["Om", "w0", "wa", "H0rd", "MB"],
             "lcdm_cmb": ["Om", "H0rd", "MB"], "lcdm_cmb_nonflat": ["Om", "OmegaL", "H0rd", "MB"],
             "lcos_cmb": L3, "lcos_cmb_freeOL": ["s0", "OmegaL", "H0rd", "MB"],
+            "lcos_cmb_freeOL_bareR": ["s0", "OmegaL", "H0rd", "MB"],
             **{f"clock_exponent_{m}": ["s0", "H0rd", "M_B"] for m in "ABCD"}}
-V210_ABSENT = ("cpl",)          # v2.1.0 has no CPL chain
+V210_ABSENT = ("cpl", "lcos_cmb_freeOL_bareR")          # v2.1.0 has neither
 
 
 def sha(p):
