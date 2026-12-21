@@ -350,6 +350,9 @@ def main():
     results = pd.DataFrame(rows)
     results_path = RESULTS_DIR / "clock_exponent_results.csv"
     results.to_csv(results_path, index=False)
+    if sample.record() is not None:   # with LCOS_* options set: the sample these chains were drawn on
+        with open(RESULTS_DIR / "clock_exponent_sample.json", "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({"sample": sample.record(), "chains": [f"clock_exponent_{m}_chain.npy" for m in "ABCD"]}, indent=1) + "\n")
 
     print("\nClock exponent comparison:")
     print(results.to_string(index=False))

@@ -99,7 +99,8 @@ fig = corner.corner(
     fill_contours=True,
     levels=(0.68, 0.95),
 )
-plt.savefig(results_dir+"lcos_corner.png", dpi=200)
+if not sample.active():   # with LCOS_* options set, lcos_corner.png is fit_lcos.py's alone
+    plt.savefig(results_dir+"lcos_corner.png", dpi=200)
 plt.savefig(results_dir+"lcos_corner.pdf")
 plt.close()
 

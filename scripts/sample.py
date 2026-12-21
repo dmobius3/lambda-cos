@@ -17,7 +17,8 @@ runs exactly as at v2.1.0.
                       reproducible (emcee copies that state into its sampler)
     LCOS_STEPS_SCALE  an integer k: 5000k steps and burn 1000k
 
-With any option set, each summary JSON gains a "sample" field (record()), a
+With any option set, each summary JSON gains a "sample" field (record(), with the
+library versions), a
 script that reads the flat ΛCDM minimum stops unless the folder's
 lcdm_summary.json exists and was made on the same sample (lcdm_baseline()), and
 N for an information criterion is the sample's (n_data()).
@@ -136,12 +137,19 @@ def scale(n):
     return n * scale_k()
 
 
+def versions():
+    """The library stack a record was made with."""
+    import platform
+    from importlib.metadata import version
+    return {"python": platform.python_version(), **{m: version(m) for m in ("numpy", "scipy", "pandas", "emcee")}}
+
+
 def record():
     """The sample, for a summary's "sample" field; None with no option set."""
     if not active():
         return None
     return {"zmin": zmin(), "zhel": use_zhel(), "out": _out(), "seed": seed(), "steps_scale": scale_k(),
-            "n_sn": _state.get("n_sn"), "n_bao": _state.get("n_bao")}
+            "n_sn": _state.get("n_sn"), "n_bao": _state.get("n_bao"), "versions": versions()}
 
 
 def matches(summary, what):
