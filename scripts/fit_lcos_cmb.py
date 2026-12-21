@@ -8,8 +8,11 @@ Compressed CMB priors (Planck 2018):
     marginalizes their Ω_b h² prior (these fits carry no Ω_b h²).
 
 R   = sqrt(α) * ∫₀^z* dz/E(z),  α = Ω_m/(1 - s0²),  z* = 1090
-    R stands for the matter-era Hubble rate at z* times the distance to it, and this E(z) carries α(1+z)³ there, so
-    the coefficient is α. v2.1.0 used the bare Ω_m; --bare_R keeps that form, as a sensitivity row.
+    α is the effective matter coefficient adopted for this background-level test: in R's definition one ω_m is both
+    the prefactor and the matter coefficient inside the distance integral (Elgarøy & Multamäki 2007, A&A 471, 65,
+    Eqs. 1 and 2), and this E(z) carries α(1+z)³ at z*. The background doesn't say how much of α clusters as physical
+    matter, which the compressed priors assume. v2.1.0 used the bare Ω_m; --bare_R keeps that form, as a sensitivity
+    row.
 l_A = π * c / (H0 r_s(z*)) * ∫₀^z* dz/E(z),        r_s(z*) = r_d / (r_drag / r*)
     r_drag / r* = 147.05 / 144.39 Mpc: Planck 2018 VI, Table 2, base ΛCDM, TT,TE,EE+lowE, the likelihood
     the R and l_A priors come from (Chen, Huang & Wang 2019, JCAP 02, 028). A fixed ΛCDM ratio,
@@ -34,7 +37,8 @@ sampler crosses slowly (τ of several thousand steps in Ω_Λ). So that fit step
 Jacobian |dΩ_Λ/dα| = 1 - s0² that keeps the prior flat in Ω_Λ, and the chain is stored in Ω_Λ. With --bare_R
 the priors hold s0 near its floor, and the fit steps in Ω_Λ, as v2.1.0's did.
 
-The summary JSON uses the harmonized schema from _summary.py.
+The summary JSON uses the harmonized schema from _summary.py. With Ω_Λ free its extras carry α's 16/50/84
+percentiles, taken over the joint chain.
 """
 
 import argparse
@@ -210,6 +214,10 @@ acceptance = float(np.mean(sampler.acceptance_fraction))
 
 # Extras: s0_95UL is meaningful for both fixed and free (it's a property of the s0 marginal)
 extras = {"s0_95UL": float(np.percentile(post[:,0], 95)), "R_coefficient": "Omega_m" if args.bare_R else "alpha"}
+
+if free_OL:
+    q = np.percentile(swap(post)[:, 1], [16, 50, 84])          # α of each sample
+    extras["alpha_quantiles"] = {"16": float(q[0]), "median": float(q[1]), "84": float(q[2])}
 
 if free_OL:
     model_name = "Λcos (Ω_Λ free) + CMB priors"

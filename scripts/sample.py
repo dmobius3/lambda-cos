@@ -3,7 +3,8 @@ The sample options for the standard-sample reruns.
 
 Five environment variables. With none of them set, every function below returns
 its input unchanged (the same objects) and nothing else happens, so each script
-runs exactly as at v2.1.0.
+runs exactly as at v2.1.0, apart from two corrections: fit_lcos_cmb.py's R
+(--bare_R restores the old form) and template_bias.py's BA.
 
     LCOS_SN_ZMIN      keep supernovae with zHD > ZMIN; one mask for the vector,
                       zHEL and the covariance rows and columns (Pantheon+ as
