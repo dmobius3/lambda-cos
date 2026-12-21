@@ -141,7 +141,8 @@ def versions():
     """The library stack a record was made with."""
     import platform
     from importlib.metadata import version
-    return {"python": platform.python_version(), **{m: version(m) for m in ("numpy", "scipy", "pandas", "emcee")}}
+    return {"python": platform.python_version(), **{m: version(m) for m in ("numpy", "scipy", "pandas", "emcee")},
+            "platform": platform.platform()}
 
 
 def record():

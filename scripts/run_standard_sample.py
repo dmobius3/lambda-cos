@@ -6,14 +6,21 @@ Each job runs as `python -u <script> <args>` from scripts/, single-threaded, fou
 once the jobs it reads from have finished, with
     LCOS_SN_ZMIN=0.01  LCOS_SN_ZHEL=1  LCOS_OUT=standard_sample
 and, for a chain, its pinned LCOS_SEED and its LCOS_STEPS_SCALE. The primary Λcos chain
-starts at k = 24. On v2.1.0's chain (k = 1) the 95% bound's Monte Carlo error is 0.0019 by
-batch means over 20 blocks and 0.0024 from the chain's effective size and the posterior
-density at the bound; rule R asks for 0.0005 (chain_diagnostics.py), and the error falls as
-1/√k, so k = 24 gives 0.0004 to 0.0005. Starting at 3 and doubling would stop at 24 too.
+starts at k = 24. On v2.1.0's chain (k = 1) the 95% bound's Monte Carlo error is 0.0022, the
+larger of the batch-means estimates over 20 blocks (0.0019) and 10 blocks (0.0022), and 0.0024
+from the chain's effective size and the posterior density at the bound; rule R asks for 0.0005
+(chain_diagnostics.py), and the error falls as 1/√k, so k = 24 gives about 0.00045 to 0.00049.
+A primary chain rule R sends back reruns at k = 48.
 
 Every file a job writes is registered to that job alone. provenance.json records, for each
-finished job, its arguments, seed and k, the SHA-256 of every input it read from the jobs it
-waits on, and of every file it wrote. From that record:
+finished job, its arguments, seed and k; the code, data and library stack it ran on (the
+commit, `git rev-parse HEAD`; whether git sees scripts/ and data/ as committed; the SHA-256 of
+every file git lists there; sample.versions(); the last two together are the pin); the SHA-256
+of every input it read from the jobs it waits on; and of every file it wrote. From that record:
+  - the runner starts only when scripts/ and data/ are committed and unchanged, and resumes or
+    reruns only on the pin and commit of the jobs already recorded, unless every recorded job
+    reruns (--rerun all); the pin is taken again before each launch, and a change stops every
+    later launch;
   - a job runs only when each job it waits on either finishes in this run or, if not selected,
     has a provenance entry whose files are on disk unchanged; otherwise the runner stops
     before moving or running anything (a missing prerequisite);
@@ -22,15 +29,17 @@ waits on, and of every file it wrote. From that record:
   - a job rule R sends back is rerun with --rerun, which first moves its records, and those of
     every job downstream of it through `after`, into superseded/, then reruns them all, with
     --scale for its new k;
-  - at the end, and with --verify, every recorded input must equal the current record of the
-    job that wrote it, every recorded file must be on disk unchanged, and the folder may hold
-    no file that no job wrote. A stale or changed record fails the run.
+  - at the end, and with --verify, every entry must name one commit, a clean tree and the
+    current pin; every recorded input must equal the current record of the job that wrote it,
+    every recorded file must be on disk unchanged, and the folder may hold no file that no job
+    wrote. A stale or changed record fails the run.
 "ALL DONE" means every job has a provenance entry and all of it agrees.
 
 Run from scripts/:
     python run_standard_sample.py                        every job
     python run_standard_sample.py --only lcdm,lcos       those jobs (records must not exist)
     python run_standard_sample.py --rerun lcos --scale lcos=48
+    python run_standard_sample.py --rerun all              every job again, on new code
     python run_standard_sample.py --verify               check the record, run nothing
 Logs: results/standard_sample/logs/<job>.log.
 """
@@ -44,10 +53,13 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, ".."))
 OUT = "standard_sample"
 FOLDER = os.path.join(HERE, "..", "results", OUT)
 PROV = os.path.join(FOLDER, "provenance.json")
-BASE_ENV = {"LCOS_SN_ZMIN": "0.01", "LCOS_SN_ZHEL": "1", "LCOS_OUT": OUT, "MPLBACKEND": "Agg",
+PINNED = ("scripts", "data")
+SPEC = {"zmin": 0.01, "zhel": True, "n_sn": 1590, "n_bao": 13}   # the frozen sample: chain_diagnostics.py holds every record to it
+BASE_ENV = {"LCOS_SN_ZMIN": str(SPEC["zmin"]), "LCOS_SN_ZHEL": "1" if SPEC["zhel"] else "0", "LCOS_OUT": OUT, "MPLBACKEND": "Agg",
             "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
             "VECLIB_MAXIMUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
 PARALLEL = 4
@@ -138,6 +150,27 @@ def sha(path):
         return hashlib.sha256(f.read()).hexdigest()
 
 
+def pin():
+    """The code, data and library stack: the commit; whether git sees scripts/ and data/ as committed;
+    the SHA-256 of every file git lists there (tracked, or untracked and not ignored); sample.versions().
+    "pin" hashes the files and the stack, so it survives commits elsewhere in the repository."""
+    sys.path.insert(0, HERE)
+    import sample
+
+    def git(*a):
+        return subprocess.run(["git", "-C", ROOT] + list(a), capture_output=True, text=True)
+    ls, head, st = git("ls-files", "-co", "--exclude-standard", "-z", "--", *PINNED), git("rev-parse", "HEAD"), git("status", "--porcelain", "--", *PINNED)
+    h = hashlib.sha256()
+    for f in sorted(set(x for x in ls.stdout.split("\0") if x)):
+        p = os.path.join(ROOT, f)
+        h.update(f.encode() + b"\0" + (sha(p) if os.path.exists(p) else "(deleted)").encode() + b"\n")
+    env = {"commit": head.stdout.strip() if head.returncode == 0 else None,
+           "clean": ls.returncode == 0 and st.returncode == 0 and st.stdout.strip() == "",
+           "files": h.hexdigest() if ls.returncode == 0 else None, "versions": sample.versions()}
+    env["pin"] = hashlib.sha256(json.dumps([env["files"], env["versions"]], sort_keys=True).encode()).hexdigest()
+    return env
+
+
 def load_prov():
     if not os.path.exists(PROV):
         return {}
@@ -158,9 +191,21 @@ def intact(prov, name):
     return e is not None and all(os.path.exists(os.path.join(FOLDER, f)) and sha(os.path.join(FOLDER, f)) == h for f, h in e["outputs"].items())
 
 
-def verify(prov):
-    """Problems with the record: changed or missing files, stale inputs, files no job wrote."""
+def verify(prov, cur):
+    """Problems with the record: entries on other code, data, libraries or commits; changed or missing
+    files; stale inputs; files no job wrote."""
     bad, owner = [], {}
+    if not cur["clean"]:
+        bad.append("scripts/ or data/ differ from the commit (git status)")
+    commits = sorted({e.get("env", {}).get("commit") or "none" for e in prov.values()})
+    if len(commits) > 1:
+        bad.append(f"the entries name {len(commits)} commits: " + ", ".join(commits))
+    for name, e in prov.items():
+        env = e.get("env", {})
+        if env.get("pin") != cur["pin"]:
+            bad.append(f"{name}: ran on other code, data or libraries than the current ones")
+        elif not env.get("clean") or not env.get("commit"):
+            bad.append(f"{name}: ran on uncommitted code or data")
     for name, e in prov.items():
         for f, h in e["outputs"].items():
             owner[f] = (name, h)
@@ -196,16 +241,24 @@ def main():
     a = ap.parse_args()
     os.makedirs(os.path.join(FOLDER, "logs"), exist_ok=True)
     prov = load_prov()
+    cur = pin()
     if a.verify:
-        bad = verify(prov)
+        bad = verify(prov, cur)
         print("\n".join(bad) if bad else f"record agrees: {len(prov)} of {len(JOBS)} jobs recorded", flush=True)
         return 1 if bad else 0
     scale = {s.split("=")[0]: int(s.split("=")[1]) for s in a.scale}
-    rerun = dependents([x for x in a.rerun.split(",") if x])
+    rerun = set(NAMES) if a.rerun == "all" else dependents([x for x in a.rerun.split(",") if x])
     only = set([x for x in a.only.split(",") if x]) | rerun or set(NAMES)
     for n in only | set(scale):
         if n not in NAMES:
             raise SystemExit(f"stop: no job {n}")
+    # the code: committed, and the recorded jobs' own unless every one of them reruns
+    if not cur["clean"] or not cur["commit"]:
+        raise SystemExit("stop: scripts/ and data/ must be committed and unchanged (git status), so the record can name the code")
+    other = sorted(n for n, e in prov.items() if (e.get("env", {}).get("pin"), e.get("env", {}).get("commit")) != (cur["pin"], cur["commit"]))
+    if set(other) - rerun:
+        raise SystemExit("stop: these jobs ran on other code, data, libraries or another commit than the current ones: "
+                         + ", ".join(other) + "; --rerun all reruns every job")
     # prerequisites: every job a selected job waits on finishes in this run or is recorded intact
     missing = sorted({d for n in only for d in BY[n][5] if d not in only and not intact(prov, d)})
     if missing:
@@ -246,7 +299,7 @@ def main():
                 lost = [f for f in outs if not os.path.exists(os.path.join(FOLDER, f))]
                 if proc.returncode == 0 and not lost:
                     j = BY[name]
-                    prov[name] = {"argv": proc.args[2:], "seed": j[2], "k": None if j[2] is None else int(proc.env_k),
+                    prov[name] = {"argv": proc.args[2:], "seed": j[2], "k": None if j[2] is None else int(proc.env_k), "env": proc.env_pin,
                                   "inputs": inputs, "outputs": {f: sha(os.path.join(FOLDER, f)) for f in outs}}
                     save_prov(prov)
                     done.add(name)
@@ -271,6 +324,12 @@ def main():
                 failed.append(name)
                 print(f"FAILED {name}: " + ("these records exist: " + ", ".join(here) if here else "no file names"), flush=True)
                 continue
+            now = pin()
+            if (now["pin"], now["commit"], now["clean"]) != (cur["pin"], cur["commit"], True):
+                failed.append("the code")
+                print(f"FAILED: scripts/, data/, the commit or the libraries changed during the run; {name} and every later job do not start", flush=True)
+                pending = []
+                break
             inputs = {f: sha(os.path.join(FOLDER, f)) for d in after for f in prov[d]["outputs"]}
             env = dict(os.environ, **BASE_ENV)
             for v in ("LCOS_SEED", "LCOS_STEPS_SCALE"):
@@ -282,7 +341,7 @@ def main():
             fh = open(os.path.join(FOLDER, "logs", f"{name}.log"), "w", encoding="utf-8")
             fh.write(f"# {' '.join(args)}  seed={env.get('LCOS_SEED')}  k={env.get('LCOS_STEPS_SCALE')}\n"); fh.flush()
             proc = subprocess.Popen([sys.executable, "-u"] + args, cwd=HERE, env=env, stdout=fh, stderr=subprocess.STDOUT)
-            proc.env_k = env.get("LCOS_STEPS_SCALE")
+            proc.env_k, proc.env_pin = env.get("LCOS_STEPS_SCALE"), now
             running[name] = (proc, fh, time.time(), inputs, outs)
             print(f"start  {name}: {' '.join(args)}" + (f"  seed {seed}, k {env['LCOS_STEPS_SCALE']}" if seed else ""), flush=True)
         if pending and not running and not any(set(j[5]) <= done for j in pending):
@@ -290,7 +349,7 @@ def main():
             print("FAILED: the remaining jobs wait on jobs that did not finish: " + ", ".join(j[0] for j in pending), flush=True)
             break
         time.sleep(2)
-    bad = verify(prov)
+    bad = verify(prov, pin())
     for b in bad:
         print("RECORD " + b, flush=True)
     if failed or bad:

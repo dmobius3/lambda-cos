@@ -5,9 +5,11 @@ The chains are named, not found: the 16 of the standard-sample runs (with no LCO
 v2.1.0's 15, which have no CPL chain). Each must exist with its records: a summary with the
 expected parameter names (the clock chains: their post-burn CSV, the results table and, with
 options set, clock_exponent_sample.json), 32 walkers and 5000k steps. With options set, every
-record's "sample" field must match this run's options at the chain's k, and all of them must
-name one supernova count and one library stack. A missing or malformed chain or record fails
-the rule. Every file read is listed with its SHA-256 in diagnostics.json.
+record's "sample" field must match this run's options at the chain's k and name the frozen
+sample (run_standard_sample.SPEC: zHD > 0.01, the zHEL prefactor, 1590 supernovae, 13 BAO
+rows), the runner's seed for that chain, and this process's library stack. A missing or
+malformed chain or record fails the rule. Every file read is listed with its SHA-256 in
+diagnostics.json.
 
 For every chain, with burn 1000k and τ emcee's integrated autocorrelation time on the post-burn
 chain with c = 5, as _summary.py records it (every τ finite and positive):
@@ -40,6 +42,7 @@ import sys
 import emcee
 import numpy as np
 
+import run_standard_sample as runner
 import sample
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -93,7 +96,8 @@ def main():
     expected = {n: p for n, p in EXPECTED.items() if act or n not in V210_ABSENT}
     res = {"what": "rule R on the named chains in this folder", "sample": mine, "files": {}, "chains": {}, "prior_rows": {}, "fail": []}
     fail = res["fail"]
-    versions = set()
+    here = sample.versions()
+    seed_of = {f: j[2] for j in runner.JOBS for f in j[4]}
 
     def need(fname, who):
         p = os.path.join(folder, fname)
@@ -103,20 +107,22 @@ def main():
         res["files"][fname] = sha(p)
         return p
 
-    n_sn = set()
-
     def same_sample(theirs, who, k):
-        """With options set: the record's sample is this run's (the options this process knows), at the chain's k."""
+        """With options set: the record's sample is this run's (the options this process knows) at the chain's k,
+        the frozen sample, the runner's seed for this chain, and this process's library stack."""
         if not act:
             return
         keys = [x for x in ("zmin", "zhel", "out") if mine.get(x) is not None]
         if theirs is None or any(theirs.get(x) != mine[x] for x in keys) or theirs.get("steps_scale") != k:
             fail.append(f"{who}: its sample record {theirs} does not match this run ({mine}) at k = {k}")
-        elif theirs.get("versions") is None or theirs.get("n_sn") is None:
-            fail.append(f"{who}: its sample record names no library versions or no supernova count")
-        else:
-            versions.add(json.dumps(theirs["versions"], sort_keys=True))
-            n_sn.add(theirs["n_sn"])
+            return
+        if any(theirs.get(x) != v for x, v in runner.SPEC.items()):
+            fail.append(f"{who}: its sample record is not the frozen sample {runner.SPEC}: "
+                        + ", ".join(f"{x} {theirs.get(x)}" for x in runner.SPEC if theirs.get(x) != runner.SPEC[x]))
+        if theirs.get("seed") != seed_of[f"{who}_chain.npy"]:
+            fail.append(f"{who}: seed {theirs.get('seed')}, the runner's is {seed_of[f'{who}_chain.npy']}")
+        if theirs.get("versions") != here:
+            fail.append(f"{who}: made on the stack {theirs.get('versions')}, not this process's {here}")
 
     clock_sample = None
     if any(n.startswith("clock_") for n in expected):
@@ -185,10 +191,6 @@ def main():
         print(f"{name:24s} k={k} tau_max={max(tau):6.1f} ess_min={min(ess):8.0f} R1-R3 "
               + ("ok" if r["R1_burn_ge_10tau"] and r["R2_post_ge_50tau"] and r["R3_ess_ge_1000"] else "FAIL")
               + (f"  s0<{r['s0_95UL']['value']:.5f} ± {r['s0_95UL']['mc_error']:.5f}" if "s0_95UL" in r else ""))
-    if len(versions) > 1:
-        fail.append(f"the summaries name {len(versions)} library stacks: {sorted(versions)}")
-    if len(n_sn) > 1:
-        fail.append(f"the summaries name {len(n_sn)} supernova counts: {sorted(n_sn)}")
     prim = res["chains"].get("lcos")
     if prim is None:
         fail.append("lcos: the primary chain was not examined")
