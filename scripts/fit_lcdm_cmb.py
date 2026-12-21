@@ -35,15 +35,16 @@ from scipy.linalg import cho_factor, cho_solve
 import matplotlib.pyplot as plt, corner
 
 from _summary import write_summary
+import sample
 
 parser = argparse.ArgumentParser(description="ΛCDM + SN + BAO + CMB distance priors.")
 parser.add_argument("--non_flat", action="store_true",
                     help="Sample Ω_Λ as a 4th parameter (non-flat ΛCDM).")
 args = parser.parse_args()
 
-nwalkers, nsteps, burn = 32, 5000, 1000
+nwalkers, nsteps, burn = sample.steps(32, 5000, 1000)
 data_dir = "../data/"
-out_dir = "../results/"
+out_dir = sample.out("../results/")
 non_flat = args.non_flat
 out_prefix = "lcdm_cmb_nonflat" if non_flat else "lcdm_cmb"
 
@@ -61,6 +62,7 @@ c = 299792.458
 sn = pd.read_csv(data_dir+"pantheon_plus.csv")
 z_sn, m = sn.zHD.values, sn.m_b_corr.values
 C = np.load(data_dir+"pantheon_plus_cov.npy")
+z_sn, m, C, z_hel = sample.sn(z_sn, m, C, data_dir)
 cfac = cho_factor(C)
 
 bao = pd.read_csv(data_dir+"desi_dr2_bao.csv")
@@ -89,7 +91,7 @@ def E_lcdm(z, Om, OL):
 def sn_chi2(Om, OL, MB):
     Ez = E_lcdm(zgrid_low, Om, OL)
     I = cumulative_trapezoid(1/Ez, zgrid_low, initial=0)
-    mu = 5*np.log10((1+z_sn)*(c/70)*transverse(np.interp(z_sn, zgrid_low, I), 1 - Om - OL - Omega_r)) + 25
+    mu = 5*np.log10((1+z_hel)*(c/70)*transverse(np.interp(z_sn, zgrid_low, I), 1 - Om - OL - Omega_r)) + 25
     d = m - MB - mu
     return float(d @ cho_solve(cfac, d))
 

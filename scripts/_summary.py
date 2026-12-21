@@ -40,6 +40,8 @@ import numpy as np
 import emcee
 from scipy.optimize import minimize
 
+import sample
+
 
 def write_summary(
     out_path,
@@ -126,6 +128,8 @@ def write_summary(
         "tau_max": tau_max,
         "acceptance": float(acceptance),
     }
+    if sample.record() is not None:   # only with LCOS_* options set
+        summary["sample"] = sample.record()
 
     with open(out_path, "w") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)

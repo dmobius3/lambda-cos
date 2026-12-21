@@ -35,6 +35,7 @@ from scipy.linalg import cho_factor, cho_solve
 import matplotlib.pyplot as plt, corner
 
 from _summary import write_summary
+import sample
 
 parser = argparse.ArgumentParser(description="Λcos + SN + BAO + CMB distance priors.")
 parser.add_argument("--omega_lambda", type=float, default=0.685,
@@ -43,9 +44,9 @@ parser.add_argument("--free_omega_lambda", action="store_true",
                     help="Sample Ω_Λ as a free parameter (4-param fit).")
 args = parser.parse_args()
 
-nwalkers, nsteps, burn = 32, 5000, 1000
+nwalkers, nsteps, burn = sample.steps(32, 5000, 1000)
 data_dir = "../data/"
-out_dir = "../results/"
+out_dir = sample.out("../results/")
 ΩΛ_fixed = args.omega_lambda
 free_OL = args.free_omega_lambda
 
@@ -71,6 +72,7 @@ c = 299792.458
 sn = pd.read_csv(data_dir+"pantheon_plus.csv")
 z_sn, m = sn.zHD.values, sn.m_b_corr.values
 C = np.load(data_dir+"pantheon_plus_cov.npy")
+z_sn, m, C, z_hel = sample.sn(z_sn, m, C, data_dir)
 cfac = cho_factor(C)
 
 bao = pd.read_csv(data_dir+"desi_dr2_bao.csv")
@@ -89,7 +91,7 @@ def E_lcos(z, s0, OL):
 def sn_chi2(s0, OL, MB):
     Ez = E_lcos(zgrid_low, s0, OL)
     I = cumulative_trapezoid(1/Ez, zgrid_low, initial=0)
-    mu = 5*np.log10((1+z_sn)*(c/70)*np.interp(z_sn, zgrid_low, I)) + 25
+    mu = 5*np.log10((1+z_hel)*(c/70)*np.interp(z_sn, zgrid_low, I)) + 25
     d = m - MB - mu
     return float(d @ cho_solve(cfac, d))
 

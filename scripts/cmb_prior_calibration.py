@@ -19,6 +19,8 @@ import contextlib, hashlib, io, json
 import numpy as np
 from scipy.optimize import minimize
 
+import sample
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 MARKER = "sampler = emcee.EnsembleSampler"
 # Chen, Huang & Wang 2019, JCAP 2019(02) 028, Table 1, Planck 2018 TT,TE,EE+lowE. None keeps the fit scripts' own constants.
@@ -71,7 +73,7 @@ for cname, P in CALIBRATIONS.items():
             ns["R_obs"], ns["R_err"], ns["lA_obs"], ns["lA_err"] = P["R"], P["R_err"], P["lA"], P["lA_err"]
             c = P["rho"] * P["R_err"] * P["lA_err"]
             ns["CMB_ICOV"] = np.linalg.inv([[P["R_err"]**2, c], [c, P["lA_err"]**2]])
-        with open(os.path.join(HERE, "..", "results", f"{name}_summary.json"), encoding="utf-8") as fh:
+        with open(sample.path(os.path.join(HERE, "..", "results", f"{name}_summary.json")), encoding="utf-8") as fh:
             summ = json.load(fh)
         names = list(summ["best_fit"])
         r = minimum(lambda x: -2 * ns["loglike"](x), [summ["best_fit"][p] for p in names])
@@ -86,5 +88,5 @@ for cname, P in CALIBRATIONS.items():
     out["dchi2_lcos_free_minus_nonflat"] = out["fits"]["lcos_cmb_freeOL"]["chi2"]["total"] - out["fits"]["lcdm_cmb_nonflat"]["chi2"]["total"]
     print(f"{cname}: Δχ²(Λcos free − non-flat ΛCDM) = {out['dchi2_lcos_free_minus_nonflat']:+.3f}")
     res["calibrations"][cname] = out
-with open(os.path.join(HERE, "..", "results", "cmb_prior_calibration.json"), "w", encoding="utf-8") as fh:
+with open(sample.path(os.path.join(HERE, "..", "results", "cmb_prior_calibration.json")), "w", encoding="utf-8") as fh:
     fh.write(json.dumps(res, indent=1, ensure_ascii=False) + "\n")

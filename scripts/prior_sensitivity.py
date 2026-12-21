@@ -20,7 +20,9 @@ support and drops out (constants are absorbed into normalization).
 
 import numpy as np, pandas as pd
 
-post = pd.read_csv("../results/lcos_post.csv")
+import sample
+
+post = pd.read_csv(sample.path("../results/lcos_post.csv"))
 s0 = post["s0"].values
 
 def weighted_quantile(x, w, q):
@@ -42,4 +44,4 @@ for name, w in priors.items():
     rows.append({"prior": name, "s0_median": median, "s0_95UL": ul95})
     print(f"{name:50s}  median={median:.4f}  95% UL={ul95:.4f}")
 
-pd.DataFrame(rows).to_csv("../results/prior_sensitivity.csv", index=False)
+pd.DataFrame(rows).to_csv(sample.path("../results/prior_sensitivity.csv"), index=False)

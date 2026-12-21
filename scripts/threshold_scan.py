@@ -18,6 +18,8 @@ import numpy as np, pandas as pd, matplotlib.pyplot as plt
 from scipy.integrate import cumulative_trapezoid
 from scipy.optimize import minimize
 
+import sample
+
 # ---------------- CONFIG ----------------
 ΩΛ = 0.685
 Om = 1 - ΩΛ          # 0.315
@@ -30,7 +32,13 @@ s_min, s_max, s_step = 0.01, 0.40, 0.01
 SN_BAO_95_UL = 0.171  # vertical CL line in Fig. 2
 
 data_dir = "../data/"
-out_dir = "../results/"
+out_dir = sample.out("../results/")
+if sample.active():   # the line at this sample's printed bound, and one row computed there
+    import json
+    with open(out_dir + "lcos_summary.json", encoding="utf-8") as f:
+        _s = json.load(f)
+    sample.matches(_s, out_dir + "lcos_summary.json")
+    SN_BAO_95_UL = sample.printed(_s)[1]
 
 # ---------------- DATA ----------------
 bao = pd.read_csv(data_dir+"desi_dr2_bao.csv")
@@ -71,6 +79,8 @@ def E_cpl(zgrid, w0, wa):
 
 # ---------------- SCAN ----------------
 svals = np.arange(s_min, s_max + s_step, s_step)
+if sample.active():
+    svals = np.sort(np.append(svals[~np.isclose(svals, SN_BAO_95_UL, rtol=0, atol=1e-9)], SN_BAO_95_UL))
 w0_list, wa_list, chi2_list = [], [], []
 
 for s0 in svals:

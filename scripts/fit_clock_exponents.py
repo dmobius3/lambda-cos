@@ -41,12 +41,14 @@ from scipy.integrate import cumulative_trapezoid
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 
+import sample
+
 
 # -----------------------------
 # Configuration
 # -----------------------------
 DATA_DIR = Path("../data")
-RESULTS_DIR = Path("../results")
+RESULTS_DIR = Path(sample.out("../results/"))
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 OMEGA_LAMBDA = 0.685
@@ -57,8 +59,8 @@ C_LIGHT = 299792.458  # km/s
 H0_SN = 70.0          # absorbed into M_B for SN likelihood
 
 NWALKERS = 32
-NSTEPS = 5000
-BURN = 1000
+NSTEPS = sample.scale(5000)
+BURN = sample.scale(1000)
 RNG_SEED = 12345
 
 
@@ -70,6 +72,7 @@ z_sn = pantheon["zHD"].to_numpy(float)
 m_b_corr = pantheon["m_b_corr"].to_numpy(float)
 
 cov_sn = np.load(DATA_DIR / "pantheon_plus_cov.npy")
+z_sn, m_b_corr, cov_sn, z_hel = sample.sn(z_sn, m_b_corr, cov_sn, DATA_DIR)
 cho_sn = cho_factor(cov_sn, lower=True, check_finite=False)
 
 ones_sn = np.ones_like(z_sn)
@@ -128,7 +131,7 @@ def sn_chi2(s0: float, n_exp: float, M_B: float) -> float:
         return np.inf
 
     I = np.interp(z_sn, z_grid, integral)
-    d_l_mpc = (1.0 + z_sn) * (C_LIGHT / H0_SN) * I
+    d_l_mpc = (1.0 + z_hel) * (C_LIGHT / H0_SN) * I
     if np.any(d_l_mpc <= 0) or np.any(~np.isfinite(d_l_mpc)):
         return np.inf
 
@@ -265,6 +268,8 @@ def summarize_chain(chain_post: np.ndarray, n_exp: float):
 # Main run
 # -----------------------------
 def main():
+    global LCDM_CHI2_MIN   # with LCOS_* options set: the folder's own ΛCDM minimum, or stop
+    LCDM_CHI2_MIN = sample.lcdm_baseline(RESULTS_DIR, LCDM_CHI2_MIN)
     rng = np.random.default_rng(RNG_SEED)
 
     models = [
