@@ -1,0 +1,25 @@
+{
+ "sample": {
+  "zmin": 0.01,
+  "zhel": true,
+  "out": "standard_sample",
+  "seed": 2026122031,
+  "steps_scale": 1,
+  "n_sn": 1590,
+  "n_bao": 13,
+  "versions": {
+   "python": "3.9.6",
+   "numpy": "2.0.2",
+   "scipy": "1.13.1",
+   "pandas": "2.3.3",
+   "emcee": "3.1.6",
+   "platform": "macOS-15.8.2-arm64-arm-64bit"
+  }
+ },
+ "chains": [
+  "clock_exponent_A_chain.npy",
+  "clock_exponent_B_chain.npy",
+  "clock_exponent_C_chain.npy",
+  "clock_exponent_D_chain.npy"
+ ]
+}
