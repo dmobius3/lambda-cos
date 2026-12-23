@@ -40,3 +40,16 @@ Thumbs.db
 *.local.*
 scratch/
 tmp/
+
+# Reruns, and the standard-sample files too large to keep (analysis/check_records.py)
+analysis/rerun/
+analysis/records/*.log
+results/standard_sample/superseded/
+results/standard_sample/logs/
+results/standard_sample/*_post.csv
+results/standard_sample/*_postburn.csv
+results/standard_sample/cpl_chain.npy
+results/standard_sample/lcos_chain.npy
+results/standard_sample/lcos_omegaL_*_chain.npy
+results/standard_sample/lcos_cmb_chain.npy
+results/standard_sample/lcos_cmb_freeOL_chain.npy
