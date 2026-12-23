@@ -47,7 +47,7 @@ The results above belong to the manuscript in [`paper/`](paper/) and use the ful
 | 95% limit on s₀ for Λcos, Ω_Λ = 0.685 held | 0.153 | 0.171 |
 | 95% limit on s₀ for Λcos, Ω_Λ free | 0.42 | 0.35 |
 
-Every B here has the sign Λcos excludes. The lean is largest with Ω_Λ free and no CMB, where it grows when the supernovae below z = 0.01 are kept. Two other combinations have the allowed sign, neither past 1.2σ: BAO with the CMB priors when R is built from α = Ω_m/(1 − s₀²), −0.054 (1.11σ), and supernovae with the CMB priors when R is built from Ω_m, −0.003 (0.75σ). [`sign_by_data.json`](analysis/records/sign_by_data.json) has all nine combinations. Each σ is the square root of the change in χ² against B = 0.
+Every B here has the sign Λcos excludes. The lean is largest with Ω_Λ free and no CMB, where it grows when the supernovae below z = 0.01 are kept. Two other combinations have the allowed sign, neither past 1.2σ: BAO with the CMB priors when R is built from α = Ω_m/(1 − s₀²), −0.054 (1.11σ), and supernovae with the CMB priors when R is built from Ω_m, −0.003 (0.75σ). BAO with the CMB priors has the excluded sign when R is built from Ω_m, +0.004 (2.15σ). [`sign_by_data.json`](analysis/records/sign_by_data.json) has all nine combinations. Each σ is the square root of the change in χ² against B = 0. The fits in both columns use the heliocentric prefactor, except for the limit 0.171, which is the manuscript's own and has zHD throughout.
 
 The template crossings of §IV need the matter density held at the input's 0.315. With the density fitted, none of CPL, BA and JBP crosses w = −1, at any s₀ tried between 0.01 and 0.40.
 
@@ -60,7 +60,7 @@ python check_records.py      # the production records against their hashes and s
 python run_all.py            # reruns every fit in this folder and compares it with its record (about ten minutes)
 
 cd ../scripts
-python run_standard_sample.py --rerun all    # reruns the 28 production jobs (hours; the longest chain alone took over four)
+python run_standard_sample.py --rerun all    # reruns the 28 production jobs (hours; the longest chain alone took over four); needs a git clone
 ```
 
 ---
@@ -166,9 +166,9 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 │   ├── wcdm_chain.npy, wcdm_post.csv, wcdm_summary.json, wcdm_corner.png
 │   ├── lcdm_cmb_*.{npy,csv,json,png}          Flat ΛCDM + CMB priors (§V.E)
 │   ├── lcdm_cmb_nonflat_*.{npy,csv,json,png}  Non-flat ΛCDM + CMB priors (§V.E)
-│   ├── lcos_cmb_*.{npy,csv,json,png}          Λcos at Ω_Λ = 0.685 + CMB priors (§V.E)
-│   ├── lcos_cmb_freeOL_*.{npy,csv,json,png}   Λcos with Ω_Λ free + CMB priors (§V.E)
-│   ├── lcos_cmb_{,freeOL_}bareR_*             The same two fits with R built from Ω_m, which §V.E quotes
+│   ├── lcos_cmb_*.{npy,json,png}              Λcos at Ω_Λ = 0.685 + CMB priors, R built from α
+│   ├── lcos_cmb_freeOL_*.{npy,json,png}       Λcos with Ω_Λ free + CMB priors, R built from α
+│   ├── lcos_cmb_{,freeOL_}bareR_*             The same two fits with R built from Ω_m, which §V.E quotes ({npy,csv,json,png})
 │   ├── cmb_prior_calibration.json             §V.E's comparison under each calibration of the distance priors
 │   ├── clock_exponent_{A,B,C,D}_chain.npy
 │   ├── clock_exponent_{A,B,C,D}_postburn.csv
@@ -201,7 +201,7 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 │   └── fig6_omegam_z.pdf                      §VI.C: Ω_m(z) diagnostic out to z = 3
 ├── paper/                                     LaTeX source for the manuscript
 │   ├── paper.tex                              REVTeX 4.2 single-source LaTeX (preamble + body + bibliography)
-│   ├── references.bib                         22 entries
+│   ├── references.bib                         23 entries
 │   ├── figures/                               Self-contained copies of ../figures/*.pdf
 │   ├── paper.pdf                              Compiled output (single-column, JCAP submission format)
 │   ├── Makefile                               Build pipeline (pdflatex + bibtex + pdflatex × 2)
@@ -395,7 +395,7 @@ R   = sqrt(Ω_m) * S_k(∫₀^z* dz/E(z)),  with α = Ω_m/(1 - s₀²) in place
 
 with z* = 1090 and Ω_r = 9.15 × 10⁻⁵ included in E(z) for the high-z integral. r_drag / r* = 147.05 / 144.39 is Planck 2018's base-ΛCDM ratio (TT,TE,EE+lowE), so the test assumes base-ΛCDM physics before recombination. S_k is the transverse comoving distance (sinh or sin of √|Ω_k| times the integral, over √|Ω_k|; the integral itself when flat), which non-flat ΛCDM also uses for its SN and BAO distances. R and ℓ_A enter as correlated Gaussians (correlation 0.46, Chen, Huang & Wang Table 1), and the z* integral runs on 6000 points uniform in ln(1+z).
 
-In R's definition one density is both the prefactor and the (1+z)³ coefficient inside the integral, and in Λcos that coefficient is α. The manuscript and the code up to v2.1.0 used Ω_m in the prefactor. The best fits do not move, because they sit at the floor of s₀. The limits can. On the full file, with Ω_Λ = 0.685 held, s₀ < 0.080 (Ω_m in R: 0.072). With Ω_Λ free, s₀ < 0.32 (Ω_m in R: 0.07) and Ω_Λ = 0.701 (Ω_m in R: 0.696). With Ω_Λ free, R and ℓ_A fix α and leave s₀ and Ω_Λ to trade against each other, so the choice matters most there. How much of α clusters as matter is not something the background can say; `--bare_R` keeps the other reading.
+In R's definition one density is both the prefactor and the (1+z)³ coefficient inside the integral, and in Λcos that coefficient is α. The manuscript and the code up to v2.1.0 used Ω_m in the prefactor. The best fits do not move, because they sit at the floor of s₀. The limits can. On the full file, with Ω_Λ = 0.685 held, s₀ < 0.080 (Ω_m in R: 0.072). With Ω_Λ free, s₀ < 0.32 (Ω_m in R: 0.07) and Ω_Λ = 0.701 (Ω_m in R: 0.696). With Ω_Λ free, R and ℓ_A fix α and leave s₀ and Ω_Λ to trade against each other, so the choice matters most there. Building R from α takes α to be the matter density that the CMB measures. That is an assumption: the priors come from ΛCDM fits and do not test it for Λcos. `--bare_R` keeps the other reading, Ω_m.
 
 ---
 
@@ -463,7 +463,7 @@ The files under `data/` are formatted derivatives of the public sources above, r
 ## Reproducibility notes
 
 - **Random seeding**: `fit_clock_exponents.py` sets `RNG_SEED = 12345`, which pins the walker initialization only; the `emcee` chain evolution itself is not seeded. The other MCMC scripts (`fit_lcdm.py`, `fit_lcos.py`, `fit_wcdm.py`) initialize walkers from `np.random.randn` without an explicit seed. In all cases run-to-run variations are within the posterior thickness, but they reach the quoted precision: five seeds of the canonical Λcos fit give an s₀ median of 0.066 ± 0.001, a 95% upper limit of 0.170 ± 0.001 and B₀₁ of 7.9 ± 0.2 (mean ± sample sd; `results/bayes_factor_seeds.csv`, each seed set with `np.random.seed` before its script ran), and the reported values are the first run's. For boundary-saturated fits (e.g. clock-exponent models B and D) the best-fit s₀ in the flat-likelihood region near the prior floor can vary between runs, while χ² and Δχ² reproduce to ~0.001.
-- **MCMC configuration**: 32 walkers, 5000 steps, 1000 burn-in across all fit scripts.
+- **MCMC configuration**: 32 walkers, 5000 steps, 1000 burn-in by default across all fit scripts.
 - **Numerical accuracy**: distance integrals use SciPy's `cumulative_trapezoid` on a 4000-point grid in z ∈ [0, 2.5] (or up to z\_max ≈ 2.4 from the BAO range). For the clock-exponent run the grid extends to 1.002 × max(z\_data).
 - **Working directory**: scripts are run from the `scripts/` subdirectory; paths resolve via `../data/` and `../results/`.
 - **Platform**: tested on macOS 14.x and Ubuntu 22.04 with Python 3.11. No GPU required.

@@ -1,9 +1,8 @@
 """The 95% limit on s0 with Ω_Λ free, where the posterior of s0 peaks, and two readings of the w_eff criterion.
 
 On the standard sample.
-1. literal   the criterion of criterion_matter.py with the CMB distance priors: the significance of
-             w_eff(z) < -1 for A or A + B in R, and the same for flat ΛCDM, where B = 0 and w_eff < -1 at every
-             redshift exactly when Ω_m < 0.315.
+1. literal   criterion_matter.py's sigma, that X falls at z, with the CMB distance priors, for A or A + B in R,
+             and the same for flat ΛCDM, where B = 0 and X falls at every redshift exactly when Ω_m < 0.315.
 2. variable  with 1 - Ω_Λ subtracted, the redshift where X = C - B [(1+z)³ - (1+z)] reaches zero in the two best
              fits without the CMB.
 3. limit     the 95% limit on s0 from supernovae and BAO with Ω_Λ free, by direct integration, without

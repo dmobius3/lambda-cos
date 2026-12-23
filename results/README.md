@@ -5,4 +5,4 @@
 - **`standard_sample_thinned/`** holds those eight chains with one step in k kept, so that every chain here has 5000 steps, 1000 of them burn-in. The limits in the summaries come from the full chains.
 - **`corrected_input/`** holds the four registered tests rerun on DESI's released BAO files.
 
-`../analysis/check_records.py` checks `standard_sample/` and the thinned chains against the hashes and the summaries. `run_standard_sample.py --rerun all` remakes the full files from their seeds, byte for byte on the recorded library stack (Python 3.9.6, numpy 2.0.2, scipy 1.13.1, emcee 3.1.6).
+`../analysis/check_records.py` checks `standard_sample/` and the thinned chains against the hashes and the summaries. `run_standard_sample.py --rerun all` remakes the full files from their seeds. It needs a git clone, not a ZIP or the Zenodo archive, because it asks git which files it is running. On the recorded library stack (Python 3.9.6, numpy 2.0.2, scipy 1.13.1, emcee 3.1.6) the chains, tables and summaries should repeat exactly. PDFs store the time they were made, so their hashes change.

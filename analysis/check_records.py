@@ -8,8 +8,8 @@ here has 5000 steps. provenance.json keeps the SHA-256 of every file, including 
 
 1. Every file on disk has the SHA-256 the runner recorded, and the files left out are the ones named above.
 2. scripts/ and data/ are the code and data the records were made with (the runner's own hash of them).
-3. Every chain gives its summary's medians and limits: the nine kept whole to 1e-9, the eight thinned ones
-   within five Monte Carlo errors of the full chain's.
+3. Every chain gives the means and the 95% limits on s0 in diagnostics.json: the nine kept whole to 1e-9, the
+   eight thinned ones within five Monte Carlo errors of the full chain's.
 4. rule R passed on every chain (diagnostics.json).
 
 `run_standard_sample.py --verify` is stricter: it asks for the full files and the original library stack, so

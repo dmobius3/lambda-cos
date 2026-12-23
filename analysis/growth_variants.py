@@ -3,7 +3,7 @@
 1. partial  a share x of α is smooth, 0 <= x <= s0² (x = s0² is Ω_m alone clustering). χ² against flat ΛCDM at the
             same α, and the share that costs 3.84, with the amplitude from the CMB and with it raised or lowered
             by 2%.
-2. literal  criterion_matter.py's criterion on BAO with the CMB priors and no supernovae, for A or A + B in R, and
+2. literal  criterion_matter.py's sigma on BAO with the CMB priors and no supernovae, for A or A + B in R, and
             for flat ΛCDM. Radiation is removed first. The standard sample must repeat limits.json.
 3. start    how far the changes in χ² at α = 0.302 move if radiation enters the starting rate at z = 1000 as well:
             the growing mode 1 + 1.5 a/a_eq, with the amplitude recalibrated to the same table.

@@ -5,7 +5,8 @@ Each script runs with LCOS_ANALYSIS_OUT set to rerun/, in the order its inputs n
 read or changed. A rerun on the library stack the records were made on (records/stack.json) should give the
 same numbers to the last digit; on another stack the minimizers stop at slightly different points. The
 tolerance is 1e-4 absolute or 1e-3 relative, and 10% for the few sampled quantities (emcee and Metropolis
-chains with fixed seeds).
+chains with fixed seeds). LOOSE names the numbers that the data or the chains do not pin down. They are counted,
+and reported when they move, but a move is not a failure.
 
 usage: python -B run_all.py                    everything, one script at a time (about ten minutes)
        python -B run_all.py --at_once 2        two scripts at a time (some use two processes each)
@@ -31,6 +32,9 @@ WRITES = {**{n: [f"{n}.json"] for n in AFTER}, "template_fits": ["template_fits.
           "standard_library/fits": ["fits.json"]}
 SAMPLED = ("posterior", "mixing")
 SKIP = ("what", "sha256")
+LOOSE = ("/tau_s0_",                                            # mixing times: one of the two chains mixes badly, which is its point
+         "clocks_free_OL/0/s0", "clocks_free_OL/0/Omega_L",     # two integer clocks whose best fits lie along a flat
+         "clocks_free_OL/1/s0", "clocks_free_OL/1/Omega_L")     # direction; their change in chi^2 is held to the tolerance
 
 
 def deposited(f):
@@ -61,10 +65,10 @@ def load(p):
 
 
 def compare(f, folder):
-    """(numbers compared, numbers equal, the largest difference and where, problems)"""
+    """(numbers compared, numbers equal, the largest difference and where, loose numbers that moved, problems)"""
     a, b = (dict(leaves(load(p))) for p in (deposited(f), folder / f))
     bad = [f"only in one: {k}" for k in sorted(set(a) ^ set(b))][:5]
-    n = same = 0
+    n = same = moved = 0
     top = (0.0, "")
     for k in a.keys() & b.keys():
         x, y = a[k], b[k]
@@ -77,11 +81,14 @@ def compare(f, folder):
         n += 1
         same += x == y
         d = abs(x - y)
+        if any(s in k for s in LOOSE):
+            moved += d > max(1e-4, 1e-3 * abs(x))
+            continue
         top = max(top, (d, k))
         rel = 0.10 if any(s in k for s in SAMPLED) else 1e-3
         if not d <= max(1e-4, rel * abs(x)):
             bad.append(f"{k}: {x} and {y}")
-    return n, same, top, bad
+    return n, same, top, moved, bad
 
 
 def main():
@@ -131,9 +138,10 @@ def main():
                 failed.append(f)
                 print(f"missing {f}")
                 continue
-            n, same, top, bad = compare(f, folder)
+            n, same, top, moved, bad = compare(f, folder)
             print(f"{'agrees' if not bad else 'DIFFERS'} {f}: {same} of {n} numbers identical"
-                  + (f"; largest difference {top[0]:.2g} at {top[1]}" if top[0] else ""))
+                  + (f"; largest difference {top[0]:.2g} at {top[1]}" if top[0] else "")
+                  + (f"; {moved} loose numbers moved" if moved else ""))
             for b in bad[:8]:
                 print("    " + b)
             failed += [f] if bad else []
