@@ -7,11 +7,13 @@ Fits that are not chains. The history is E² = A(1+z)³ + B(1+z) + C with A + B 
 | [`sign_fits.py`](sign_fits.py) | The (1+z) coefficient with either sign, on four sets of data; the integer clocks with Ω_Λ free |
 | [`sign_by_data.py`](sign_by_data.py) | The same coefficient on each combination of supernovae, BAO and CMB, and as the lowest supernova redshift rises |
 | [`criterion_matter.py`](criterion_matter.py) | The two parts of w_eff < −1 when 0.315 (1+z)³ is removed as matter and Ω_Λ is free: how significantly what is left falls with redshift, and how significantly it is positive |
+| [`criteria_grid.py`](criteria_grid.py) | The sign and w_eff parts of the published falsification criteria, on all 15 combinations of the data: Table 5 of the paper |
 | [`limits.py`](limits.py) | The 95% limit on s₀ with Ω_Λ free; the first of those two parts with the CMB priors |
 | [`cmb_grid.py`](cmb_grid.py) | Limits with the CMB distance priors by direct integration, for α and for Ω_m in the shift parameter |
 | [`cmb_summary.py`](cmb_summary.py) | The sign fit with DESI's (θ*, ω_b, ω_bc) summary of the CMB in place of (R, ℓ_A) |
-| [`template_density.py`](template_density.py) | CPL, BA and JBP fitted to Λcos as the held matter density changes; the reach of future BAO |
+| [`template_density.py`](template_density.py) | CPL, BA and JBP fitted to Λcos as the held matter density changes; the (1+z) coefficient with Ω_Λ = 0.685 held, or with w fitted too; the reach of future BAO |
 | [`template_fits.py`](template_fits.py) | BA and JBP with every parameter fitted, at 42 values of s₀ |
+| [`template_cmb.py`](template_cmb.py) | CPL, BA and JBP on supernovae and BAO with the CMB distance priors added, for α and for Ω_m in the shift parameter; and on Λcos with Ω_Λ fitted |
 | [`growth_fits.py`](growth_fits.py) | Growth with all of α clustering or only Ω_m, and what it adds to the limits and the sign fit |
 | [`growth_variants.py`](growth_variants.py) | Growth between those two; the same part without supernovae |
 | [`amplitude_and_profile.py`](amplitude_and_profile.py) | The growth results when the CMB amplitude has an error; a limit on β from the profile, with no prior |

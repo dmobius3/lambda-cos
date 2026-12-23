@@ -1,1068 +1,591 @@
-\documentclass[
-  aps,
-  prd,
-  onecolumn,         % JCAP-like single column; switch back to "reprint" for PRD two-column
-  nofootinbib,
-  longbibliography
-]{revtex4-2}
+% A sine-clock deformation of LambdaCDM and the sign of its (1+z) term.
+% amsart, 11 pt, one-inch margins. Build: pdflatex three times, or make.
+\documentclass[11pt]{amsart}
 
-\usepackage{amsmath}
-\usepackage{amssymb}
+\usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{caption}
+\usepackage{cite}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{xcolor}
+\usepackage{microtype}
 \usepackage{booktabs}
-\usepackage{array}        % for >{} column specifications
-\usepackage{calc}         % \real{} for fractional column widths
-\usepackage{longtable}    % retained for any longtable that survives cleanup
-\usepackage{tabularx}     % X columns auto-wrap long cell content
-\usepackage{placeins}     % \FloatBarrier keeps floats from drifting past sections
-\usepackage[hidelinks]{hyperref}   % links navigable but no colored boxes/borders
+\usepackage{array}
+\usepackage{float}% [H]: each figure and table stays where the prose places it
+\raggedbottom% a page that ends early keeps its text at the top and its gap at the foot
+% a light rule between table rows
+\newcommand{\rowrule}{\noalign{\vskip0.35ex{\color{black!22}\hrule height 0.4pt}\vskip0.35ex}}
+\newcommand{\apptable}{\small\renewcommand{\arraystretch}{1.25}}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em}
 
-% Keep [!ht] floats tight to their prose (cf. a0z paper).
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\bottomfraction}{0.8}
-\renewcommand{\textfraction}{0.07}
-\renewcommand{\floatpagefraction}{0.7}
-\setcounter{topnumber}{3}
-\setcounter{bottomnumber}{2}
-\setcounter{totalnumber}{4}
-
-% Pandoc helpers (see pandoc's default LaTeX template)
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Sine-Clock Deformation of LambdaCDM and the Sign of Its (1+z) Term},pdfauthor={Blake Shatto}}
+\urlstyle{same}
 
 \begin{document}
 
-\title{Apparent Phantom Crossing as Template Bias: \\
-       A Bounded-Clock Deformation of $\Lambda$CDM}
-
-\author{B.~Shatto}
+\title[A sine-clock deformation of $\Lambda$CDM]{A Sine-Clock Deformation of $\Lambda$CDM\\ and the Sign of Its $(1+z)$ Term}
+\author{Blake Shatto}
+\address{Independent Researcher, St.\ Petersburg, FL, USA\\ ORCID: 0009-0007-4419-1311}
 \email{bshatto.pe@gmail.com}
-\affiliation{St.~Petersburg, FL, USA}
-
-\date{\today}
+\date{}% amsart prints a date before any \thanks; the date is printed below
+\thanks{\textit{Date}: December 23, 2026\nopunct}% \nopunct: amsart adds no period
 
 \begin{abstract}
-DESI DR2 reports a 2.8--4.2$\sigma$ preference for dynamical dark energy in combined analyses, with standard $w_0 w_a$ fits favoring an apparent crossing of $w = -1$. We show that an expansion history that is non-phantom under the fiducial-matter split can produce apparent phantom crossings when analyzed with standard two-parameter templates. We construct a specific bounded-clock model, $\Lambda$cos, and constrain it using Pantheon+ and DESI DR2 BAO. At data-allowed parameter values, the induced CPL distortion is structurally present but modest ($w_0 \approx -1.02$) and of opposite sign in $w_a$, establishing the mechanism without reproducing the DESI best-fit amplitude.
-
-The $\Lambda$cos model yields $H^2(z)/H_0^2 = \alpha(1+z)^3 - \beta(1+z) + \Omega_\Lambda$, where $\alpha$ and $\beta$ are determined by a single parameter $s_0$ and a fixed reference value $\Omega_\Lambda = 0.685$. Under the fiducial-matter diagnostic split, the model satisfies $w_{\rm eff}(z) > -1$ for all $z \geq 0$, recovers the fiducial flat $\Lambda$CDM limit as $s_0 \to 0$, and contains a negative $(1+z)^1$ term in $H^2$ absent from the four canonical FLRW density scalings. A joint MCMC fit to Pantheon+ (1701 SNe Ia) and DESI DR2 BAO (13 data points) yields $\Delta\chi^2 = +0.32$ relative to flat $\Lambda$CDM at the same parameter count, with $s_0 < 0.171$ (95\% CL, flat prior). The 95\% upper limit on $s_0$ ranges from $0.107$ to $0.198$ across prior choices and from $0.153$ to $0.338$ across fixed $\Omega_\Lambda$ values of $0.68$--$0.715$. Adding compressed Planck distance priors moves the preferred $\Omega_\Lambda$ to 0.691--0.696, within the SN+BAO range, and fixing it at 0.685 costs $\Delta\chi^2 \approx +8$; with $\Omega_\Lambda$ free, $\Lambda$cos matches flat $\Lambda$CDM, while non-flat $\Lambda$CDM fits better at equal parameter count through a small curvature, by $\Delta\chi^2 = 5.1$ with priors derived in base $\Lambda$CDM and 1.0 with priors derived in $\Lambda$CDM$+\Omega_k$. A growth-level consistency check using DESI DR1 full-shape ShapeFit growth amplitudes gives $\Delta\chi^2_{\rm RSD} < 0.3$ relative to flat $\Lambda$CDM at the posterior median and the 95\% upper limit of $s_0$.
+Set the cosmological constant aside, and let a time $t$ advance as $a^{-1/2}$ per unit of cosmic time, so that matter alone makes the scale factor $a$ grow steadily. If $a$ is instead another smooth, odd function of $t$, its first departure from this growth is in general a $(1+z)$ term in $H^2$: negative if it falls behind, positive if it runs ahead. Flat $\Lambda$CDM is the border between the two. $\Lambda$cos, $H^2/H_0^2=\alpha(1+z)^3-\beta(1+z)+\Omega_\Lambda$, falls behind. Its scale factor is proportional to $\sin(t/2)$, the complement of a wave $\cos(t/2)$: the two squares share a fixed total. Its one new parameter is $s_0$, the sine's value today. We test it with Pantheon+ supernovae at $z > 0.01$, DESI DR2 baryon acoustic oscillations (BAO), Planck distance priors and DESI DR1 growth data. No $\Lambda$cos fit to the supernovae and BAO improves on flat $\Lambda$CDM. They give $s_0 < 0.42$ (95\%, flat priors) with $\Omega_\Lambda$ free. Fitted with either sign and $\Omega_\Lambda$ free, the coefficient leans positive, which $\Lambda$cos and flat $\Lambda$CDM both exclude, at a nominal $2.09\sigma$. Read at $2\sigma$, this meets a criterion for falsifying $\Lambda$cos that we published in May 2026. The lean is largely the known preference of these data for $w > -1$, and Fontanet et al.\ found it independently in nearly the same data. With the Planck priors, applied to $\alpha$ as the matter density, it falls to $0.33\sigma$. Without these priors, growth data leave it at $2.07\sigma$ if their amplitude is free. With the amplitude taken from the CMB, they lower it to $1.26\sigma$ if all of the $(1+z)^3$ term clusters, and lower the limit to $s_0 < 0.12$ if only $\alpha-\beta$ does. The data leave the sign open.
 \end{abstract}
 
 \maketitle
 
-% Body inlined (was body.tex). Edit directly.
-
 \section{Introduction}\label{sec:intro}
 
-The DESI collaboration's second data release \cite{ref1} presents the most
-precise baryon acoustic oscillation measurements to date, spanning
-$0.3 < z < 2.3$ across seven tracer populations. Combined
-with Type Ia supernovae (Pantheon+ \cite{ref2}) and CMB calibration (Planck
-\cite{ref3}), the data favor a time-varying dark energy equation of state
-over the cosmological constant at 2.8--4.2$\sigma$ within standard
-two-parameter parameterizations.
+A spatially flat universe of matter and a cosmological constant expands as $E^2 \equiv H^2/H_0^2 = \Omega_m(1+z)^3 + \Omega_\Lambda$. This paper is about one further term, a multiple of $1+z$, and about what its sign would say. Set the constant aside and choose a time variable $t$ that advances as $a^{-1/2}$ per unit of cosmic time, so that matter alone makes the scale factor $a$ grow at a steady rate. A scale factor that is a smooth, odd function of $t$ gives no term in $(1+z)^2$, so its leading departure from steady growth is in general a term in $1+z$, negative if it falls behind and positive if it runs ahead (§\ref{sec:oneplusz}). At this order flat $\Lambda$CDM is the border between the two, and the sign of the term says on which side the expansion lies.
 
-The inferred evolution follows the Chevallier-Polarski-Linder (CPL)
-parameterization $w(a) = w_0 + w_a(1-a)$ \cite{ref4,ref5}, with best-fit values
-suggesting $w_0 \approx -0.75$ and $w_a \approx -0.86$. This implies a crossing of
-$w = -1$ near $z \approx 0.5$. In minimally coupled canonical single-field dark
-energy, crossing $w = -1$ is forbidden; realizing such behavior generally
-requires additional structure, such as noncanonical dynamics, multiple
-fields, interactions, or modified gravity \cite{ref6,ref7}. Cort\^{e}s and Liddle
-\cite{ref8} flag the crossing location at the center of the observable
-window as a ``substantial and unsettling coincidence.'' The DESI
-extended analysis \cite{ref9} reports consistent phantom-crossing behavior
-across five additional parameterizations (BA \cite{ref10}, JBP \cite{ref11},
-exponential, logarithmic, and model-free binned).
+$\Lambda$cos is a one-parameter deformation of flat $\Lambda$CDM that falls behind. It takes a wave and its complement, $\cos^2(t/2) + \sin^2(t/2) = 1$, reads the two squares as shares of a fixed total, and lets the scale factor be proportional to $\sin(t/2)$. The growth rate in $t$ is then proportional to the wave, and falls as the scale factor rises. The coefficient of $(1+z)$ is negative at every nonzero deformation, and flat $\Lambda$CDM is the limit in which the term vanishes. A positive coefficient would therefore exclude $\Lambda$cos, and flat $\Lambda$CDM with it.
 
-The possibility that apparent phantom crossings can arise from
-parameterization choice has been recognized. Linder and Huterer \cite{ref12}
-demonstrated that the CPL form introduces systematic bias when the true
-$w(z)$ lies outside its functional family. Shafieloo, Sahni, and
-Starobinsky \cite{ref13} showed that model-dependent reconstruction can
-produce spurious features, including phantom crossings, when applied to
-models outside the fitting basis. More recently, several groups have
-examined whether the DESI signal specifically could reflect such
-artifacts \cite{ref8,ref14}. Related analyses argue that CPL truncation
-can inject information not supported by the data \cite{ref21}, and that
-local goodness-of-fit improvements for phantom crossing do not persist
-under global Bayesian model comparison \cite{ref22}.
+The two models are hard to tell apart. $\Lambda$cos keeps the matter era of flat $\Lambda$CDM, and a fitted matter density absorbs almost all of a small deformation at the precision of current distances. No $\Lambda$cos fit that combines supernovae with baryon acoustic oscillations (BAO) improves on flat $\Lambda$CDM. What follows is a limit on the deformation and a test of the assumed sign, not evidence for the model.
 
-The key question is not whether phantom crossings can be fitted to
-current data, but whether they are physically required, or instead arise
-as artifacts of the fitting template applied to an expansion history that is non-phantom under the fiducial-matter split defined in Sec.~\ref{sec:weff-proof}. The present paper contributes to this discussion in two ways.
+\newpage
 
-\pagebreak
+Current data bear on that sign. The second data release (DR2) of the Dark Energy Spectroscopic Instrument (DESI) measures distances from BAO. Combined with the cosmic microwave background (CMB) and Type Ia supernovae, they prefer an evolving equation of state $w$ to a cosmological constant by $2.8\sigma$ to $4.2\sigma$, depending on the supernova sample \cite{DESI2}, and by $3.2\sigma$ to $3.4\sigma$ with later revisions of the three samples \cite{Popovic,Hoyt}. Without the CMB, Efstathiou finds about $1.6\sigma$ and $2.0\sigma$ from BAO and two newer supernova compilations. The second falls to about $0.25\sigma$ when only supernovae above $z = 0.1$ are used, and that analysis sees no compelling case for evolving dark energy until small systematic errors are better understood \cite{Efstathiou}. DESI's fits put $w$ above $-1$ today. A positive $(1+z)$ term beside matter and a constant does the same.
 
-First, we construct a specific bounded-clock model ($\Lambda$cos), a one-parameter
-deformation of fiducial flat $\Lambda$CDM whose diagnostic effective residual
-remains non-phantom under the fiducial-matter split, providing a
-falsifiable model rather than a generic cautionary argument. The model yields $H^2(z)/H_0^2 = \alpha(1+z)^3
-- \beta(1+z) + \Omega_\Lambda$, for which $w_{\rm eff}(z) > -1$ follows
-analytically for all $z \geq 0$, and which recovers the fiducial flat
-$\Lambda$CDM limit as its single new parameter $s_0 \to 0$. 
+The term itself is not new. Alam et al.\ included it in a polynomial expansion law fitted to supernovae \cite{Alam}. With a positive coefficient it is the contribution of a network of domain walls with equation of state $w = -2/3$, which An, Han and Zhang have fitted to current data \cite{AHZ}. A negative one corresponds to walls of negative energy density, which Nemiroff, Joshi and Patla include in a survey of negative energies \cite{NJP}, and it arises in an analogue model of freezing lakes, where the geometry of the ice layer sets the sign \cite{Niehof}. Fits that allow either sign have given coefficients of $-0.058 \pm 0.084$ \cite{Zhang} and $-0.034 \pm 0.075$ \cite{Vazquez}, the second with spatial curvature free, and both are consistent with zero. Fontanet et al.\ obtain the term from a modified theory of gravity and fit it to supernovae and DESI DR2. With Pantheon+ they find a positive coefficient at about $1.9\sigma$, and a value within $1\sigma$ of zero once CMB data are added or the supernovae are replaced by CMB data \cite{Fontanet}. $\Lambda$cos differs from all of these in where the sign comes from: its scale factor is a sine in the phase $t$, which makes the coefficient negative. To these fits we add a limit on a model that allows only the negative sign, and a test of that sign against growth data.
 
-Second, we test the template bias mechanism quantitatively: we show that CPL, BA, and JBP
-all produce apparent phantom crossings when fitted to $\Lambda$cos distances,
-and we scan the full parameter range to determine the amplitude of the
-induced distortion at data-allowed values. At the 95\% upper limit
-$s_0 < 0.171$ from a joint Pantheon+ and DESI DR2 BAO fit, the CPL
-recovery gives $w_0 \approx -1.02$ with positive $w_a$, establishing the
-structural mechanism while falling short of the DESI best-fit amplitude
-and sign. 
+The fits for evolving dark energy use the Chevallier-Polarski-Linder (CPL) template, $w(a) = w_0 + w_a(1-a)$ \cite{CP,Linder}, and their central values cross $w = -1$. A template can return a crossing that the underlying history does not have. This has been shown for quintessence models fitted with CPL \cite{PNP,ShS}, and a wrong matter density makes even a cosmological constant appear to evolve \cite{SSS,Lee}. DESI's extended analysis, on the other hand, finds consistent trends across templates and non-parametric methods \cite{Lodha}. $\Lambda$cos adds an example of the density effect (Appendix~\ref{app:template}).
 
-The goal is not to claim that $\Lambda$cos explains the full DESI
-preference, but to provide a specific bounded-clock model in which the size and
-sign of template-induced phantom behavior can be computed and confronted
-with current data.
+\section{The model and its sign}\label{sec:model}
 
-The paper is organized as follows. Sec.~\ref{sec:lcos-model} constructs the $\Lambda$cos model
-from a one-parameter bounded-clock construction and selects the clock exponent by
-matter-era scaling. Sec.~\ref{sec:weff-proof} proves $w_{\rm eff} > -1$ for $z \geq 0$ under the fiducial-matter diagnostic split. Sec.~\ref{sec:template-bias} demonstrates the template bias mechanism and scans
-its amplitude. Sec.~\ref{sec:obs-constraints} presents observational constraints including
-prior sensitivity, $\Omega_\Lambda$ robustness, and CMB distance priors. Sec.~\ref{sec:predictions}
-collects predictions and falsification criteria. Sec.~\ref{sec:discussion} discusses the
-results.
+\subsection{Construction}\label{sec:construction}
 
-\section{The $\Lambda$cos Model}\label{sec:lcos-model}
+$\Lambda$cos is built from a wave and its complement,
+\begin{equation}
+\Psi = \cos(t/2), \qquad S = \sin(t/2), \qquad \Psi^2 + S^2 = 1, \qquad 0 < t \leq \pi,
+\label{eq:wave}
+\end{equation}
+where $t$ is a dimensionless phase, not cosmic time. The two are the lowest harmonics on a circle, $t \to t + 2\pi$, with antiperiodic boundary conditions, and $t$ is measured from the maximum of $\Psi$. We read the two squares as shares of a fixed total, and let $S$ be the scale factor up to a constant,
+\begin{equation}
+1 + z = \frac{s_0}{S},
+\label{eq:ansatz}
+\end{equation}
+where $s_0$ is the value of $S$ today. As the phase advances, weight passes from $\Psi^2$ to $S^2$, and $s_0^2$ is the share that has passed by today. Since $dS/dt = \Psi/2$, $S$ grows at a rate set by what is left in $\Psi$, and its growth slows as $\Psi$ is used up. This picture motivates the model and does not derive it. The identity holds for any angle. The physical input is a set of choices: $S$ as the scale factor and, below, a power-law rate with $n = -1/2$, $\tau$ as proportional to cosmic time without a cosmological constant, and the constant as a separate term.
 
-\subsection{Background construction}\label{sec:ansatz}
-
-We construct a one-parameter deformation of the fiducial flat $\Lambda$CDM expansion history
-using a bounded auxiliary variable $S\in(0,1]$, related to redshift by
-$1 + z = s_0/S$, where $s_0$ is the present-epoch value of $S$. A bounded
-function of a monotonic phase variable $t$ enters the bounded-clock
-family if it satisfies three structural requirements: $S$ is bounded
-above by unity, $S \to 0$ at early times ($t \to 0$), and no additional
-shape parameter is introduced beyond $s_0$. The choice $S = \sin(t/2)$
-satisfies all three on the monotonic branch
-$0 < t \leq \pi$.
-
-The redshift relation $1+z=s_0/S$ maps $S$ to the FLRW scale factor through
-$a/a_0=S/s_0$. This is a kinematic identification through the observed
-redshift; the full expansion dynamics are specified in Sec.~\ref{sec:hubble}.
-The $\Lambda$CDM limit corresponds to
-$s_0 \to 0$ with $S/s_0$ held fixed, in which the trigonometric corrections
-vanish and $S/s_0$ reduces to a conventional scale factor.
-
-Any bounded function satisfying these three requirements defines a member
-of the bounded-clock family. Within the power-law clock subfamily, the
-exponent is not free: the matter-era Friedmann scaling
-$H^2 \propto (1+z)^3$ at high redshift uniquely selects $n = -1/2$
-(Sec.~\ref{sec:clock}), and all integer alternatives are ruled out
-empirically at $\Delta\chi^2 > 60$ (Appendix~A). Among bounded functions
-compatible with the selected exponent, $S = \sin(t/2)$ yields a finite
-polynomial $H^2(z)$ in $(1+z)$ with coefficients determined by $s_0$ alone, permitting an analytic proof that
-$w_{\rm eff} > -1$ for $z \geq 0$ under the fiducial-matter diagnostic split (Sec.~\ref{sec:weff-proof}) and
-direct comparison with standard FLRW density scalings. Alternative
-bounded parameterizations satisfying the same constraints would
-generically yield transcendental, rational, or infinite-series
-expressions for $H^2(z)$, rather than the finite two-term polynomial
-obtained here.
-
-\subsection{Clock selection}\label{sec:clock}
-
-The phase variable $t$ and an auxiliary clock parameter $\tau$ are related
-by a clock rate. From $S = \sin(t/2)$, the associated non-vacuum scaling
-is governed by:
-
-\[\frac{1}{S}\frac{dS}{d\tau} = \frac{\cos(t/2)}{2\sin(t/2)} \cdot \frac{dt}{d\tau}\]
-
-This quantity is not yet the physical Hubble parameter. It defines the
-redshift-dependent scaling of the non-vacuum contribution that enters the
-Friedmann equation as one additive term in $H^2/H_0^2$. The cosmological
-constant enters as a separate component in Sec.~\ref{sec:hubble}, where the
-physical dimensionless Hubble rate $E^2(z)$ is assembled.
-
-\pagebreak
-
-For a power-law clock $dt/d\tau = S^n$, the non-vacuum scaling gives
-$(1/S)(dS/d\tau) = \tfrac{1}{2}\cos(t/2)\,S^{n-1}$. The power-law form is the minimal
-one-parameter family relating the phase variable to the clock parameter; more general clocks
-$dt/d\tau = f(S)$ would introduce functional freedom beyond a single exponent
-and are not considered here. Consistency with the observed
-matter-dominated expansion at high redshift requires $H^2 \propto \rho_m \propto S^{-3}$
-\cite{ref15}, which uniquely selects the clock exponent within the
-power-law family. At high
-redshift ($S \to 0$), $\cos(t/2) \to 1$, and the requirement $(1/S)(dS/d\tau) \propto S^{-3/2}$
-selects $n - 1 = -3/2$, giving:
-
-\[\frac{dt}{d\tau} = S^{-1/2} = \sin^{-1/2}(t/2)\]
-
-With this clock, the exact non-vacuum kernel is:
-
-\[\frac{1}{S}\frac{dS}{d\tau} = \frac{\sqrt{1 - S^2}}{2S^{3/2}}\]
-
-The $\sqrt{1-S^2}$ factor equals unity at high $z$ and generates the $(1+z)^1$
-correction at low $z$ (Sec.~\ref{sec:1z-term}). For the tested integer alternatives, $n = +1$,
-$0$, $-1$ give $(1/S)(dS/d\tau) \propto (1+z)^0$, $(1+z)^1$, $(1+z)^2$, respectively. Only $n =
--1/2$ gives the matter-era scaling $(1+z)^{3/2}$. This was verified against
-the joint Pantheon+ and DESI DR2 BAO data, where all three integer-power
-alternatives give $\Delta\chi^2 > 60$ relative to $\Lambda$CDM (Appendix A).
+To connect the phase to cosmic time we use a dimensionless parameter $\tau$, in which the phase advances at a power-law rate, $dt/d\tau = S^n$, so that
+\begin{equation}
+\frac{1}{S}\frac{dS}{d\tau} = \frac{1}{2}\,\Psi\, S^{\,n-1}.
+\label{eq:rate}
+\end{equation}
+Since $S$ is proportional to the scale factor, this is proportional to the Hubble rate if $\tau$ is proportional to cosmic time. We take that to hold without a cosmological constant. This assumption is what turns the clock into an expansion law: it makes the square of Eq.~(\ref{eq:rate}) proportional to the non-vacuum part of $H^2$, and we add the constant below as a separate term. The exponent is matched to the matter era. At high redshift $\Psi$ tends to 1 and the rate scales as $(1+z)^{1-n}$, while matter-dominated expansion has $H \propto (1+z)^{3/2}$ \cite{Weinberg}, which selects $n = -1/2$. The data reject the integer choices $n = 0$, $-1$ and $+1$ (Appendix~\ref{app:clock}).
 
 \subsection{The Hubble rate}\label{sec:hubble}
 
-Using $1 + z = s_0/S$, we write $S = s_0/(1+z)$. Squaring the non-vacuum
-kernel gives
-\[
-\left(\frac{1}{S}\frac{dS}{d\tau}\right)^2
-= \frac{1-S^2}{4S^3}.
-\]
-Using $S=s_0/(1+z)$,
-\[
-\frac{1-S^2}{4S^3}
-=
-\frac{1-s_0^2/(1+z)^2}{4s_0^3/(1+z)^3}
-=
-\frac{(1+z)\left[(1+z)^2-s_0^2\right]}{4s_0^3}.
-\]
-Normalizing by the $z=0$ value, $(1-s_0^2)/(4s_0^3)$, defines
-\[
-\mathcal{K}(z;\,s_0)
-=
-\frac{(1+z)^3-s_0^2(1+z)}{1-s_0^2},
-\]
-with $\mathcal{K}(0;\,s_0) = 1$ by construction. The
-cosmological constant, as a vacuum energy density independent of the
-expansion history, enters the Friedmann equation \cite{ref15} as a separate
-additive component. The physical dimensionless Hubble rate is then:
+Squaring Eq.~(\ref{eq:rate}) at $n = -1/2$, setting $S = s_0/(1+z)$ and normalizing to $z = 0$ gives the non-vacuum part of $H^2$ relative to its value today,
+\begin{equation}
+\mathcal{K}(z; s_0) = \frac{\Psi^2/S^3}{\Psi_0^2/s_0^3} = \frac{(1+z)^3 - s_0^2\,(1+z)}{1 - s_0^2}, \qquad \mathcal{K}(0; s_0) = 1 ,
+\label{eq:K}
+\end{equation}
+with $\Psi_0$ the value of $\Psi$ today. The two terms of the numerator are those of $\Psi^2 = 1 - S^2$: the 1 gives the matter term of flat $\Lambda$CDM, and $-S^2$ gives the new term with its minus sign. The squared cosine gives the model its name.
 
-\[E^2(z) \equiv \frac{H^2(z)}{H_0^2} = (1 - \Omega_\Lambda)\,\mathcal{K}(z;\,s_0) + \Omega_\Lambda\]
+The cosmological constant enters the Friedmann equation as a separate term, so that
+\begin{equation}
+E^2(z) \equiv \frac{H^2(z)}{H_0^2} = (1 - \Omega_\Lambda)\,\mathcal{K}(z; s_0) + \Omega_\Lambda
+= \alpha\,(1+z)^3 - \beta\,(1+z) + \Omega_\Lambda,
+\label{eq:E2}
+\end{equation}
+with
+\begin{equation}
+\alpha = \frac{\Omega_m}{1 - s_0^2}, \qquad \beta = \frac{\Omega_m s_0^2}{1 - s_0^2}, \qquad \Omega_m \equiv 1 - \Omega_\Lambda.
+\label{eq:alphabeta}
+\end{equation}
+For $s_0 > 0$ the coefficient $\alpha$ of $(1+z)^3$ is larger than $\Omega_m$, and we call it the dressed matter coefficient.
 
-$\Omega_\Lambda = 0.685$ is taken as a fixed reference value; Sec.~\ref{sec:omega-sensitivity} tests
-the sensitivity of the results across the range 0.68--0.715.
-The expansion rate $E^2(z)$ is the physical output of the construction;
-all observational predictions in this paper, including distances, growth,
-and template fits, follow from it.
+This is an expansion law for a spatially flat background. We propose no field content for it, and it does not say how perturbations grow. Section~\ref{sec:growth} tests two assumptions about that. The clock ends at $S = 1$, where $\mathcal{K} = 0$ but $E^2 = \Omega_\Lambda$, so we use the model only for $z \geq 0$.
 
-Expanding:
+We hold $\Omega_\Lambda$ at a reference value of 0.685, which matches the Planck 2018 value $\Omega_m = 0.315$ \cite{Planck18}, and vary it in §\ref{sec:olambda}. Planck's value is derived in flat $\Lambda$CDM. It carries over to $\Lambda$cos only if the CMB measures $\Omega_m$ and not the coefficient $\alpha$ (Appendix~\ref{app:cmb}), so here it is a reference, not a measurement. With $\Omega_\Lambda$ fixed, $s_0$ takes the place of the matter density fitted in flat $\Lambda$CDM, and the two models have the same number of fitted parameters. As $s_0 \to 0$, Eq.~(\ref{eq:E2}) becomes flat $\Lambda$CDM with matter density $1 - \Omega_\Lambda$.
 
-\[\frac{H^2(z)}{H_0^2} = \frac{1 - \Omega_\Lambda}{1 - s_0^2}(1+z)^3 - \frac{(1 - \Omega_\Lambda)\,s_0^2}{1 - s_0^2}(1+z) + \Omega_\Lambda\]
+Equation~(\ref{eq:E2}) omits radiation. With $\Omega_r = 9.15 \times 10^{-5}$ and $\Omega_m = 1 - \Omega_\Lambda - \Omega_r$, $E$ would change in the $\Lambda$CDM limit by a fraction $3.2 \times 10^{-4}$ at $z = 2.33$, the highest redshift in the BAO data. Appendix~\ref{app:cmb} includes it.
 
-Defining $\alpha \equiv (1-\Omega_\Lambda)/(1-s_0^2)$ and $\beta \equiv (1-\Omega_\Lambda)s_0^2/(1-s_0^2)$, the
-expression reads $H^2/H_0^2 = \alpha(1+z)^3 - \beta(1+z) + \Omega_\Lambda$, with $\alpha - \beta + \Omega_\Lambda = 1$
-enforcing $E(0) = 1$. Radiation ($\Omega_r \approx 9 \times 10^{-5}$) is omitted; its
-contribution is below 0.3\% at all redshifts probed by the datasets used
-here ($z < 2.4$).
+\subsection{The sign of the $(1+z)$ term}\label{sec:oneplusz}
 
-In the baseline fits, $\Omega_\Lambda$ is fixed to the reference value above, so the
-cosmological degree of freedom replacing $\Omega_m$ is $s_0$. The baseline $\Lambda$cos
-and flat $\Lambda$CDM comparisons therefore use the same number of fitted
-parameters: $s_0$, $H_0 r_d$, and $M_B$ for $\Lambda$cos; $\Omega_m$, $H_0 r_d$, and $M_B$ for
-flat $\Lambda$CDM. The fiducial flat $\Lambda$CDM expansion history is recovered as $s_0 \to 0$, where $\alpha \to 1 - \Omega_\Lambda$ and $\beta \to 0$.
+Radiation enters $H^2$ as $(1+z)^4$, matter as $(1+z)^3$, curvature as $(1+z)^2$ and a cosmological constant as $(1+z)^0$. $\Lambda$cos adds a term in $(1+z)$, and its coefficient $-\beta$ is negative for every $s_0 > 0$. A component of positive density with constant $w = -2/3$ would scale in the same way, with a positive coefficient.
 
-\subsection{The $(1+z)^1$ term}\label{sec:1z-term}
+The sign is negative because the clock falls behind steady growth. At $n = -1/2$ a universe of matter alone has $S \propto t$, and the sine lies below that line. Let $S(t)$ be any smooth clock that is odd in $t$, with $c = S'(0) > 0$. Its derivative is even in $t$, so
+\begin{equation}
+\left(\frac{dS}{dt}\right)^2 = c^2\left[1 - k S^2 + O(S^4)\right], \qquad k = -\frac{S'''(0)}{c^3},
+\label{eq:clockclass}
+\end{equation}
+and the steps above give the coefficient $-k\,\Omega_m s_0^2/[1 - k s_0^2 + O(s_0^4)]$, where the denominator normalizes the rate to today. If $S'''(0) \neq 0$, it is negative when $S$ at first falls behind the line $S = ct$ and positive when it runs ahead. If $S'''(0) = 0$, it vanishes, and any departure enters at $(1+z)^{-1}$ or beyond. This is growth in the phase $t$ with the cosmological constant set aside, not the acceleration of the expansion in cosmic time. The sine has $k = 1$ and $S = \sinh(t/2)$ has $k = -1$, both without higher terms, and $S = t/2$ has $k = 0$, which is flat $\Lambda$CDM. The three obey the equations of a harmonic oscillator, an inverted one and a free particle. In conformal time the sign of the spatial curvature sorts a universe of one fluid in the same way, for a power of the scale factor \cite{Lima}. A clock with a term in $t^2$ would add a term in $(1+z)^2$, which scales as curvature does.
 
-The negative $(1+z)^1$ term is absent from the four canonical FLRW
-components:
+Only the product $k s_0^2$ enters at this order, so the sine stands for clocks of this kind that fall behind, as long as their higher terms stay small up to today. At fixed $k s_0^2$, with the matter density chosen to make the largest fractional difference as small as possible, the transverse comoving distances for $S = \tanh t$, $\arctan t$ and $t/\sqrt{1 + t^2}$ stay within 0.011\% of those for the sine up to $z = 2.33$ at $s_0 = 0.42$, while those of flat $\Lambda$CDM differ by up to 0.15\%. At the same matter densities the Hubble rates differ from the sine's by up to 0.05\% for the three clocks and 0.84\% for flat $\Lambda$CDM. For such clocks, a test of the sign is a test of whether the clock falls behind or runs ahead, and not of the sine in particular.
 
-\begin{table}[!ht]
-\centering\footnotesize
-\caption{FLRW density components compared with the bounded $(1{+}z)^1$ correction term in $\Lambda$cos.}\label{tab:flrw-components}
-\begin{tabular}{@{}ll@{}}
-\toprule
-Component & Redshift scaling \\
-\midrule
+\subsection{The effective equation of state}\label{sec:diagnostic}
 
-Radiation & $(1+z)^4$ \\
-Matter & $(1+z)^3$ \\
-Curvature & $(1+z)^2$ \\
-Cosmological constant & $(1+z)^0$ \\
-\textbf{$\Lambda$cos correction} & \textbf{$(1+z)^1$} \\
-\bottomrule
-\end{tabular}
-\end{table}
+An effective dark energy equation of state depends on what is subtracted from $E^2$ as matter. In the fiducial split we subtract $\Omega_m (1+z)^3$, with $\Omega_m = 1 - \Omega_\Lambda$ independent of $s_0$. Since $\alpha - \Omega_m = \beta$, the remainder is
+\begin{equation}
+X(z) = E^2(z) - \Omega_m (1+z)^3 = \beta\left[(1+z)^3 - (1+z)\right] + \Omega_\Lambda .
+\label{eq:X}
+\end{equation}
+Treating $X$ as a density that obeys the continuity equation defines
+\begin{equation}
+w_{\rm eff}(z) = -1 + \frac{1+z}{3X}\frac{dX}{dz}, \qquad \frac{dX}{dz} = \beta\left[3(1+z)^2 - 1\right].
+\label{eq:weff}
+\end{equation}
+For $0 < s_0 < 1$ and $z \geq 0$ both $\beta$ and $3(1+z)^2 - 1$ are positive, so $dX/dz > 0$, and $X \geq \Omega_\Lambda > 0$. Therefore
+\begin{equation}
+w_{\rm eff}(z) > -1 \quad \text{for all } z \geq 0 \text{ and } 0 < s_0 < 1 \qquad \text{(fiducial split)}.
+\label{eq:nonphantom}
+\end{equation}
 
-A constant-$w$ fluid with $w = -2/3$ (domain walls) would produce the same
-redshift scaling. The $\Lambda$cos term is distinguished here by the tied
-coefficient $-\beta(s_0)$, rather than by the scaling alone. Its coefficient is
-$-\beta = -(1-\Omega_\Lambda)s_0^2/(1-s_0^2)$, strictly negative for $s_0 > 0$ and
-vanishing in the $\Lambda$CDM limit. The $(1+z)^1$ term is not an independent component but
-a correction arising from the bounded parameterization of the matter
-sector: a diagnostic residual of the algebraic decomposition rather than
-a physical stress-energy component.
+Subtracting the dressed term $\alpha(1+z)^3$ instead leaves $\Omega_\Lambda - \beta(1+z)$, which falls with redshift, and the same definition gives
+\begin{equation}
+w_{\rm eff}^{\rm (dressed)}(z) = -1 - \frac{\beta\,(1+z)}{3\left[\Omega_\Lambda - \beta\,(1+z)\right]} .
+\label{eq:dressed}
+\end{equation}
+For $\beta < \Omega_\Lambda$ this lies below $-1$ from $z = 0$ until the remainder reaches zero, where the diagnostic is singular. At every limit on $s_0$ found below, that is far beyond the supernova and BAO redshifts.
 
-\section{$w_{\rm eff}(z) > -1$ for $z \geq 0$}\label{sec:weff-proof}
+Both splits describe the same $H(z)$. Where both remainders are positive they give opposite signs of $w_{\rm eff} + 1$, while the coefficient of $(1+z)$ is unchanged. If the density subtracted lies between $\Omega_m + 2\beta/3$ and $\alpha$, the remainder first falls and then rises with redshift. At its minimum $w_{\rm eff}$ crosses $-1$, provided the remainder is positive there.
 
-To define a diagnostic effective dark energy equation of state, one must
-specify a matter subtraction. We adopt the split in which deviations
-from the fiducial matter scaling are assigned to the effective
-dark-energy sector, using $\Omega_m = 1 - \Omega_\Lambda = 0.315$ (the fiducial matter
-fraction, independent of $s_0$) rather than the dressed coefficient
-$\alpha = \Omega_m/(1-s_0^2)$ that appears in the $(1+z)^3$ term.
+\section{Data and limits}\label{sec:data}
 
-The effective dark energy density is then:
+\subsection{Data and likelihood}\label{sec:likelihood}
 
-\[\begin{aligned}
-X(z) &= E^2(z) - \Omega_m(1+z)^3 \\
-     &= \frac{\Omega_m\, s_0^2}{1 - s_0^2}\left[(1+z)^3 - (1+z)\right] + \Omega_\Lambda
-\end{aligned}\]
+The supernova data are the Pantheon+ compilation, 1701 light curves of 1550 Type Ia supernovae with their statistical and systematic covariance \cite{PantheonPlus,Scolnic}. Our standard sample keeps the 1590 light curves with $z_{\rm HD} > 0.01$. This is the cut in the Pantheon+ likelihood that DESI uses \cite{DESI2,Cobaya}, made to limit the effect of peculiar velocities \cite{DESI24}. The 10 light curves of SH0ES Cepheid calibrators above the cut stay in, as ordinary supernovae without their Cepheid distances. The same mask is applied to the covariance before it is inverted. We use the released magnitudes; the host-galaxy masses behind those at $z < 0.15$ have since been revised \cite{Hoyt}.
 
-Radiation is omitted in this diagnostic proof, as in the SN+BAO likelihood,
-because the data used for the primary constraint lie at $z < 2.4$, where
-$\Omega_r$ contributes negligibly to $E^2(z)$. Radiation is included only
-in the compressed CMB-distance-prior calculation in Sec.~\ref{sec:cmb-priors}.
+The supernova term is $\chi^2_{\rm SN} = \Delta^T C^{-1} \Delta$, where $C$ is the covariance and $\Delta_i = m_{B,i} - M_B - \mu_i$ with $m_{B,i}$ the standardized magnitudes and
+\begin{equation}
+\mu_i = 5 \log_{10}\left[(1 + z_{{\rm hel},i})\, \frac{c}{H_0}\int_0^{z_{{\rm HD},i}} \frac{dz}{E(z)} \,\Big/\, {\rm Mpc}\right] + 25 .
+\label{eq:mu}
+\end{equation}
+The integral runs to the corrected redshift $z_{\rm HD}$, and the prefactor uses the heliocentric redshift $z_{\rm hel}$. $H_0$ is degenerate with $M_B$ here, so we set it to 70~km/s/Mpc in Eq.~(\ref{eq:mu}) and fit $M_B$.
 
-Treating this effective component as if it satisfies the standard
-continuity equation,
-\[d\rho_{\rm DE}/dz = 3(1+w_{\rm eff})\rho_{\rm DE}/(1+z),\]
-defines a diagnostic mapping from $H(z)$ to an effective
-equation-of-state parameter. This is not a commitment to $X(z)$ being a
-physical fluid; the $(1+z)^1$ term is a background-level correction
-rather than an independent component. The
-diagnostic equation of state is:
+The BAO data are the 13 distances of DESI DR2 with their released covariance \cite{DESI2}: $D_V/r_d$ at $z = 0.295$, and $D_M/r_d$ and $D_H/r_d$ at six redshifts from 0.51 to 2.33. They depend on $H_0 r_d$, which we fit. The total is $\chi^2 = \chi^2_{\rm SN} + \chi^2_{\rm BAO}$, over $N = 1603$ data points.
 
-\[w_{\rm eff}(z) = -1 + \frac{(1+z)}{3X}\frac{dX}{dz}\]
+We sample the posteriors with emcee \cite{emcee} under flat priors. Appendix~\ref{app:chains} gives their ranges and the convergence criteria, which every chain meets. Each 95\% limit on $s_0$ is the 95th percentile of its posterior, rounded up. Quoted minima of $\chi^2$ come from numerical minimization within the prior bounds.
 
-Computing the derivative:
+\subsection{Comparison with DESI's fit}\label{sec:control}
 
-\[\frac{dX}{dz} = \frac{\Omega_m\, s_0^2}{1 - s_0^2}\left[3(1+z)^2 - 1\right]\]
+To test the likelihood we fit the CPL template under DESI's priors on $\Omega_m$, $w_0$ and $w_a$. The posterior means, with errors to the 16th and 84th percentiles, are
+\begin{equation}
+w_0 = -0.887^{+0.059}_{-0.059}, \qquad w_a = -0.17^{+0.47}_{-0.46} .
+\label{eq:cpl}
+\end{equation}
+DESI's fit to its DR2 BAO and Pantheon+, without the CMB, gives $w_0 = -0.888^{+0.055}_{-0.064}$ and $w_a = -0.17 \pm 0.46$ \cite{DESI2}. DESI's best fit improves on flat $\Lambda$CDM by $\Delta\chi^2 = -4.9$ \cite{DESI2}, and ours by $-4.86$. The likelihood used here therefore reproduces DESI's result on the same data.
 
-The correction to $w = -1$ is therefore:
+\subsection{The $\Lambda$cos fit}\label{sec:lcosfit}
 
-\[w_{\rm eff}(z) + 1 = \frac{\Omega_m\, s_0^2\,(1+z)\left[3(1+z)^2 - 1\right]}{3(1 - s_0^2)\left[\frac{\Omega_m\, s_0^2}{1 - s_0^2}\left((1+z)^3 - (1+z)\right) + \Omega_\Lambda\right]}\]
+The posterior of $s_0$ is highest at the prior floor, and
+\begin{equation}
+s_0 < 0.153 \quad (95\%,\ \text{flat prior in } s_0,\ \Omega_\Lambda = 0.685) .
+\label{eq:bound}
+\end{equation}
+Reweighting the chain to other priors on the same range gives 0.180 for a prior flat in $s_0^2$ and 0.093 for one flat in $\log_{10} s_0$, which depends on the floor at $s_0 = 0.001$.
 
-\pagebreak
-
-For $z \geq 0$ (corresponding to $S \leq s_0$) and $s_0 \in (0, 1)$:
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Numerator:} $3(1+z)^2 - 1 \geq 2$ (equality at $z = 0$). Strictly
-  positive.
-\item
-  \textbf{Denominator:} $(1+z)^3 - (1+z) = (1+z)(z)(2+z) \geq 0$ for $z \geq 0$,
-  and the additive $\Omega_\Lambda > 0$ ensures $X(z)$ is strictly
-  positive for all $z \geq 0$.
-\end{itemize}
-
-Therefore:
-
-\[\boxed{w_{\rm eff}(z) > -1}\]
-
-for the fiducial-matter diagnostic split, for all \(z \geq 0\),
-\(s_0 \in (0, 1)\).
-
-The constraint $0 < s_0 < 1$ follows from the
-definition $s_0 = \sin(t_{\rm now}/2)$ on the monotonic branch $0 < t_{\rm now} \leq \pi$; the endpoint $s_0 = 1$ is excluded as the
-degenerate limit in which the coefficients $\alpha$ and $\beta$ diverge. At
-$s_0 = 0$, $w_{\rm eff} = -1$ everywhere (the fiducial flat $\Lambda$CDM limit). For
-$s_0 > 0$, the correction is positive and begins at order $s_0^2$.
-
-The non-phantom classification is diagnostic and split-dependent by
-construction. The fiducial split (subtracting $\Omega_m = 1 - \Omega_\Lambda = 0.315$, independent of $s_0$) assigns the $s_0$-dependent correction to
-the effective dark-energy sector, yielding $w_{\rm eff} > -1$ for $z \geq 0$.
-The dressed split (subtracting $\alpha(1+z)^3$) assigns the
-correction to the matter sector, yielding $w_{\rm eff} < -1$ at high
-$z$. Both are valid decompositions of the same expansion history; neither
-changes the physical distances or the Hubble rate. This paper adopts
-the fiducial split because it holds the matter fraction fixed as $s_0$
-varies, making the diagnostic equation of state a function of the
-single new parameter alone. The convention-dependence is itself part of
-the template bias finding (Sec.~\ref{sec:disc-tb}): the same H(z) is
-diagnosed as phantom or non-phantom depending on the subtraction, which
-is the ambiguity to which two-parameter templates are sensitive.
-
-\section{Template Bias Demonstration}\label{sec:template-bias}
-
-\subsection{Method}\label{sec:tb-method}
-
-To test whether standard $w(z)$ parameterizations can produce apparent
-phantom crossings from $\Lambda$cos distances, we generate noise-free BAO
-observables ($D_M/r_d$, $D_H/r_d$, $D_V/r_d$) from the $\Lambda$cos model at the
-seven DESI DR2 effective redshifts ($z = 0.295, 0.510, 0.706, 0.934,
-1.321, 1.484, 2.330$), using $H_0 = 67.4$ km/s/Mpc and $r_d = 147.1$ Mpc. We
-then fit four $w(z)$ parameterizations to these mock observables using the
-published DESI covariance structure, with $\Omega_m = 0.315$ held fixed to
-match the input $\Lambda$cos model, isolating the effect of the $w(z)$
-parameterization. For each effective redshift we use the same observable
-set and covariance block structure as the DESI DR2 compressed BAO
-likelihood; when multiple observables are reported at the same redshift,
-their published correlation coefficients are included.
-
-The four parameterizations are CPL \cite{ref4,ref5}, Barboza-Alcaniz (BA)
-\cite{ref10}, Jassal-Bagla-Padmanabhan (JBP) \cite{ref11}, and a three-parameter
-polynomial in (1-a). Each is a standard fitting form used in the DESI
-extended analysis \cite{ref9}.
-
-The mock exercise uses $s_0 = 0.389$ to maximize visibility of the effect.
-The template bias mechanism operates at any $s_0 > 0$ (see
-Sec.~\ref{sec:threshold-scan}). The fits minimize $\chi^2 = \Delta^T C^{-1}\Delta$, where $\Delta$ is the difference between
-model and mock BAO observables and $C$ is the covariance matrix of
-DESI's released DR2 Gaussian BAO likelihood (Sec.~\ref{sec:data}). The $\chi^2$
-values reported below reflect fits to noise-free mock data with DESI
-covariance weighting.
-
-\subsection{Results}\label{sec:tb-results}
-
-\begin{table*}[!ht]
-\centering\footnotesize
-\caption{Best-fit $w(z)$ parameters from CPL, BA, JBP, and a three-parameter polynomial fitted to noise-free $\Lambda$cos mock BAO at $s_0 = 0.389$.}\label{tab:template-bias}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Parameterization & Best-fit parameters & $\chi^2$ & Crosses $w = -1$? \\
-\midrule
-
-CPL: $w_0 + w_a(1-a)$ & $w_0 = -1.046$, $w_a = 0.937$ & 1.31 & Yes \\
-BA: $w_0 + w_a\,a(1-a)/(a^2-2a+2)$ & $w_0 = -1.223$, $w_a = 2.869$ & 12.82 &
-Yes \\
-JBP: $w_0 + w_a\,a(1-a)$ & $w_0 = -1.182$, $w_a = 2.323$ & 7.73 & Yes \\
-Polynomial: $w_0 + w_1(1-a) + w_2(1-a)^2$ & $w_0 = -0.918$, $w_1 = -0.214$, $w_2 = 1.740$ & 0.004 & No \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/fig1_template_bias_overlay.pdf}
-  \caption{Exact $\Lambda$cos $w_{\rm eff}(z)$ (solid, always $> -1$) overlaid with recovered $w(z)$ from all four parameterizations. CPL, BA, and JBP dip below $w = -1$ at low $z$. The three-parameter polynomial tracks the true curve without crossing.}
-  \label{fig:1}
-\end{figure}
-
-\pagebreak
-
-Three of four parameterizations produce phantom crossings from input
-whose fiducial-split diagnostic satisfies $w_{\rm eff} > -1$ for all $z \geq 0$. The polynomial, with
-one additional free parameter, fits the $\Lambda$cos distances to $\chi^2 \approx 0$
-on 13 BAO points and does not produce a phantom crossing: the apparent
-crossing in the two-parameter forms is purely a basis-restriction
-artifact, not a feature of the underlying expansion history. The effect
-arises from projecting the curvature of the $\Lambda$cos distance-redshift
-relation onto a restricted two-parameter basis, absorbing the residual
-into phantom-crossing parameter values.
-
-\subsection{Threshold scan}\label{sec:threshold-scan}
-
-To determine the amplitude of the template bias at data-allowed values
-of $s_0$, we repeat the CPL fit across $s_0 \in [0.01, 0.40]$ in steps of
-0.01. The CPL recovery produces an apparent phantom-crossing trajectory
-at every $s_0$ tested, including the smallest value $s_0 = 0.01$: the fitted
-$w_0 < -1$ at low redshift, with the positive $w_a$ driving $w$ back
-above -1 at higher redshift. Representative results:
-
-\begin{table}[!ht]
-\centering\footnotesize
-\caption{Recovered CPL parameters as a function of $s_0$, illustrating that the apparent crossing trajectory persists at every tested $s_0 > 0$.}\label{tab:threshold-scan}
-\begin{tabular}{@{}llll@{}}
-\toprule
-$s_0$ & $w_0$ & $w_a$ & $w_0$ deviation from $-1$ \\
-\midrule
-
-0.01 & $-1.00008$ & $+0.001$ & $8 \times 10^{-5}$ \\
-0.06 & $-1.003$ & $+0.032$ & 0.003 \\
-0.17 & $-1.021$ & $+0.245$ & 0.021 \\
-0.39 & $-1.046$ & $+0.940$ & 0.046 \\
-DESI observed & $-0.75$ & $-0.86$ & 0.25 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/fig2_threshold_scan.pdf}
-  \caption{Recovered CPL parameters $w_0$ (circles) and $w_a$ (squares) as a function of $s_0$. The apparent crossing trajectory persists at every tested $s_0 > 0$. The horizontal dashed line marks $w = -1$.}
-  \label{fig:2}
-\end{figure}
-
-The crossing persists at every tested $s_0 > 0$: the template bias is a
-structural property of the CPL basis applied to non-phantom models of
-this type, not an artifact of a particular parameter value. At the SN+BAO
-95\% upper limit $s_0 < 0.171$ (Sec.~\ref{sec:obs-constraints}), the induced distortion is
-modest: $w_0 \approx -1.02$ with $w_a \approx +0.25$.
-
-\subsection{Comparison with the DESI best fit}\label{sec:desi-comparison}
-
-The DESI CPL best fit reports $w_0 \approx -0.75$ and $w_a \approx -0.86$. The
-$\Lambda$cos-induced distortion at $s_0 < 0.171$ differs in both amplitude
-($|w_0+1| = 0.02$ vs 0.25, a factor of
-${\sim}10$) and sign ($w_a = +0.25$ vs $-0.86$).
-
-The template bias mechanism is therefore established as a structural effect, but the $\Lambda$cos
-model at its current constraint does not reproduce the DESI best-fit
-parameters quantitatively. Bridging the amplitude gap would require
-either a larger bounded deformation ($s_0 \gtrsim 0.4$, ruled out by current
-data) or a different functional form for the effective dark-energy
-sector.
-
-\pagebreak
-
-\section{Observational Constraints}\label{sec:obs-constraints}
-
-\subsection{Data}\label{sec:data}
-
-We fit jointly to the Pantheon+ supernova compilation (1701 SNe Ia with
-full statistical and systematic covariance \cite{ref2}) and DESI DR2 BAO
-measurements (1 isotropic $D_V/r_d$ at $z = 0.295$ and 6 anisotropic
-$D_M/r_d$, $D_H/r_d$ pairs at $z = 0.51$--$2.33$, with published
-cross-correlations \cite{ref1}). The total dataset comprises 1714
-observables (1701 supernova magnitudes and 13 BAO measurements).
-
-The supernova likelihood is $\chi^2_{\rm SN} = \Delta^T C^{-1} \Delta$, where $\Delta_i = m_{b,i} - M_B - \mu(z_i)$ and $C$ is the $1701 \times 1701$ covariance matrix. The BAO
-likelihood is DESI's released DR2 Gaussian BAO likelihood: its mean vector
-and covariance matrix at full precision, from
-\href{https://github.com/CobayaSampler/bao_data}{\texttt{CobayaSampler/bao\_data}}
-(commit \texttt{b7b8a36e}). The covariance correlates the observables within each
-redshift bin, and bins are independent. The total likelihood is $\chi^2 = \chi^2_{\rm SN} + \chi^2_{\rm BAO}$.
-The growth comparison in Sec.~\ref{sec:growth} is not included in the
-primary SN+BAO likelihood; it uses DESI DR1 ShapeFit compressed growth
-amplitudes \cite{ref18} at six tracer effective redshifts. Combining
-DESI DR2 BAO with DESI DR1 full-shape information follows the approach
-of \cite{ref19,ref20}.
-
-\subsection{Primary fit: SN+BAO}\label{sec:primary-fit}
-
-MCMC sampling uses an affine-invariant ensemble sampler (32 walkers,
-5000 steps, 1000 burn-in). Convergence is confirmed via integrated
-autocorrelation time ($\tau_{\rm max} \approx 47$ for $\Lambda$cos and $\tau_{\rm max} \approx 39$ for $\Lambda$CDM,
-with the post-burn chain length of $4000 \gtrsim 85\tau$ for all parameters).
-
-Flat $\Lambda$CDM free parameters: $\Omega_m$, $H_0 r_d$, $M_B$. $\Lambda$cos free parameters: $s_0$,
-$H_0 r_d$, $M_B$ (with $\Omega_\Lambda = 0.685$ fixed). Both models have three free
-parameters. The primary results are reported at the fixed reference
-value $\Omega_\Lambda = 0.685$; Sec.~\ref{sec:omega-sensitivity} quantifies the dependence of the $s_0$ constraint on $\Omega_\Lambda$
-across the range 0.68--0.715, and Sec.~\ref{sec:cmb-priors} adds CMB distance priors: with
-$\Omega_\Lambda$ freed entirely the model matches flat $\Lambda$CDM, and non-flat $\Lambda$CDM fits better
-through a small curvature ($\Delta\chi^2 = 5.1$ at equal parameter count, 1.0 with the priors derived in $\Lambda$CDM$+\Omega_k$).
-
-\begin{table*}[!ht]
-\centering\footnotesize
-\caption{Joint Pantheon$+$ + DESI DR2 BAO posterior summaries for flat $\Lambda$CDM and $\Lambda$cos.}\label{tab:primary-fit}
+\begin{table}[H]
+\centering\apptable
+\caption{Fits to the standard sample, with $\Omega_\Lambda = 0.685$ held fixed for $\Lambda$cos: posterior medians with 68\% credible intervals, the 95\% limit on $s_0$, and the minimum $\chi^2$.}\label{tab:primary}
 \begin{tabular}{@{}lll@{}}
 \toprule
  & Flat $\Lambda$CDM & $\Lambda$cos \\
 \midrule
-
-\textbf{Primary parameter} & $\Omega_m = 0.311$ [0.303, 0.319] & $s_0 =
-0.067$ [0.021, 0.130] \\
-\textbf{$H_0 r_d$ (km/s)} & 10050 [9986, 10117] & 10005 [9970,
-10037] \\
-\textbf{$M_B$} & $-19.355$ [$-19.360$, $-19.351$] & $-19.353$ [$-19.357$,
-$-19.350$] \\
-\textbf{$\chi^2_{\rm min}$} & 1772.9 & 1773.2 \\
-\textbf{$\chi^2_{\rm SN}$ / $\chi^2_{\rm BAO}$} & 1760.5 / 12.4 & 1759.0 / 14.2 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Uncertainties are posterior median and 68\% credible intervals. The $\Lambda$cos
-best-fit sits near the numerical lower boundary of the prior (the
-analytic $\Lambda$CDM limit is $s_0 = 0$; the chain argmax lies near the
-prior floor, $s_0 \lesssim 0.01$, reported in Appendix~A). The posterior median of 0.067 reflects
-prior volume at $s_0 > 0$. The 95th percentile gives:
-
-\[s_0 < 0.171 \quad (95\% \text{ CL, flat prior}).\]
-
-The $\Delta\chi^2 = +0.32$ at equal parameter count corresponds to $\Delta\mathrm{AIC} = \Delta\mathrm{BIC} = +0.32$: no preference for either model.
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/fig3_lcos_corner.pdf}
-  \caption{Corner plot of the $\Lambda$cos posterior in ($s_0$, $H_0 r_d$, $M_B$) space from the SN+BAO fit.}
-  \label{fig:3}
-\end{figure}
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/fig4_hubble_residuals.pdf}
-  \caption{Pantheon+ binned residuals ($\mu_{\rm data} - \mu_{\rm model}$) for $\Lambda$CDM and $\Lambda$cos at joint best-fit parameters. The two models are visually indistinguishable in the binned residuals.}
-  \label{fig:4}
-\end{figure}
-
-
-\subsection{Prior sensitivity}\label{sec:prior-sensitivity}
-
-Since the $\Lambda$cos posterior is concentrated near the lower prior boundary,
-the 95\% upper limit is prior-sensitive. We test two alternative priors
-by reweighting the baseline chain:
-
-\begin{table*}[!ht]
-\centering\footnotesize
-\caption{Prior sensitivity of the $\Lambda$cos $s_0$ constraint across three prior choices.}\label{tab:prior-sensitivity}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Prior on $s_0$ & $s_0$ median & $s_0$ 95\% UL & $\chi^2_{\rm min}$ \\
-\midrule
-
-Flat $s_0 \in [0.001, 0.99]$ (baseline) & 0.067 & 0.171 & 1773.2 \\
-Flat in $s_0^2$ (more weight at larger $s_0$) & 0.108 & 0.198 & 1773.2 \\
-Flat in $\log_{10}(s_0)$ (scale-invariant) & 0.011 & 0.107 & 1773.2 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The $\chi^2_{\rm min}$ is identical across all three priors (the likelihood is
-unchanged; only the posterior weighting differs). The 95\% upper limit
-ranges from 0.107 to 0.198, a factor of ${\sim}1.8$. The constraint
-is prior-sensitive in detail but data-driven in character: all three
-priors yield $s_0 \ll 1$.
-
-\pagebreak
-
-\subsection{$\Omega_\Lambda$ sensitivity}\label{sec:omega-sensitivity}
-
-The primary fit uses $\Omega_\Lambda = 0.685$ as a fixed reference value. To test
-robustness, we repeat the SN+BAO fit at four alternative values from 0.680 to
-0.715, a range that includes the value preferred with CMB distance priors (Sec.~\ref{sec:cmb-priors}):
-
-\begin{table}[!ht]
-\centering\footnotesize
-\caption{$\Lambda$cos sensitivity to the $\Omega_\Lambda$ reference value from 0.680 to 0.715.}\label{tab:omega-sensitivity}
-\begin{tabular}{@{}llll@{}}
-\toprule
-$\Omega_\Lambda$ & $s_0$ median & $s_0$ 95\% UL & $\Delta\chi^2$ vs $\Lambda$CDM \\
-\midrule
-
-0.680 & 0.056 & 0.153 & +1.37 \\
-0.685 (baseline) & 0.067 & 0.171 & +0.32 \\
-0.690 & 0.079 & 0.193 & +0.00 \\
-0.700 & 0.134 & 0.247 & +0.84 \\
-0.715 & 0.264 & 0.338 & +2.32 \\
+$\Omega_m$ & 0.305 [0.297, 0.313] & 0.315 (fixed) \\ \rowrule
+$s_0$ & & $< 0.153$ (95\%) \\ \rowrule
+$H_0 r_d$ (km/s) & 10098 [10030, 10165] & 10008 [9976, 10038] \\ \rowrule
+$M_B$ & $-19.360$ [$-19.365$, $-19.356$] & $-19.356$ [$-19.360$, $-19.352$] \\ \rowrule
+$\chi^2_{\rm min}$ & 1416.14 & 1417.92 \\ \rowrule
+$\chi^2_{\rm SN}$, $\chi^2_{\rm BAO}$ & 1405.27, 10.87 & 1403.77, 14.15 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The $s_0$ constraint varies smoothly with $\Omega_\Lambda$, with the 95\% upper limit
-ranging from 0.153 to 0.338 across the tested interval. The best $\Delta\chi^2$
-occurs near $\Omega_\Lambda = 0.69$. At $\Omega_\Lambda = 0.715$, the
-best-fit $s_0$ shifts to 0.277 (nonzero) and the model is mildly disfavored
-($\Delta\chi^2 = +2.32$). No
-fine-tuning of $\Omega_\Lambda$ is required.
+At equal parameter count $\Lambda$cos fits worse than flat $\Lambda$CDM by $\Delta\chi^2 = +1.78$ (Table~\ref{tab:primary}). Its best fit sits at the floor, $s_0 = 0.001$, where the model is numerically indistinguishable from flat $\Lambda$CDM with $\Omega_m = 0.315$. Flat $\Lambda$CDM's own best fit has $\Omega_m = 0.304$. The $+1.78$ is the cost of holding $\Omega_\Lambda$ at 0.685 on this sample.
 
-\pagebreak
+At fixed $\Omega_\Lambda$ the dressed coefficient $\alpha = \Omega_m/(1 - s_0^2)$ rises with $s_0$, so Eq.~(\ref{eq:bound}) is equivalent to $\alpha < 0.323$. The data mainly constrain this coefficient, not the deformation on its own. The $\chi^2$ of flat $\Lambda$CDM as a function of its matter density, read at $\Omega_m = \alpha$ with a flat prior on $s_0$, already gives a limit of 0.1532, against 0.1522 from the $\Lambda$cos chain. Equation~(\ref{eq:bound}) is almost entirely explained by that matter density. Fitted to noise-free $\Lambda$cos data at the limit, through the same likelihood, flat $\Lambda$CDM gives $\chi^2 = 0.75$ with $\Omega_m$ held at 0.315 and reaches 0.008 with $\Omega_m = 0.322$. At this precision a free matter density therefore absorbs almost all of the deformation, the $(1+z)$ term included.
 
-\subsection{CMB distance priors}\label{sec:cmb-priors}
+\subsection{$\Omega_\Lambda$ dependence}\label{sec:olambda}
 
-The DESI DR2 phantom-crossing result was obtained jointly with Planck
-CMB data. To test whether $\Lambda$cos is compatible with CMB constraints, we
-add compressed Planck 2018 distance priors \cite{ref23} (shift parameter $R = 1.7502 \pm 0.0046$, acoustic scale $\ell_A = 301.47 \pm 0.09$, with their published
-correlation of 0.46) to the SN+BAO likelihood. These quantities constrain the
-transverse comoving distance to the last-scattering surface at $z_* = 1090$ (the integral $\int dz/E(z)$ when flat); the acoustic scale uses the sound horizon there, $r_s(z_*) = r_d/(r_{\rm drag}/r_*)$,
-with $r_{\rm drag}/r_* = 147.05/144.39$ from Planck 2018 base $\Lambda$CDM (TT,TE,EE+lowE) \cite{ref3}, so the test assumes
-base-$\Lambda$CDM physics before recombination. Radiation
-($\Omega_r = 9.15 \times 10^{-5}$) is included for this integral. Non-flat $\Lambda$CDM
-includes a curvature term $\Omega_k = 1 - \Omega_m - \Omega_\Lambda - \Omega_r$, in $E(z)$ and in its transverse distances to the
-supernovae, the BAO tracers and last scattering. All four fits use the
-priors Chen, Huang \& Wang derive in base $\Lambda$CDM. Compressed priors depend on the model they are
-derived in, so their use here is a conditional, background-level consistency diagnostic rather
-than a full CMB likelihood evaluation.
+Table~\ref{tab:olambda} repeats the fit at four other values of $\Omega_\Lambda$. A larger $\Omega_\Lambda$ lowers $\Omega_m$, and a larger $s_0$ brings $\alpha$ back to what the data prefer. From 0.700 upward the best fit therefore leaves the floor, at $s_0 = 0.09$ for 0.700 and 0.25 for 0.715. The limits on $s_0$ range from 0.139 to 0.312, while those on $\alpha$ stay between 0.316 and 0.327.
 
-The four-parameter $\Lambda$cos fit with $\Omega_\Lambda$ free and the four-parameter
-non-flat $\Lambda$CDM fit provide the primary comparison:
-
-\begin{table}[!ht]
-\centering\footnotesize
-\caption{Comparison of $\Lambda$cos with $\Omega_\Lambda$ free against non-flat $\Lambda$CDM after adding compressed Planck distance priors.}\label{tab:cmb-comparison}
-\begin{tabular}{@{}lll@{}}
+\begin{table}[H]
+\centering\apptable
+\caption{The $\Lambda$cos fit at five fixed values of $\Omega_\Lambda$. The limits are at 95\%, and $\Delta\chi^2$ is against flat $\Lambda$CDM on the same sample.}\label{tab:olambda}
+\begin{tabular}{@{}lllll@{}}
 \toprule
-& $\Lambda$cos ($\Omega_\Lambda$ free) & Non-flat $\Lambda$CDM \\
+$\Omega_\Lambda$ & $s_0$ median & $s_0$ limit & $\alpha$ limit & $\Delta\chi^2$ \\
 \midrule
-
-\textbf{Free params} & $s_0$, $\Omega_\Lambda$, $H_0 r_d$, $M_B$ & $\Omega_m$, $\Omega_\Lambda$, $H_0 r_d$,
-$M_B$ \\
-\textbf{$\Omega_\Lambda$ median [68\% CI]} & 0.696 [0.692, 0.700] & 0.691 [0.687,
-0.695] \\
-\textbf{$\chi^2_{\rm min}$} & 1777.9 & 1772.9 \\
-\textbf{$\Delta\chi^2$} & +5.08 & 0 (reference) \\
+0.680 & 0.051 & 0.139 & 0.327 & $+3.76$ \\ \rowrule
+0.685 (reference) & 0.057 & 0.153 & 0.323 & $+1.78$ \\ \rowrule
+0.690 & 0.066 & 0.170 & 0.320 & $+0.52$ \\ \rowrule
+0.700 & 0.102 & 0.219 & 0.316 & $+0.18$ \\ \rowrule
+0.715 & 0.230 & 0.312 & 0.316 & $+1.05$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-At the same parameter count, non-flat $\Lambda$CDM fits better by $\Delta\chi^2 = 5.1$. Its fourth parameter
-finds a small curvature, $\Omega_k = 0.0029$ [0.0016, 0.0042], close to DESI DR2's DESI+CMB value, $10^3\Omega_{\rm K} = 2.3 \pm 1.1$ \cite{ref1}.
-The fourth parameter of $\Lambda$cos, $s_0$, stays at its floor, so with $\Omega_\Lambda$ free $\Lambda$cos reaches flat $\Lambda$CDM's
-$\chi^2_{\rm min}$ (1777.9) and no lower.
-The size of the preference depends on the priors' calibration. With the priors Chen, Huang \& Wang derive in
-$\Lambda$CDM$+\Omega_k$ ($R = 1.7429 \pm 0.0051$, $\ell_A = 301.409 \pm 0.091$, correlation 0.54) for both fits, non-flat $\Lambda$CDM's best-fit
-curvature is $\Omega_k = 0.0014$ and the difference falls to $\Delta\chi^2 = 1.0$.
+Each of these limits holds only for its own $\Omega_\Lambda$. With $\Omega_\Lambda$ free the best fit is the flat $\Lambda$CDM limit, and $s_0$ and $\Omega_\Lambda$ trade along nearly constant $\alpha$. The limit weakens to $s_0 < 0.42$, marginalized over $\Omega_\Lambda$ between 0.5 and 0.85. It becomes 0.50 for a prior flat in $s_0^2$ and 0.23 for one flat in $\log_{10} s_0$. Without a prior, $\chi^2$ minimized over the other parameters is 2.71 above its flat $\Lambda$CDM value at $\beta = 0.047$, where $s_0 = 0.39$. That is the usual one-sided 95\% threshold, but it is nominal here, because the best fit with either sign, $B = +0.175$ in §\ref{sec:sign}, lies outside the allowed range. This lean toward the excluded sign tightens the limits: with the flat prior, noise-free flat $\Lambda$CDM distances give 0.58 in place of 0.42. With CMB distance priors added the limit is $s_0 < 0.40$ if $\alpha$ enters the shift parameter, and holding $\Omega_\Lambda$ at 0.685 then costs $\Delta\chi^2 = +10.65$ (Appendix~\ref{app:cmb}). With $\Omega_m$ in the shift parameter, the diagnostic of §\ref{sec:signcmb}, it is $s_0 < 0.07$.
 
-For comparison, fixing $\Omega_\Lambda = 0.685$ introduces a penalty of $\Delta\chi^2 \approx +8$
-relative to flat $\Lambda$CDM (3 parameters each). This tension is driven by the
-BAO sector ($\chi^2_{\rm BAO} = 27$ vs 13), not by the CMB priors themselves
-($\chi^2_{\rm CMB} = 0.2$ for $\Lambda$cos vs 2.4 for $\Lambda$CDM). The effect is not specific to
-$\Lambda$cos: adding CMB priors shifts the preferred $\Omega_\Lambda$ from 0.685--0.689
-(SN+BAO) to $\approx 0.696$ ($\Lambda$cos with $\Omega_\Lambda$ free) and $\approx 0.691$ (non-flat $\Lambda$CDM), both inside SN+BAO's 68\%
-range for flat $\Lambda$CDM (0.681--0.697).
-Flat $\Lambda$CDM absorbs the shift through $\Omega_m$ (which moves from 0.311 to
-0.304). $\Lambda$cos at fixed $\Omega_\Lambda$ cannot absorb it. The $+8$ at $\Omega_\Lambda = 0.685$
-should therefore be read as the cost of that fixed reference in the compressed-prior setup, rather than as a
-failure mode unique to $\Lambda$cos.
+\subsection{Model comparison}\label{sec:comparison}
 
-The compressed-prior test used here is an approximate background-level
-consistency check, not a substitute for the full correlated Planck
-likelihood. A full Planck likelihood analysis, requiring modification of
-a Boltzmann solver to accept the $\Lambda$cos background, is deferred to
-future work.
+Table~\ref{tab:comparison} sets $\Lambda$cos beside flat $\Lambda$CDM, $w$CDM and CPL. On the standard sample the Akaike information criterion (AIC) prefers $w$CDM and CPL to flat $\Lambda$CDM only slightly, and the Bayesian information criterion (BIC) prefers flat $\Lambda$CDM to both. The $w$CDM fit gives $w = -0.911$ $[-0.952, -0.872]$.
 
-\subsection{Parameter accounting}\label{sec:param-accounting}
-
-The matter fraction in $\Lambda$cos is set through $\Omega_m = 1 - \Omega_\Lambda$ at the chosen
-reference value. The $(1+z)^3$ coefficient $\alpha = \Omega_m/(1-s_0^2)$ is a dressed
-version of this input. As a consistency check: at any $s_0$, $\alpha(1 - s_0^2)$
-returns $\Omega_m = 0.315$. The dressing is algebraically self-consistent and
-does not introduce additional freedom.
-
-\subsection{Model comparison}\label{sec:model-comparison}
-
-To contextualize the $\Lambda$cos result, we compare against wCDM (constant $w$ as
-a free parameter, 4 free parameters: $\Omega_m$, $w$, $H_0 r_d$, $M_B$) fitted to
-the same SN+BAO dataset:
-
-\begin{table}[!ht]
-\centering\footnotesize
-\caption{Model comparison against Pantheon$+$ + DESI DR2 BAO: flat $\Lambda$CDM, $\Lambda$cos at two $\Omega_\Lambda$ values, and wCDM.}\label{tab:model-comparison}
-\begin{tabular}{@{}llllll@{}}
+\begin{table}[H]
+\centering\apptable
+\caption{Minimum $\chi^2$ and information criteria against flat $\Lambda$CDM on the same sample. With $\Omega_\Lambda = 0.685$, $\Lambda$cos has as many fitted parameters as flat $\Lambda$CDM; with $\Omega_\Lambda$ free it has one more, as $w$CDM does, and CPL has two more.}\label{tab:comparison}
+\begin{tabular}{@{}lllll@{}}
 \toprule
-Model & Free params & $\chi^2_{\rm min}$ & $\Delta\chi^2$ & $\Delta\mathrm{AIC}$ & $\Delta\mathrm{BIC}$ \\
+Model & $\chi^2_{\rm min}$ & $\Delta\chi^2$ & $\Delta{\rm AIC}$ & $\Delta{\rm BIC}$ \\
 \midrule
-
-Flat $\Lambda$CDM & 3 & 1772.9 & 0 & 0 & 0 \\
-$\Lambda$cos ($\Omega_\Lambda = 0.685$) & 3 & 1773.2 & +0.32 & +0.32 & +0.32 \\
-$\Lambda$cos ($\Omega_\Lambda = 0.715$) & 3 & 1775.2 & +2.32 & +2.32 & +2.32 \\
-wCDM & 4 & 1759.2 & $-13.6$ & $-11.6$ & $-6.2$ \\
+\multicolumn{5}{@{}l}{Standard sample, $z_{\rm HD} > 0.01$ ($N = 1603$)} \\
+Flat $\Lambda$CDM & 1416.14 & 0 & 0 & 0 \\ \rowrule
+$\Lambda$cos, $\Omega_\Lambda = 0.685$ & 1417.92 & $+1.78$ & $+1.78$ & $+1.78$ \\ \rowrule
+$\Lambda$cos, $\Omega_\Lambda$ free & 1416.14 & 0.00 & $+2.00$ & $+7.38$ \\ \rowrule
+$w$CDM & 1411.53 & $-4.61$ & $-2.61$ & $+2.77$ \\ \rowrule
+CPL & 1411.28 & $-4.86$ & $-0.86$ & $+9.90$ \\
+\midrule
+\multicolumn{5}{@{}l}{Full file, all 1701 light curves ($N = 1714$)} \\
+Flat $\Lambda$CDM & 1773.61 & 0 & 0 & 0 \\ \rowrule
+$\Lambda$cos, $\Omega_\Lambda = 0.685$ & 1773.90 & $+0.29$ & $+0.29$ & $+0.29$ \\ \rowrule
+$\Lambda$cos, $\Omega_\Lambda$ free & 1773.61 & 0.00 & $+2.00$ & $+7.45$ \\ \rowrule
+$w$CDM & 1759.51 & $-14.10$ & $-12.10$ & $-6.65$ \\ \rowrule
+CPL & 1755.64 & $-17.97$ & $-13.97$ & $-3.07$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The wCDM fit yields $w = -0.854$ [$-0.89$, $-0.82$] (68\% CI), preferring
-a quintessence-like ($w > -1$) departure from $\Lambda$CDM at $\Delta\mathrm{AIC} =
--11.6$. This is the same qualitative signal underlying the DESI
-phantom-crossing result: the SN+BAO data favor some departure from
-$w = -1$. The distinction is that wCDM captures this as a constant shift
-toward $w > -1$, while CPL projects it into a crossing
-through $w = -1$. The $\Lambda$cos model, for which $w_{\rm eff} > -1$ for $z \geq 0$ under
-the fiducial-matter split, is consistent with the wCDM direction but does not
-achieve the same $\chi^2$ improvement because the permitted $s_0$ is too small
-to produce a detectable departure.
+Removing the 111 light curves at $z_{\rm HD} \leq 0.01$ removes most of the full file's preference for $w$CDM and CPL. At $z < 0.008$ the Pantheon+ team reports a mean Hubble residual of about $+5\%$, at about $2\sigma$. It explains the sign by volume: errors in redshift and velocity scatter more supernovae down from the larger volume beyond than up from the smaller one within. Its own fits without SH0ES start at a redshift of 0.01 \cite{PantheonPlus}.
 
-The wCDM preference for $w \approx -0.854$ identifies a data preference within the wCDM parameterization that $\Lambda$cos at the allowed $s_0$ cannot
-capture. Bridging this gap requires either a larger bounded deformation
-than current data permit or a different functional form for the
-non-vacuum sector; the template bias mechanism demonstrated above is necessary context for interpreting
-which direction the data favor.
+\section{The sign of the $(1+z)$ coefficient}\label{sec:sign}
 
+\subsection{Fits with either sign}\label{sec:either}
 
-For the baseline flat prior in $s_0$, a Savage-Dickey density ratio at the
-$s_0 = 0.001$ prior boundary, with $\Omega_\Lambda = 0.685$ fixed (boundary-reflected
-KDE), gives $B_{01} \approx 7.7$ (stable to $\pm 0.03$ across bandwidths; four
-further runs of the baseline fit with different random seeds give
-$7.9 \pm 0.2$ across the five chains), corresponding to moderate evidence for
-$\Lambda$CDM over $\Lambda$cos on the Jeffreys scale. The nested model is
-$\Lambda$CDM at $\Omega_m = 0.315$, not the free-$\Omega_m$ $\Lambda$CDM of the
-$\Delta\chi^2$ comparison, and the prior floor stands in for $s_0 = 0$, so
-$B_{01}$ is a boundary approximation. It should be interpreted
-conditional on the baseline prior choice. The result confirms the $\Delta\chi^2$
-finding: current data do not require the model's correction term.
+With $\Omega_\Lambda$ free, $\Lambda$cos is any expansion law of the form
+\begin{equation}
+E^2(z) = A\,(1+z)^3 + B\,(1+z) + C, \qquad A + B + C = 1, \qquad -A < B \leq 0, \quad C > 0,
+\label{eq:form}
+\end{equation}
+with $s_0^2 = -B/A$ and $\Omega_\Lambda = C$. Flat $\Lambda$CDM is $B = 0$. Table~\ref{tab:sign} gives fits in which $B$ may take either sign.
 
-\section{Predictions and Falsification Criteria}\label{sec:predictions}
-
-\subsection{The $(1+z)^1$ signature}\label{sec:1z-signature}
-
-The joint SN+BAO fit constrains $|\beta| < 0.0095$
-at 95\% CL (from $s_0 < 0.171$ with $\Omega_m = 0.315$). The predicted
-fractional contribution to $H^2(z)$ at $z = 1$ is:
-
-\[\frac{|\beta|(1+z)}{E^2(z)} < 0.6\% \quad (95\% \text{ CL at } z = 1).\]
-
-This is below the precision of current BAO measurements (DESI DR2:
-${\sim}2$--$3\%$ per bin in $D_H/r_d$ \cite{ref1}) but potentially within reach
-of the next generation. Euclid DR1 spectroscopic BAO ($z = 0.9$--$1.8$, four
-redshift bins) is forecast at 1--2\% per bin \cite{ref16}, marginal for
-detection. The discriminating regime is next-generation surveys projected
-to reach sub-percent per-bin precision \cite{ref16,ref17}, where the
-$(1+z)^1$ signature approaches per-bin detectability for $s_0$ in the
-upper portion of the allowed range, with correlated bins improving
-aggregate sensitivity.
-
-A statistically significant detection of a negative $(1+z)^1$ component in
-$H^2(z)$ would constitute evidence for a non-standard contribution to the
-expansion history. While a domain-wall fluid ($w = -2/3$) produces the
-same scaling, the $\Lambda$cos term is distinguished by the tied coefficient
-$-\beta(s_0)$ rather than by an independent energy density. Previous
-template-bias analyses identify the mechanism generically; the present
-model commits to a specific functional form whose coefficient is
-determined by a single parameter already constrained by current data.
-
-\subsection{Falsification criteria}\label{sec:falsification}
-
-Table~\ref{tab:falsification} summarizes the two load-bearing $\Lambda$cos predictions and their falsification conditions.
-
-\begin{table*}[!ht]
-\centering\footnotesize
-\caption{Falsification criteria for the two load-bearing $\Lambda$cos predictions.}\label{tab:falsification}
-\begin{tabular}{@{}lll@{}}
+\begin{table}[H]
+\centering\apptable
+\caption{The $(1+z)$ coefficient fitted with either sign. Brackets give the interval in which $\chi^2$, minimized over the other parameters, is within 1 of its minimum. $\Delta\chi^2$ is against $B = 0$ with $C$ treated in the same way, and the last column is $\sqrt{|\Delta\chi^2|}$. $R$ is the CMB shift parameter; the coefficient named beside it is the one that enters it, and the rows with $A + B$ are a diagnostic (§\ref{sec:signcmb}). The only bounds are that $E^2$ and the matter density in $R$ be positive, and no best fit lies near either.}\label{tab:sign}
+\begin{tabular}{@{}l@{\hspace{1.4em}}l@{\hspace{1.4em}}l@{\hspace{1.4em}}l@{\hspace{1.4em}}l@{}}
 \toprule
-Observable & $\Lambda$cos prediction & Falsified if \\
+Data & $B$ & $C$ & $\Delta\chi^2$ & Nominal $\sigma$ \\
 \midrule
-
-$(1+z)^1$ coefficient in $H^2$ & Non-positive, magnitude tied to $s_0$ & Positive
-coefficient detected, or negative coefficient inconsistent with fitted
-$s_0$ \\
-Diagnostic $w_{\rm eff}(z)$ & $> -1$ (fiducial split, any $s_0 > 0$) & Same split gives $w_{\rm eff} < -1$ at $\geq 2\sigma$ \\
+\multicolumn{5}{@{}l}{$C$ fitted} \\
+Standard sample & $+0.175$ $[0.091, 0.261]$ & 0.53 & $-4.38$ & 2.09 \\ \rowrule
+Full file & $+0.306$ $[0.220, 0.393]$ & 0.40 & $-13.18$ & 3.63 \\ \rowrule
+BAO alone & $+0.152$ $[0.002, 0.311]$ & 0.55 & $-1.03$ & 1.01 \\ \rowrule
+Standard sample and CMB priors, $A$ in $R$ & $+0.012$ $[-0.025, 0.051]$ & 0.68 & $-0.11$ & 0.33 \\ \rowrule
+Standard sample and CMB priors, $A + B$ in $R$ & $+0.004$ $[0.002, 0.006]$ & 0.70 & $-3.92$ & 1.98 \\ \rowrule
+BAO and CMB priors, $A$ in $R$ & $-0.054$ $[-0.101, -0.006]$ & 0.76 & $-1.24$ & 1.11 \\ \rowrule
+BAO and CMB priors, $A + B$ in $R$ & $+0.004$ $[0.002, 0.006]$ & 0.70 & $-4.60$ & 2.15 \\
+\midrule
+\multicolumn{5}{@{}l}{$C$ held at 0.685} \\
+Standard sample & $+0.013$ $[0.005, 0.022]$ & 0.685 & $-2.39$ & 1.55 \\ \rowrule
+Full file & $+0.008$ $[-0.001, 0.016]$ & 0.685 & $-0.85$ & 0.92 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
-The $s_0 = 0$ limit, which recovers fiducial flat $\Lambda$CDM exactly, is a
-consistency anchor rather than a falsifiable prediction.
-
-\subsection{Growth predictions: consistency check}\label{sec:growth}
-
-The $\Lambda$cos construction modifies the background expansion rate
-through the bounded-clock non-vacuum kernel, rather than by adding
-an independent clustering component. In the
-standard subhorizon growth equation, the simplest consistent closure
-treats the $(1+z)^1$ correction as smooth on subhorizon scales. Under
-this minimal perturbative assumption, the $\Lambda$cos modification
-enters the growth equation through $H(z)$ alone, while the matter
-Poisson source term is left unchanged. A full perturbation-level
-treatment would require specifying the subhorizon behavior of the
-correction term explicitly, which is not determined by the background
-construction.
-
-We solve
-\[
-\delta''+\left(2+\frac{H'}{H}\right)\delta'
--\frac{3}{2}\Omega_m(z)\,\delta=0
-\]
-in $x=\ln a$, where primes denote derivatives with respect to $x$ and
-\[
-\Omega_m(z)=\frac{\Omega_m(1+z)^3}{E^2(z)}
-\]
-uses the fiducial clustering matter density $\Omega_m=1-\Omega_\Lambda$.
-We impose matter-dominated initial conditions at $z_{\rm init}=1000$
-and use $\sigma_{8,0}=0.81$ as the $z=0$ normalization. As a sanity
-check, the $\Lambda$CDM solution agrees with the standard growth-index
-approximation $f(z)\simeq\Omega_m(z)^{0.55}$ to within $0.50\%$ over the
-redshift range used here. This is a consistency check at fixed
-parameters ($\Omega_m = 0.315$; for $\Lambda$cos, the posterior median and the 95\% upper limit of $s_0$), not a joint MCMC; for the rigorous joint
-treatment of DESI DR1 full-shape and DR2 BAO likelihoods including
-cross-covariance, see \cite{ref19,ref20}.
-
-The comparison data are the six DESI DR1 ShapeFit+BAO compressed
-$f\sigma_{s8}$ amplitudes from \cite{ref18}, Appendix~A
-(Eqs.~A.13--A.24), at tracer effective redshifts $z_{\rm eff} = 0.30$
-(BGS), $0.51$ (LRG1), $0.71$ (LRG2), $0.92$ (LRG3), $1.32$ (ELG2),
-and $1.49$ (QSO). DESI DR2 provides the BAO measurements used for the primary constraint
-but does not include a DR2 full-shape
-data release; the DESI full-shape growth measurements used here are from DR1. We compare
-directly to the DESI-reported ShapeFit growth amplitude $f\sigma_{s8}$.
-Where the quantity is discussed in relation to the usual $f\sigma_8$,
-the interpretation follows the DESI fiducial sound-horizon and
-shape-compression conventions. We use the marginalized diagonal
-uncertainties as a consistency diagnostic rather than a precision
-model-selection likelihood.
-
-With $\Omega_m = 0.315$, $\chi^2_{\rm RSD} = 4.64$ for flat $\Lambda$CDM,
-$4.67$ for $\Lambda$cos at the posterior median ($s_0 = 0.067$), and
-$4.85$ at the 95\% upper limit ($s_0 = 0.171$), giving
-$\Delta\chi^2_{\rm RSD} = +0.03$ and $+0.21$ respectively over six
-data points. The $f\sigma_{s8}$ deviation is below 1\% per bin at all
-DR1 effective redshifts, well within the 9--23\% per-bin precision
-(Fig.~\ref{fig:5}). The $\Omega_m(z)$ trajectory (Fig.~\ref{fig:6})
-shows a more distinctive separation at high redshift: at the 95\% upper limit, a 2.5\% split
-between $\Lambda$cos and $\Lambda$CDM at $z = 2.3$, beyond the DR1 bins
-used here ($z_{\rm max} = 1.49$).
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/fig5_fsigma8.pdf}
-  \caption{$\Lambda$CDM (solid) and $\Lambda$cos $f\sigma_{s8}(z)$ trajectories at the posterior median ($s_0 = 0.067$, dashed) and 95\% upper limit ($s_0 = 0.171$, dotted), overlaid with DESI DR1 ShapeFit+BAO growth amplitudes from \cite{ref18}. The two models are visually indistinguishable at current per-bin precision.}
-  \label{fig:5}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\linewidth]{figures/fig_sign.pdf}
+\caption{$\chi^2$ against the coefficient $B$ of $(1+z)$, minimized over the other parameters, with $\Omega_\Lambda$ free. $\Lambda$cos allows the shaded side, and flat $\Lambda$CDM is $B = 0$, where the dots give the $|\Delta\chi^2|$ of Table~\ref{tab:sign}. $A$ enters $R$ in both fits with CMB priors.}
+\label{fig:sign}
 \end{figure}
 
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/fig6_omegam_z.pdf}
-  \caption{$\Omega_m(z)$ diagnostic for $\Lambda$CDM and $\Lambda$cos at the 95\% upper limit ($s_0 = 0.171$). The 2.5\% split at $z = 2.3$ is beyond the DR1 bins used here but accessible to next-generation surveys.}
-  \label{fig:6}
-\end{figure}
+On the standard sample the data lean toward a positive coefficient, which $\Lambda$cos does not allow, at a nominal $2.09\sigma$ (Table~\ref{tab:sign} and Figure~\ref{fig:sign}). That fit has $C = 0.53$, far from the reference value. The clock $S = \sinh(t/2)$ of §\ref{sec:oneplusz}, for which $B = +s_0^2 A$, reaches it at $s_0 = 0.77$. BAO alone lean the same way, at $1.01\sigma$. With $C$ held at 0.685 the lean is $1.55\sigma$, but most of that is an offset in the matter density. The fit has $A = 0.302$, below the 0.315 that $\Lambda$cos requires, and flat $\Lambda$CDM with its matter density fitted recovers 1.78 of the 2.39 in $\chi^2$.
 
-$\Lambda$cos passes the growth consistency check at current precision.
-Distinguishing the two models in growth observables requires
-next-generation full-shape analyses at sub-percent per-bin precision
-(Euclid DR2 spectroscopic, DESI full-survey) or higher-redshift
-growth measurements extending past $z = 1.49$. This parallels the
-conclusion from the $(1+z)^1$ BAO signature above: the model is consistent with current data
-and falsifiable by the next generation.
+With $C$ free the lean is largely the known preference of these data for $w > -1$ in another form. When the matter density is fitted, $A$ takes up the matter, and for $B > 0$ what remains is a constant plus a term that scales as $w = -2/3$. On the same sample a constant $w$ lowers $\chi^2$ by 4.61 (Table~\ref{tab:comparison}), and adding $B$ to it, with no restriction on signs, gains only about 0.6 more. On the full file the lean grows to $3.63\sigma$ with $C$ fitted, so its size depends on the light curves at $z_{\rm HD} \leq 0.01$, as the preference for $w$CDM and CPL does. Above that cut it is stable: as the lowest redshift is raised in eight steps to 0.099, $B$ stays between $+0.14$ and $+0.20$, at $1.48\sigma$ to $2.22\sigma$.
 
-\section{Discussion}\label{sec:discussion}
+\subsection{With CMB distance priors}\label{sec:signcmb}
 
-\subsection{Template bias}\label{sec:disc-tb}
+With the priors of Appendix~\ref{app:cmb} the lean disappears from the standard sample. The matter density that enters the shift parameter is $A$, which multiplies $(1+z)^3$, and the fit gives $B = +0.012$, at $0.33\sigma$. Without the supernovae the sign reverses: BAO and the CMB priors give $B = -0.054$, at $1.11\sigma$. That best fit is a $\Lambda$cos model with $s_0 = 0.43$. It improves on flat $\Lambda$CDM by 1.24 in $\chi^2$ for one more parameter, a weak preference that is too small to lower the AIC, and with the supernovae added its $s_0$ lies beyond the 95\% limit of 0.40. Supernovae with the CMB priors but without BAO give $B = +0.040$ $[-0.007, 0.088]$, at $0.84\sigma$. With the supernovae at $z \leq 0.01$ included the lean does not disappear. It is $+0.062$ with BAO, at $1.62\sigma$, and $+0.121$ $[0.073, 0.172]$ without them, at $2.53\sigma$.
 
-The central result of this paper is that an expansion history that is non-phantom under the fiducial-matter split can produce apparent phantom crossings when fitted with standard
-two-parameter $w(z)$ templates. We have demonstrated this explicitly for
-CPL, BA, and JBP parameterizations applied to $\Lambda$cos distances: all three
-recover $w_0 < -1$ from $\Lambda$cos distances for which $w_{\rm eff} > -1$ for $z \geq 0$ under the fiducial-matter diagnostic
-split (Sec.~\ref{sec:weff-proof}). A three-parameter polynomial does not produce the crossing,
-confirming that the effect arises from basis restriction rather than
-from the underlying expansion history.
+We also put $A + B$, the bare $\Omega_m$, in the shift parameter. This is a diagnostic and not a second constraint, because one matter density belongs both in the prefactor of $R$ and in its integral. The coefficient is then positive, at a nominal $1.98\sigma$ with the supernovae and $2.15\sigma$ without them, and about 40 times smaller than without the CMB. In $R/\ell_A$ the integral cancels, which leaves $\sqrt{A + B}\,H_0 r_s/(\pi c)$, so $B$ here absorbs a difference of 1.3\% between the matter density of the CMB and that of the distances. In the first of these fits the CMB term supplies 2.91 of the 3.92. Still with $A + B$ in $R$, the best fit to supernovae without BAO is a $\Lambda$cos model with $s_0 = 0.10$, better than flat $\Lambda$CDM by 0.57. With the supernovae at $z \leq 0.01$ included it has $s_0 = 0.17$ and is better by 5.12, so for those data the sign of $B$ depends on which density enters $R$. The fits in Table~\ref{tab:sign} share data, so they cannot be combined.
 
-This finding has precedent. Linder and Huterer \cite{ref12} identified CPL
-template bias, Shafieloo, Sahni, and Starobinsky \cite{ref13} demonstrated
-spurious phantom crossings from model-dependent reconstruction, and
-recent work \cite{ref8,ref14} has raised similar concerns about the DESI signal
-specifically. The present contribution is to provide a one-parameter
-model with a non-phantom fiducial diagnostic, to test multiple
-parameterizations, and to scan the template bias amplitude across the
-full parameter range allowed by current data.
+\subsection{Earlier fits of the same law}\label{sec:earlier}
 
+Fontanet et al.\ published fits of the same law to nearly the same data before this paper \cite{Fontanet}. With a flat prior on the coefficient, DESI DR2 and the Pantheon+ supernovae at $z > 0.01$ give them $+0.164^{+0.086}_{-0.087}$, in agreement with our fit to the standard sample. With CMB data added they find $+0.033 \pm 0.039$, and with BAO and CMB data alone $-0.020 \pm 0.049$. Both are within $1\sigma$ of our fits that have $A$ in $R$. Supernovae and CMB data without BAO give them $+0.107^{+0.063}_{-0.065}$, at about $1.7\sigma$, where we find $+0.040$. Their CMB data are the acoustic angle and the baryon and matter densities, not $R$ and $\ell_A$, but their matter density is likewise the coefficient of $(1+z)^3$. Refitted with that summary of the CMB, in the form DESI publishes \cite{DESI2}, our data give $+0.022$ with supernovae and BAO, at $0.59\sigma$, and $-0.031$ with BAO and no supernovae, at $0.66\sigma$. With supernovae and no BAO they give $+0.056$, at $1.22\sigma$. The summary thus accounts for part of the difference in that case. We have not traced the rest, which is smaller than their error.
 
-The DESI extended analysis \cite{ref9} itself tests five parameterizations
-beyond CPL and finds consistent phantom-crossing behavior across all of
-them. This might seem to rule out template bias as an explanation.
-However, the DESI analysis fits each parameterization to real data,
-which may contain a genuine departure from $\Lambda$CDM (as the wCDM comparison
-suggests). The mock exercise asks a different question:
-can a model that provably satisfies $w > -1$ produce phantom
-crossings across the same family of templates? The answer is yes,
-confirming that template agreement across parameterizations is necessary
-but not sufficient evidence for a true crossing.
+\newpage
 
-At $s_0 < 0.171$, the induced CPL distortion
-is $w_0 \approx -1.02$ with positive $w_a$, structurally present but modest in
-amplitude and opposite in sign to the DESI best fit ($w_0 \approx -0.75$, $w_a \approx -0.86$). The paper establishes the mechanism without claiming to
-reproduce the DESI signal quantitatively.
+With BAO and the Union3 or Dark Energy Survey (DES) five-year supernovae, Fontanet et al.\ find a positive coefficient at about $2.6\sigma$ or $3.1\sigma$, and with CMB data in place of BAO at about $2.0\sigma$ or $3.2\sigma$. With all three it is within $1\sigma$ of zero. They do not list the absolute magnitude among the parameters fitted to those two samples, so our fits compare less directly with those. Their significances come from marginalized posteriors, where ours come from minimized $\chi^2$, and without the CMB they add a nucleosynthesis prior on the baryon density. An, Han and Zhang, who allow only nonnegative values, gain 0.06 in $\chi^2$ over flat $\Lambda$CDM with DESI DR2, the CMB and Pantheon+, and 1.72 with the DES supernovae \cite{AHZ}.
 
-\pagebreak
+\subsection{The criteria we published}\label{sec:criteria}
 
-\subsection{Status of $\Lambda$cos}\label{sec:disc-status}
+The earlier paper in our code repository has stated since May 2026 what would falsify the model \cite{Lcos}. For this coefficient it says ``Positive coefficient detected, or negative coefficient inconsistent with fitted $s_0$'', with no threshold. For the fiducial split, which subtracts $\Omega_m = 1 - \Omega_\Lambda = 0.315$ as matter, it says ``Same split gives $w_{\rm eff} < -1$ at $\geq 2\sigma$''. We read the first at the $2\sigma$ of the second, a choice we made after the fits were known. The data were already public, so for them the criteria are retrospective: passing would earn no credit, but a criterion that is met still counts against the model.
 
-The $\Lambda$cos model is fixed by two structural constraints and one
-reference normalization: a bounded auxiliary variable $S = \sin(t/2)$
-with redshift relation $1 + z = s_0/S$, the
-power-law clock exponent $n = -1/2$ selected by matter-era Friedmann
-scaling, and a reference value
-$\Omega_\Lambda = 0.685$. The construction is
-phenomenological: it specifies an algebraic modification of the
-Friedmann expansion history rather than deriving $H^2(z)$ from a
-Lagrangian or modified-gravity action. The resulting $H^2(z)$ is
-derived algebraically from these inputs. The fiducial flat $\Lambda$CDM
-expansion history is recovered as $s_0 \to 0$.
+Table~\ref{tab:criteria} tests the sign and $w_{\rm eff}$ on 15 combinations of the data. The size of a negative coefficient is not tested, because these fits take $s_0$ from that same coefficient, $s_0^2 = -B/A$. With $C$ held at 0.685, the value for which the split was defined, the two are one test of the sign: where the remainder is positive, $w_{\rm eff} < -1$ exactly when $B > 0$ (Appendix~\ref{app:cmb} gives a small correction for radiation). In §\ref{sec:either} the same $B > 0$ goes with $w > -1$, because there $A$ is what counts as matter. Without the CMB priors neither the standard sample nor the full file meets the criteria, at $1.55\sigma$ and $0.92\sigma$, and BAO alone meet them at $2.03\sigma$. With the CMB priors and $A$ in $R$ they are met by BAO, the standard sample and the full file, at $3.0\sigma$ to $3.5\sigma$. In all four cases flat $\Lambda$CDM with its matter density fitted improves $\chi^2$ by the same amount to within 10\%. These fits thus count against a density of 0.315 or more, which $\Lambda$cos requires at this $C$, and do not single out the term in $1+z$. Nor do all supernovae alone, which give a negative $B$ there, at $2.48\sigma$, but fit better still in flat $\Lambda$CDM with a density above 0.315.
 
-The $\Lambda$cos construction modifies the background expansion through the
-bounded-clock non-vacuum kernel, rather than by adding an independent
-clustering component. Under the minimal smooth-correction closure
-adopted here, the $\Lambda$cos modification enters the subhorizon
-growth equation through $H(z)$ alone, with the matter Poisson source
-term unchanged. The shape of the resulting
-$f\sigma_8(z)$ trajectory is fixed at any given $s_0$; the overall
-amplitude is set by the usual $\sigma_{8,0}$ normalization. A
-consistency check at the posterior median and the 95\% upper limit gives $\Delta\chi^2_{\rm RSD} < 0.3$ in the
-diagonal-error comparison.
+\begin{table}[H]
+\centering\apptable
+\caption{The published criteria on every combination of the data, as nominal significances. The first six columns are for $B$ against zero, with its sign, and a positive value counts against $\Lambda$cos. The last three are for $w_{\rm eff} < -1$ at one redshift up to 2.33, the largest there is, with 0.315 subtracted as matter and $C$ free; \emph{none} means $w_{\rm eff} \geq -1$ throughout the best fit. Below each heading are the fits without the CMB priors and with them, by the coefficient that enters $R$. The standard sample and the full file include BAO, and the rows above them do not mix the two kinds of data.}\label{tab:criteria}
+\begin{tabular}{@{}l@{\hspace{1.2em}}c@{\hspace{0.7em}}c@{\hspace{0.7em}}c@{\hspace{1.4em}}c@{\hspace{0.7em}}c@{\hspace{0.7em}}c@{\hspace{1.4em}}c@{\hspace{0.7em}}c@{\hspace{0.7em}}c@{}}
+\toprule
+ & \multicolumn{3}{c@{\hspace{1.4em}}}{$B$, with $C$ free} & \multicolumn{3}{c@{\hspace{1.4em}}}{$B$, with $C = 0.685$} & \multicolumn{3}{c@{}}{$w_{\rm eff} < -1$} \\
+Data & no CMB & $A$ & $A + B$ & no CMB & $A$ & $A + B$ & no CMB & $A$ & $A + B$ \\
+\midrule
+BAO & $+1.01$ & $-1.11$ & $+2.15$ & $+2.03$ & $+3.45$ & $+1.92$ & 1.71 & 2.55 & 4.16 \\ \rowrule
+Supernovae at $z > 0.01$ & $+0.69$ & $+0.84$ & $-0.75$ & $-0.88$ & $-0.42$ & $+0.09$ & 0.42 & none & none \\ \rowrule
+All supernovae & $+2.09$ & $+2.53$ & $-2.26$ & $-2.48$ & $-0.89$ & $-0.07$ & 1.20 & none & none \\ \rowrule
+Standard sample & $+2.09$ & $+0.33$ & $+1.98$ & $+1.55$ & $+3.28$ & $+1.83$ & 1.91 & 1.84 & 3.83 \\ \rowrule
+Full file & $+3.63$ & $+1.62$ & $+1.82$ & $+0.92$ & $+3.03$ & $+1.69$ & 1.80 & 0.67 & 3.43 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\pagebreak
+\newpage
 
-Current combined data (Pantheon+ and DESI DR2 BAO) constrain
-$s_0 < 0.171$ at 95\% CL, consistent with the $\Lambda$CDM limit. $\Lambda$cos
-matches $\Lambda$CDM at $\Delta\chi^2 = +0.32$ across the SN+BAO dataset. Adding compressed
-Planck distance priors moves the preferred $\Omega_\Lambda$ to $\approx 0.696$; the cost of fixing it at 0.685
-is removed when $\Omega_\Lambda$ is freed, which brings $\Lambda$cos to flat $\Lambda$CDM's fit, while non-flat $\Lambda$CDM
-fits better through a small curvature ($\Delta\chi^2 = 5.1$ at equal parameter count, 1.0 with the priors derived in $\Lambda$CDM$+\Omega_k$). The parity with flat $\Lambda$CDM at current precision is a
-feature of the model's design: the fiducial $\Lambda$CDM limit is recovered
-exactly as $s_0 \to 0$, so agreement with existing data is expected. The
-$(1+z)^1$ term becomes detectable only at the ${\sim}1\%$ precision
-level in $H^2(z)$, which is where $\Lambda$cos and $\Lambda$CDM diverge. The model is a
-minimal one-parameter deformation of the fiducial flat $\Lambda$CDM expansion
-history, with a specific falsifiable signature (the negative $(1+z)^1$
-term) testable by next-generation BAO measurements.
+With $C$ free the second criterion has two readings, because the published text subtracts $\Omega_m = 1 - \Omega_\Lambda = 0.315$ and these are then two densities. If the fit's own $A + B$ is subtracted, which is $1 - \Omega_\Lambda$ apart from radiation, the criteria are still one test where the remainder is positive. The remainder today is then $C$, so $w_{\rm eff} < -1$ today exactly when $B > 0$ and $C > 0$. Both criteria are met by the standard sample and the full file, at $2.09\sigma$ and $3.63\sigma$, by BAO with the CMB priors and $A + B$ in $R$, at $2.15\sigma$, and by all supernovae with the CMB priors and $A$ in $R$, at $2.53\sigma$. All supernovae alone meet the first, at $2.09\sigma$, but not the second, because their $C = 0.04$ is not clearly positive. Growth data with the amplitude from the CMB and all of $A$ clustering bring the standard sample below $2\sigma$, to $1.26\sigma$, but leave the full file at $2.64\sigma$, and with a free amplitude the standard sample stays at $2.07\sigma$ (§\ref{sec:growth}).
+
+If 0.315 is subtracted whatever matter density the fit prefers, the second no longer tests the sign of $B$. $\Lambda$cos itself then has $w_{\rm eff} < -1$ today whenever $\alpha < 0.315$, as in its best fits to the standard sample. This reading is met at a redshift where the remainder is positive and falls with redshift, each at $2\sigma$, and the table gives the smaller of the two. Without the CMB priors no combination meets it at any redshift up to 2.33, the highest in the data. With them and $A + B$ in $R$, BAO meet it with or without supernovae, at $3.4\sigma$ to $4.2\sigma$. With $A$ in $R$ only BAO without supernovae do, between $z = 0.35$ and 1.55, at up to $2.55\sigma$, and that best fit is itself a $\Lambda$cos model. Flat $\Lambda$CDM meets it on the same data, at $2.9\sigma$ to $3.6\sigma$. The remainder starts positive, so if it falls anywhere up to $z = 2.33$ then $w_{\rm eff} < -1$ at some redshift in that range. That weaker statement is favored at $1.98\sigma$ on the standard sample, at $1.80\sigma$ on the full file, and at $2.75\sigma$ by BAO with the CMB priors and $A$ in $R$.
+
+The verdict thus depends on which data are used, on how $\Omega_\Lambda$ and the CMB are treated and on which density is subtracted, and some of these values lie close to $2\sigma$. We claim neither that the model is excluded nor that the lean is a fluctuation. A companion card of June 2026 sets a further test, a positive coefficient at $\geq 2\sigma$ in Euclid's spectroscopic BAO \cite{Card}. Euclid's first data release began with images, spectra and catalogs in November 2026, and its clustering measurements are due in June 2027 \cite{EuclidDR1}.
+
+\subsection{What it would take to see the predicted sign}\label{sec:prospects}
+
+A negative coefficient would be much harder to establish. At $s_0 = 0.42$ the best fit has $|B| = 0.054$, about two thirds of the uncertainty in the first row of Table~\ref{tab:sign}, and at the limit of Eq.~(\ref{eq:bound}) $|B| < 0.0076$, less than a tenth of it. As an illustration and not a forecast, suppose that the 13 BAO distances of DESI DR2 were each measured to 0.5\%, independently and with $H_0 r_d$ free. They would separate $\Lambda$cos at the limit from flat $\Lambda$CDM with a fitted matter density by $0.12\sigma$, the square root of the smallest $\chi^2$ between the two. At $s_0 = 0.40$, the limit with the CMB priors, and $\alpha = 0.302$ they would do so by $0.80\sigma$.
+
+\section{Growth of structure}\label{sec:growth}
+
+The expansion law does not say how density perturbations grow, so we test two assumptions. Either all of $\alpha$ is matter that clusters, or only $\Omega_m$ is, and everything else in $E^2$ stays smooth. Well inside the horizon, general relativity then gives for the density contrast $\delta$ of the clustering matter
+\begin{equation}
+\delta'' + \left(2 + \frac{H'}{H}\right)\delta' = \frac{3}{2}\,\frac{\Omega_{\rm c}\,(1+z)^3}{E^2(z)}\,\delta, \qquad \Omega_{\rm c} = \alpha \ \text{ or } \ \Omega_m,
+\label{eq:growth}
+\end{equation}
+where primes are derivatives with respect to $\ln a$ and $E^2$ includes the radiation term of §\ref{sec:hubble}. The data are six values of $f\sigma_{s8}$ from DESI DR1, between $z = 0.295$ and 1.491 \cite{DESI24V}. Here $f = \delta'/\delta$, and $\sigma_{s8}$ is the amplitude of fluctuations on a scale fixed in units of $r_d$, so no separate value of $H_0$ is needed. DESI's own cosmological fits to DR1 use the full spectra instead, because projection effects can change how such compressed values are read \cite{DESI24V}. A later joint analysis of DR1 and DR2 uses compressed values and finds that they reduce projection effects \cite{FS}.
+
+\newpage
+
+We calibrate the amplitude at $z = 1000$ to DESI's fiducial flat $\Lambda$CDM model, which is based on Planck and has $\sigma_{s8} = 0.812$ today, and leave the early universe as it is in that model. We start with the growing mode of the matter era. This leaves radiation out of the starting rate but not out of Eq.~(\ref{eq:growth}), and including it moves none of the changes in $\chi^2$ in the next paragraph by more than 0.2.
+
+At $\alpha = 0.302$ flat $\Lambda$CDM has $\chi^2 = 5.07$ for the six values. If all of $\alpha$ clusters, $\Lambda$cos lowers this by 0.52 at $s_0 = 0.42$ and by less at smaller $s_0$. Adding these data then moves the limit from supernovae and BAO with $\Omega_\Lambda$ free only from 0.42 to 0.44. If only $\Omega_m$ clusters, $\chi^2$ rises by 7.7 at $s_0 = 0.153$ and by 160 at 0.42, and the limit falls to 0.12. A large deformation is allowed only if nearly all of $\alpha$ clusters: at $s_0 = 0.42$ and the same $\alpha$, a smooth share of 1.8\% already raises $\chi^2$ by 3.84 over flat $\Lambda$CDM. Full clustering is also what the CMB priors assume when $\alpha$ enters $R$. Both limits on $s_0$ need the amplitude from the CMB. We hold it without an error, and Planck's error on it, 0.7\% \cite{Planck18}, would change neither at this precision. With the amplitude free, neither assumption changes $\chi^2$ by more than 0.2 up to $s_0 = 0.42$.
+
+Growth also bears on the sign. A positive coefficient slows growth, which these data do not favor. With all of $A$ clustering, they lower the lean of the standard sample from $2.09\sigma$ to $1.26\sigma$, with $B = +0.087$, and that of the full file from $3.63\sigma$ to $2.64\sigma$. BAO with the CMB priors and $A$ in $R$ go from $1.11\sigma$ to $1.27\sigma$ on the negative side. This too comes from the amplitude. For the standard sample, Planck's error on it changes $1.26\sigma$ to $1.28\sigma$. With the same error the lean is $0.86\sigma$ if the amplitude also follows each fit's own matter density at a fixed primordial amplitude. Moving it by 2\% gives $1.04\sigma$ to $1.49\sigma$, and when it is free the lean stays at $2.07\sigma$, with an amplitude 11\% above Planck's. With the CMB distance priors as well and $A$ in $R$, the lean is $0.33\sigma$ without growth and $0.18\sigma$ with it.
+
+These combinations are approximate. We treat the six values as independent of each other and of the DR2 distances, but the two releases share galaxies, and a joint analysis needs their covariance \cite{FS}. Conditioning on the DR1 distances measured together with $f\sigma_{s8}$ gives $1.21\sigma$ in place of $1.26\sigma$, which is a check and not a substitute for the covariance.
 
 \section{Conclusions}\label{sec:conclusions}
 
-An expansion history that is non-phantom under the fiducial-matter split can produce apparent phantom crossings
-under standard two-parameter templates. $\Lambda$cos, a one-parameter
-bounded-clock deformation of fiducial flat $\Lambda$CDM, satisfies
-$w_{\rm eff}(z) > -1$ for all $z \geq 0$ under the fiducial-matter
-diagnostic split, while matching the Pantheon+ and DESI DR2 BAO
-distance-redshift relation at $\Delta\chi^2 = +0.32$ relative to flat
-$\Lambda$CDM.
-Current data constrain the model's single new parameter to
-$s_0 < 0.171$ at 95\% confidence, and the predicted negative $(1+z)^1$
-contribution to $H^2(z)$ is a target for next-generation BAO measurements.
+In the phase $t$, with the cosmological constant set aside, flat $\Lambda$CDM is the border between clocks that fall behind the steady growth of matter alone and clocks that run ahead of it. For smooth clocks that are odd in $t$, the sign of a term in $1+z$ says, to leading order, on which side the data lie. $\Lambda$cos is a model that falls behind: its scale factor is a sine, which grows in $t$ at a rate set by its complement, and the complement falls as the sine rises. The sine is a choice. A hyperbolic sine runs ahead and gives the other sign, and the data test one against the other. In $\Lambda$cos the coefficient of $(1+z)$ is negative at every nonzero deformation, and a positive one would exclude it and flat $\Lambda$CDM alike.
 
-\pagebreak
+With $\Omega_\Lambda$ free, the best fit of $\Lambda$cos to supernovae and BAO is flat $\Lambda$CDM itself, and no $\Lambda$cos fit that combines the two improves on it. The limit is $s_0 < 0.42$ at 95\% for flat priors, tightened by the lean described next. Holding $\Omega_\Lambda$ at 0.685 gives $s_0 < 0.153$, which is almost entirely explained by the matter density of flat $\Lambda$CDM and says little about the deformation itself.
+
+Fitted with either sign and with $\Omega_\Lambda$ free, supernovae and BAO lean toward the positive coefficient that $\Lambda$cos excludes. The lean is a nominal $2.09\sigma$, and $3.63\sigma$ if the supernovae at $z \leq 0.01$ are included. It is largely the known preference of these data for $w > -1$, and Fontanet et al.\ found it before us in nearly the same data \cite{Fontanet}. With CMB distance priors, and $\alpha$ in the shift parameter, it is absent from the standard sample: the coefficient is $+0.012$, at $0.33\sigma$, and Fontanet et al.\ find $+0.033 \pm 0.039$ when CMB data are added to supernovae and BAO. With the supernovae at $z \leq 0.01$ it stays at $1.62\sigma$, or $2.53\sigma$ without BAO. BAO with those priors but without the supernovae lean the other way, at $1.11\sigma$, or $0.66\sigma$ with the CMB summary that Fontanet et al.\ use. The bare $\Omega_m$ in the shift parameter, a diagnostic, leaves BAO a much smaller positive coefficient, at $1.98\sigma$ with the supernovae and $2.15\sigma$ without them, and turns the $2.53\sigma$ into $2.26\sigma$ on the negative side. Added to supernovae and BAO alone, growth data lower the lean to $1.26\sigma$, or $2.64\sigma$ with the supernovae at $z \leq 0.01$, if the CMB sets the amplitude and all of the $(1+z)^3$ term clusters. With the amplitude free it stays at $2.07\sigma$.
+
+In May 2026 we published two criteria for falsifying the model (§\ref{sec:criteria}). Read at $2\sigma$, the one for this coefficient is met by both supernova samples with BAO and no CMB priors when $\Omega_\Lambda$ is free, and by neither when it is held at 0.685. With the priors, and $\alpha$ in the shift parameter, it is the reverse. Neither meets it when $\Omega_\Lambda$ is free, and both do when it is held, at $3.28\sigma$ and $3.03\sigma$, where flat $\Lambda$CDM with a fitted density gains nearly as much. Some other combinations of the data meet it too (Table~\ref{tab:criteria}). If the fit's own $1 - \Omega_\Lambda$ is subtracted as matter, both samples without the priors also meet the criterion for $w_{\rm eff}$ when $\Omega_\Lambda$ is free, at the same significance. If 0.315 is, it is met by neither sample without CMB priors, and with them only where flat $\Lambda$CDM meets it too. We regard the question as open. A significant positive coefficient in better data would settle it against the model. Establishing a negative one would take far more precise distances than DESI's.
+
+Fitted to $\Lambda$cos at its limit for $\Omega_\Lambda = 0.685$, with the matter density held at 0.315, the CPL, Barboza-Alcaniz and Jassal-Bagla-Padmanabhan templates all cross $w = -1$. With the density fitted to the same supernova and BAO distances none does (Appendix~\ref{app:template}). Nor does any with the CMB priors added, if $\alpha$ enters the shift parameter. If the bare $\Omega_m$ does, all three cross again. This is the known effect of a mismatched density. Here it runs opposite to DESI's crossing, because $\alpha$ is above 0.315. With $\Omega_\Lambda$ free the fitted $\alpha$ is below 0.315, and the effect can run the same way.
+
+$\Lambda$cos is an expansion law for the background. It is not derived from an action, and it does not say how much of $\alpha$ is matter that clusters. The results with CMB priors depend on that, and growth data with the amplitude from the CMB allow a large deformation only if nearly all of it does. A field-level version would have to settle how perturbations grow, and would allow a fit to the full CMB likelihood.
 
 \appendix
 
-\section{Clock Exponent Selection}\label{sec:appendix}
+\section{Clock exponents}\label{app:clock}
 
-Three alternative clock rates were tested against the joint Pantheon+ +
-DESI DR2 BAO dataset using the same MCMC setup as the primary $\Lambda$cos fit
-(Sec.~\ref{sec:primary-fit}): identical priors on $H_0 r_d$ and $M_B$, identical sampler
-configuration, identical likelihood construction.
+For a clock exponent $n$ in Eq.~(\ref{eq:rate}), the squared rate relative to its value today is
+\begin{equation}
+\mathcal{K}_n(z; s_0) = (1+z)^{2(1-n)}\,\frac{1 - s_0^2/(1+z)^2}{1 - s_0^2},
+\label{eq:clocks}
+\end{equation}
+which is Eq.~(\ref{eq:K}) at $n = -1/2$. We put the clocks $n = 0$, $-1$ and $+1$ in place of $\mathcal{K}$ in Eq.~(\ref{eq:E2}) and fit each to the standard sample, with $\Omega_\Lambda = 0.685$ and with $\Omega_\Lambda$ free between $-2$ and 0.99.
 
-\begin{table*}[!ht]
-\centering\footnotesize
-\caption{Clock-exponent comparison from Appendix~A: integer alternatives versus the matter-era selection $n=-1/2$.}\label{tab:appendix-a}
-\begin{tabular}{@{}lllllllll@{}}
+None of the three has the high-redshift scaling of matter. Against flat $\Lambda$CDM they are worse by 279.0, 2145.8 and 8012.2 in $\chi^2$ at $\Omega_\Lambda = 0.685$, and by 279.0, 274.6 and 8012.2 with $\Omega_\Lambda$ free. For $n = -1/2$ the differences are 1.8 and 0.0.
+
+\section{CMB distance priors}\label{app:cmb}
+
+We add the compressed Planck 2018 distance priors of Ref.~\cite{CHW}, derived in base $\Lambda$CDM: the shift parameter $R = 1.7502 \pm 0.0046$ and the acoustic scale $\ell_A = 301.47 \pm 0.09$, with correlation 0.46. That reference also gives the baryon density and the spectral index. Our fits contain neither, and leaving them out of a Gaussian likelihood is the same as marginalizing over them. For $\Lambda$cos
+\begin{equation}
+R = \sqrt{\alpha}\int_0^{z_*}\frac{dz}{E(z)}, \qquad \ell_A = \frac{\pi c}{H_0 r_s(z_*)}\int_0^{z_*}\frac{dz}{E(z)},
+\label{eq:priors}
+\end{equation}
+with $z_* = 1090$. $E(z)$ includes the radiation term of §\ref{sec:hubble}, so $\Omega_m = 1 - \Omega_\Lambda - \Omega_r$ here and $A + B + C = 1 - \Omega_r$ in the CMB fits of Tables~\ref{tab:sign} and~\ref{tab:criteria}, where $w_{\rm eff}$ is computed with radiation subtracted as well. With $C$ held at 0.685 the matter subtracted there is thus $0.315 - \Omega_r$. Subtracting 0.315 itself changes no verdict at $2\sigma$ in Table~\ref{tab:criteria}, and brings the closest case, BAO with $A + B$ in $R$, from $1.92\sigma$ to $1.99\sigma$. The sound horizon is $r_s(z_*) = r_d \times 144.39/147.05$, the ratio in Planck's base $\Lambda$CDM \cite{Planck18}. The prior ranges are those of Appendix~\ref{app:chains}, except $\Omega_m \in [0.05, 0.6]$ for $\Lambda$CDM. Where $\Omega_\Lambda$ is free it has a flat prior, in $[0.5, 0.85]$ for $\Lambda$cos and $[0.4, 0.9]$ for non-flat $\Lambda$CDM.
+
+By definition one matter density sets both the prefactor of $R$ and the matter term of its integral \cite{EM}. At high redshift the matter term of $\Lambda$cos is $\alpha(1+z)^3$, so we take $\alpha$. The fits with the bare $\Omega_m$ in the prefactor are a diagnostic of this step. The priors assume that all of this matter clusters and that physics before recombination is that of base $\Lambda$CDM. The test is therefore conditional and does not replace a fit to the full CMB likelihood. At $z_*$ the $(1+z)$ term is only $1.5 \times 10^{-7}$ of the matter term at $s_0 = 0.42$. If all of $\alpha$ clusters, $\Lambda$cos would then differ from flat $\Lambda$CDM beyond the distances mainly in CMB lensing and the late integrated Sachs-Wolfe effect, which depend on how perturbations grow.
+
+\begin{table}[H]
+\centering\apptable
+\caption{Best fits to the standard sample with CMB distance priors: the minimum $\chi^2$, its BAO and CMB terms, and the 95\% limit on $s_0$ for a flat prior. $R$ contains $\alpha$ unless stated, and the row with $\Omega_m$ in $R$ is a diagnostic (§\ref{sec:signcmb}).}\label{tab:cmb}
+\begin{tabular}{@{}l@{\hspace{1.4em}}l@{\hspace{1.4em}}l@{\hspace{1.4em}}l@{\hspace{1.4em}}l@{\hspace{1.4em}}l@{}}
 \toprule
-Model & $n$ & High-$z$ scaling & Best-fit $s_0$ & $H_0 r_d$ (km/s) & $\chi^2_{\rm SN}$ & $\chi^2_{\rm BAO}$ & $\chi^2_{\rm total}$ & $\Delta\chi^2$ vs $\Lambda$CDM \\
+Model & $\Omega_\Lambda$ & $\chi^2_{\rm min}$ & $\chi^2_{\rm BAO}$ & $\chi^2_{\rm CMB}$ & $s_0$ limit \\
 \midrule
-
-A (proper time) & $0$ & $(1+z)^1$ & 0.828 & 9254 & 1826.7 & 185.4 & 2012.1 &
-+239.2 \\
-B (conformal) & $-1$ & $(1+z)^2$ & 0.001* & 8463 & 1834.5 & 2057.2 & 3891.7 &
-+2118.8 \\
-C (symmetric) & $+1$ & $(1+z)^0$ & 0.964 & 9445 & 2816.0 & 6895.0 & 9711.0 &
-+7938.1 \\
-\textbf{D ($\Lambda$cos)} & \textbf{$-1/2$} & \textbf{$(1+z)^{3/2}$} & \textbf{0.005$^\dagger$}
-& \textbf{10019} & \textbf{1759.0} & \textbf{14.2} & \textbf{1773.2} &
-\textbf{+0.32} \\
-$\Lambda$CDM (baseline) & --- & --- & ($\Omega_m = 0.310$) & 10054 & 1760.5 & 12.4 &
-1772.9 & 0 \\
+Flat $\Lambda$CDM & 0.697 & 1420.48 & 12.04 & 2.91 & \\ \rowrule
+$\Lambda$cos, $\Omega_\Lambda$ held & 0.685 & 1431.13 & 27.22 & 0.15 & 0.08 \\ \rowrule
+$\Lambda$cos, $\Omega_\Lambda$ free & 0.697 & 1420.48 & 12.04 & 2.91 & 0.40 \\ \rowrule
+$\Lambda$cos, $\Omega_\Lambda$ free, $\Omega_m$ in $R$ & 0.697 & 1420.48 & 12.04 & 2.91 & 0.07 \\ \rowrule
+Non-flat $\Lambda$CDM & 0.693 & 1416.01 & 11.00 & 0.00 & \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
-*Model B saturates at the $s_0$ prior floor. The likelihood is monotonic
-toward $s_0 \to 0$ under the $(1+z)^2$ scaling, so the reported value reflects
-the boundary, not a posterior peak.
+With $\Omega_\Lambda$ held at 0.685, $\Lambda$cos is worse than flat $\Lambda$CDM by $\Delta\chi^2 = +10.65$. Its BAO term is higher by 15.18, and the other two terms are lower. With $\Omega_\Lambda$ free the best fit is the flat $\Lambda$CDM limit. When $\alpha$ enters $R$, the data and priors fix it at 0.302 $[0.298, 0.305]$ and leave $s_0$ and $\Omega_\Lambda$ free along a curve of constant $\alpha$. The limit of 0.40 is wide because of this degeneracy, not because the data prefer $s_0 > 0$. Direct numerical integration of the posterior gives the same 0.40, with 0.46 for a prior flat in $s_0^2$ and 0.25 for one flat in $\log_{10} s_0$.
 
-$^\dagger$For $\Lambda$cos (model D), the chain argmax lies near the prior floor ($s_0 \lesssim 0.01$); the likelihood surface is flat near $s_0 = 0$, consistent with the $\Lambda$CDM limit. The posterior summary is reported in Sec.~\ref{sec:primary-fit}.
+Non-flat $\Lambda$CDM has as many parameters as $\Lambda$cos with $\Omega_\Lambda$ free and fits better by 4.47, with $\Omega_k = 0.0027$. In that model the integral $I = \int dz/E$ becomes $\sinh(\sqrt{\Omega_k}\,I)/\sqrt{\Omega_k}$ in every transverse distance and in $R$ and $\ell_A$, with a sine for $\Omega_k < 0$. With the priors that Ref.~\cite{CHW} derives in $\Lambda$CDM with free curvature, $R = 1.7429 \pm 0.0051$ and $\ell_A = 301.409 \pm 0.091$ with correlation 0.54, the difference falls to 0.69.
 
-Acceptance fractions: A 0.65, B 0.62, C 0.64; all chains converged with
-$\tau_{\rm max} < 50$ for all parameters.
+For Appendix~\ref{app:template} we compute $R$ and $\ell_A$ of $\Lambda$cos at the limit in the same way. Flat $\Lambda$CDM with $H_0 r_d$ free matches both exactly.
 
-Each integer alternative fails for a distinct reason. Model A's $(1+z)^1$
-scaling is too soft to reproduce matter dilution; the supernova sector
-tolerates this within $\Delta\chi^2_{\rm SN} \approx 66$, but the BAO sector adds a 173
-penalty as the high-redshift bins ($z = 1.32, 1.48, 2.33$) reject the soft
-scaling. Model B saturates against the $s_0$ floor because the $(1+z)^2$
-scaling offers no improvement over $\Lambda$CDM at any positive $s_0$; the BAO
-sector dominates the rejection at $\Delta\chi^2_{\rm BAO} \approx 2045$. Model C's $(1+z)^0$
-scaling at high redshift is the most dramatic failure: with no decay of
-the matter-like term, both sectors reject the model ($\Delta\chi^2_{\rm SN} \approx 1060$,
-$\Delta\chi^2_{\rm BAO} \approx 6880$).
+\section{Template fits and the matter density}\label{app:template}
 
-Within the power-law clock family, the exponent $n = -1/2$ is selected
-analytically by three-dimensional matter dilution ($\rho_{\rm m} \propto S^{-3}$) through
-the Friedmann square root, giving the non-vacuum scaling $\mathcal{K}^{1/2} \propto S^{-3/2}$ at
-high $z$ and the exact two-term non-vacuum kernel at all $z$. The
-empirical fits confirm the analytic selection: among the alternatives
-tested, only $n = -1/2$ is viable.
+A wrong matter density makes a cosmological constant look like evolving dark energy. Sahni, Shafieloo and Starobinsky illustrate this and cite earlier papers that stress it \cite{SSS}, and Lee showed with mock DESI DR2 distances that a prior centered on the wrong density moves the CPL parameters away from $\Lambda$CDM \cite{Lee}. $\Lambda$cos gives an example, because its $(1+z)^3$ coefficient is $\alpha$ and not $\Omega_m$.
+
+We fit CPL, the Barboza-Alcaniz (BA) form \cite{BA} and the Jassal-Bagla-Padmanabhan (JBP) form \cite{JBP} to noise-free $\Lambda$cos data at the limit, $s_0 = 0.153$ with $\Omega_\Lambda = 0.685$, through the likelihood of the standard sample with $H_0 r_d$ and $M_B$ free. In the fiducial split this history has $w_{\rm eff} > -1$ at every redshift, Eq.~(\ref{eq:nonphantom}), and no crossing. As a control we fit flat $\Lambda$CDM with the same $\alpha = 0.3226$. Besides 0.315 we hold the density at the two values that flat $\Lambda$CDM would return from the shift parameter and acoustic scale of this $\Lambda$cos history (Appendix~\ref{app:cmb}): 0.324 with $\alpha$ in the shift parameter, and 0.288 with the bare $\Omega_m$.
+
+\begin{table}[H]
+\centering\apptable
+\caption{Templates fitted to noise-free data: $w_0$, and the redshift up to 2.33 at which the fitted $w$ crosses $-1$. The input is $\Lambda$cos at $s_0 = 0.153$, or flat $\Lambda$CDM with the same $\alpha$. BA is $w = w_0 + w_a(1-a)/[a^2 + (1-a)^2]$ and JBP is $w = w_0 + w_a\,a(1-a)$.}\label{tab:templates}
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{\hspace{1.6em}}l@{\hspace{0.8em}}l@{\hspace{1.6em}}l@{\hspace{0.8em}}l@{\hspace{1.6em}}l@{\hspace{0.8em}}l@{}}
+\toprule
+ & & \multicolumn{2}{@{}l}{CPL} & \multicolumn{2}{@{}l}{BA} & \multicolumn{2}{@{}l}{JBP} \\
+$\Omega_m$ in the fit & Input & $w_0$ & $z$ & $w_0$ & $z$ & $w_0$ & $z$ \\
+\midrule
+Held at 0.288 & $\Lambda$cos & $-1.032$ & 0.053 & $-1.006$ & 0.019 & $-1.109$ & 0.094 \\
+ & flat $\Lambda$CDM & $-1.028$ & 0.045 & $-1.002$ & 0.005 & $-1.105$ & 0.090 \\ \rowrule
+Held at 0.315 & $\Lambda$cos & $-1.017$ & 0.106 & $-1.010$ & 0.103 & $-1.031$ & 0.122 \\
+ & flat $\Lambda$CDM & $-1.013$ & 0.079 & $-1.006$ & 0.063 & $-1.028$ & 0.103 \\ \rowrule
+Held at 0.324 & $\Lambda$cos & $-1.000$ & none & $-1.002$ & none & $-0.997$ & 0.044 \\
+ & flat $\Lambda$CDM & $-0.997$ & 0.090 & $-0.998$ & 0.080 & $-0.995$ & 0.107 \\ \rowrule
+Fitted & $\Lambda$cos & $-1.003$ & none & $-1.004$ & none & $-1.003$ & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the density held at 0.315 all three templates have $w_0 < -1$ and cross to $w > -1$ near $z = 0.1$ (Table~\ref{tab:templates}). So do the fits to flat $\Lambda$CDM, which give 79\% of the distance from $w_0 = -1$ for CPL, 61\% for BA and 91\% for JBP, so most of the effect is the density mismatch. The crossing is weak: holding $w_0$ at $-1$, which removes it, raises $\chi^2$ by at most 0.17. When the density is fitted to the same distances, it comes out at 0.322, close to $\alpha$, and none of the three templates crosses at any sampled $s_0$ up to 0.40. DESI's fits free the density too, but add CMB data. With the CMB priors of the same history added here, still none crosses if $\alpha$ enters the shift parameter. If the bare $\Omega_m$ does, all three cross at $s_0 = 0.153$, again from $w_0 < -1$ to $w > -1$, with $w_0 = -1.08$, $-1.05$ and $-1.09$.
+
+These crossings do not explain DESI's. DESI's fits to BAO, the CMB and each of three supernova samples have central values with $w$ above $-1$ today and below it before $z \approx 0.4$ \cite{DESI2}. The fits here cross in that direction only when the held density is above the $(1+z)^3$ coefficient of the input, as in Lee's example. In Table~\ref{tab:templates} that coefficient is $\alpha = 0.3226$, above 0.315, so the crossing runs the other way. With $\Omega_\Lambda$ fitted to the supernovae and BAO it is about 0.305 at $s_0 = 0.153$. Holding 0.315 then makes all three templates cross in DESI's direction, near $z = 0.1$.
+
+\section{Priors and chains}\label{app:chains}
+
+The priors are flat: $s_0 \in [0.001, 0.99]$, $\Omega_m \in [0.01, 0.99]$, $H_0 r_d \in [8000, 12000]$~km/s and $M_B \in [-20, -18]$. For $w$CDM we take $w \in [-3, 0]$. For CPL we take DESI's ranges, $w_0 \in [-3, 1]$, $w_a \in [-3, 2]$ and $w_0 + w_a < 0$ \cite{DESI24}, which also uses this range of $\Omega_m$. Appendix~\ref{app:cmb} gives the ranges used with the CMB priors. The limit $s_0 < 0.42$ of §\ref{sec:olambda} comes from direct integration of the posterior, with the likelihood of §\ref{sec:likelihood} and $\Omega_\Lambda \in [0.5, 0.85]$. The limits of §\ref{sec:growth} use the same integral with the growth $\chi^2$ added.
+
+Each chain has 32 walkers and runs for 5000 to 160,000 steps, the first fifth discarded. With $\tau$ the integrated autocorrelation time, we require a burn-in of at least $10\tau$, at least $50\tau$ of steps after it, and at least 1000 effective samples, for each parameter. The prior bounds on $H_0 r_d$ and $M_B$ must lie more than five standard deviations from the posterior medians, and a chain reweighted to another prior must keep 1000 effective samples, counted as its autocorrelation-corrected number times the Kish efficiency of the weights. All 17 chains used in this paper pass. The limits on $s_0$ carry a Monte Carlo error from batch means, and we print a limit to two decimals when that error exceeds 0.0005. The limit of Eq.~(\ref{eq:bound}) is 0.15220 with an error of 0.00025.
+
+% ---------------------------------------------------------------- end matter
 
 \section*{Acknowledgments}
 
-This work made use of public data from the Pantheon+ supernova
-compilation, the DESI Data Release 2 BAO measurements, and the Planck
-2018 release. The author thanks these collaborations for making their
-data publicly available.
+This work uses public data from the Pantheon+ compilation, the DESI collaboration and the Planck collaboration.
 
-\section*{Data and Code Availability}\label{sec:data-availability}
+This research used data obtained with the Dark Energy Spectroscopic Instrument (DESI). DESI construction and operations is managed by the Lawrence Berkeley National Laboratory. This material is based upon work supported by the U.S. Department of Energy, Office of Science, Office of High-Energy Physics, under Contract No. DE-AC02-05CH11231, and by the National Energy Research Scientific Computing Center, a DOE Office of Science User Facility under the same contract. Additional support for DESI was provided by the U.S. National Science Foundation (NSF), Division of Astronomical Sciences under Contract No. AST-0950945 to the NSF's National Optical-Infrared Astronomy Research Laboratory; the Science and Technology Facilities Council of the United Kingdom; the Gordon and Betty Moore Foundation; the Heising-Simons Foundation; the French Alternative Energies and Atomic Energy Commission (CEA); the National Council of Humanities, Science and Technology of Mexico (CONAHCYT); the Ministry of Science and Innovation of Spain (MICINN), and by the DESI Member Institutions: www.desi.lbl.gov/collaborating-institutions. The DESI collaboration is honored to be permitted to conduct scientific research on I'oligam Du'ag (Kitt Peak), a mountain with particular significance to the Tohono O'odham Nation. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the U.S. National Science Foundation, the U.S. Department of Energy, or any of the listed funding agencies.
 
-The MCMC chains, analysis scripts, and figure-generation code that
-reproduce all results in this paper are publicly available at
-\href{https://github.com/dmobius3/lambda-cos}{github.com/dmobius3/lambda-cos}
-and archived at Zenodo
-(\href{https://doi.org/10.5281/zenodo.19798852}{DOI:10.5281/zenodo.19798852}).
-The Pantheon+ supernova compilation \cite{ref2} is available at
-\href{https://pantheonplussh0es.github.io/}{pantheonplussh0es.github.io}
-and the DESI DR2 BAO measurements \cite{ref1} at
-\href{https://data.desi.lbl.gov/}{data.desi.lbl.gov}.
+During the preparation of this manuscript the author used large language models to assist with drafting and editing the exposition and with writing and checking the analysis code; the author conceived the model, reviewed all text and code, and takes full responsibility for the content of the publication. No funding was received for this study, and the author has no competing interests to declare.
 
-\pagebreak
+\section*{Data and code}
 
-\FloatBarrier      % flush queued floats so the Appendix A table lands before refs
-\bibliographystyle{apsrev4-2}
-\bibliography{references}
+The analysis code, the record of every fit and the script for the figure are at \href{https://github.com/dmobius3/lambda-cos}{github.com/\allowbreak dmobius3/\allowbreak lambda-cos}, archived at \href{https://doi.org/10.5281/zenodo.19798852}{doi:10.5281/\allowbreak zenodo.19798852}. This paper uses version 2.3.0, whose folder \texttt{paper} lists the record behind each table. The supernova data are at \href{https://pantheonplussh0es.github.io/}{pantheonplussh0es.\allowbreak github.io} and the BAO data at \href{https://data.desi.lbl.gov/}{data.desi.\allowbreak lbl.gov}.
+
+% ---------------------------------------------------------------- references
+
+\begin{thebibliography}{99}
+
+\bibitem[AHZ]{AHZ}
+H. An, C. Han and B. Zhang, Topological defects as effective dynamical dark energy. \emph{Phys. Rev. D} \textbf{113} (2026), 043543, \href{https://doi.org/10.1103/2m4c-1zl5}{doi:10.1103/2m4c-1zl5}.
+
+\bibitem[Alam]{Alam}
+U. Alam, V. Sahni, T. D. Saini and A. A. Starobinsky, Is there supernova evidence for dark energy metamorphosis? \emph{Mon. Not. R. Astron. Soc.} \textbf{354} (2004), 275--291, \href{https://doi.org/10.1111/j.1365-2966.2004.08189.x}{doi:10.1111/j.1365-2966.2004.08189.x}.
+
+\bibitem[BA]{BA}
+E. M. Barboza, Jr.\ and J. S. Alcaniz, A parametric model for dark energy. \emph{Phys. Lett. B} \textbf{666} (2008), 415--419, \href{https://doi.org/10.1016/j.physletb.2008.08.012}{doi:10.1016/j.physletb.2008.08.012}.
+
+\bibitem[Card]{Card}
+B. Shatto, Euclid DR1: a pre-registered contender showdown. Zenodo (2026), \href{https://doi.org/10.5281/zenodo.20563047}{doi:10.5281/zenodo.20563047}. The criterion is in row V, unchanged since the first deposit of 5 June 2026.
+
+\bibitem[CHW]{CHW}
+L. Chen, Q.-G. Huang and K. Wang, Distance priors from Planck final release. \emph{J. Cosmol. Astropart. Phys.} \textbf{2019} (02), 028, \href{https://doi.org/10.1088/1475-7516/2019/02/028}{doi:10.1088/1475-7516/2019/02/028}.
+
+\bibitem[Cobaya]{Cobaya}
+J. Torrado and A. Lewis, Cobaya: code for Bayesian analysis of hierarchical physical models. \emph{J. Cosmol. Astropart. Phys.} \textbf{2021} (05), 057, \href{https://doi.org/10.1088/1475-7516/2021/05/057}{doi:10.1088/1475-7516/2021/05/057}.
+
+\bibitem[CP]{CP}
+M. Chevallier and D. Polarski, Accelerating universes with scaling dark matter. \emph{Int. J. Mod. Phys. D} \textbf{10} (2001), 213--223, \href{https://doi.org/10.1142/S0218271801000822}{doi:10.1142/S0218271801000822}.
+
+\bibitem[DESI2]{DESI2}
+DESI Collaboration, M. Abdul Karim et al., DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints. \emph{Phys. Rev. D} \textbf{112} (2025), 083515, \href{https://doi.org/10.1103/tr6y-kpc6}{doi:10.1103/tr6y-kpc6}.
+
+\bibitem[DESI24]{DESI24}
+DESI Collaboration, A. G. Adame et al., DESI 2024 VI: cosmological constraints from the measurements of baryon acoustic oscillations. \emph{J. Cosmol. Astropart. Phys.} \textbf{2025} (02), 021, \href{https://doi.org/10.1088/1475-7516/2025/02/021}{doi:10.1088/1475-7516/2025/02/021}.
+
+\bibitem[DESI24V]{DESI24V}
+DESI Collaboration, A. G. Adame et al., DESI 2024 V: full-shape galaxy clustering from galaxies and quasars. \emph{J. Cosmol. Astropart. Phys.} \textbf{2025} (09), 008, \href{https://doi.org/10.1088/1475-7516/2025/09/008}{doi:10.1088/1475-7516/2025/09/008}. Data vectors as corrected in \href{https://arxiv.org/abs/2411.12021v5}{arXiv:2411.12021v5}.
+
+\bibitem[Efstathiou]{Efstathiou}
+G. Efstathiou, A precise test of the $\Lambda$CDM cosmology with baryon acoustic oscillations and supernovae. Preprint (2026), \href{https://arxiv.org/abs/2611.37391}{arXiv:2611.37391}.
+
+\bibitem[EM]{EM}
+\O. Elgar\o y and T. Multam\"aki, On using the cosmic microwave background shift parameter in tests of models of dark energy. \emph{Astron. Astrophys.} \textbf{471} (2007), 65--70, \href{https://doi.org/10.1051/0004-6361:20077292}{doi:10.1051/0004-6361:20077292}.
+
+\bibitem[emcee]{emcee}
+D. Foreman-Mackey, D. W. Hogg, D. Lang and J. Goodman, emcee: the MCMC hammer. \emph{Publ. Astron. Soc. Pac.} \textbf{125} (2013), 306--312, \href{https://doi.org/10.1086/670067}{doi:10.1086/670067}.
+
+\bibitem[EuclidDR1]{EuclidDR1}
+Euclid Collaboration, H. Aussel et al., Euclid First Data Release 1 (DR1): data release overview. Preprint (2026), \href{https://arxiv.org/abs/2611.16510}{arXiv:2611.16510}.
+
+\bibitem[Fontanet]{Fontanet}
+A. Fontanet, A. Valencia, S. A. Adil, S. N\'ajera, R. A. Sussman, J. A. V\'azquez and J. C. Hidalgo, Testing Schouten-Codazzi gravity: cosmological constraints and deviations from $\Lambda$CDM. Preprint (2026), \href{https://arxiv.org/abs/2610.36002}{arXiv:2610.36002}.
+
+\bibitem[FS]{FS}
+D. Forero-S\'anchez et al., Cosmological constraints from a joint DESI DR1 full-shape and DR2 BAO. \emph{J. Cosmol. Astropart. Phys.} \textbf{2026} (06), 043, \href{https://doi.org/10.1088/1475-7516/2026/06/043}{doi:10.1088/1475-7516/2026/06/043}.
+
+\bibitem[Hoyt]{Hoyt}
+T. J. Hoyt et al., Union3.1: reducing systematics in supernova cosmology with self-consistent measurements of host galaxy properties for 2000 Type Ia supernovae. \emph{Astrophys. J.} \textbf{1012} (2026), 151, \href{https://doi.org/10.3847/1538-4357/aeb099}{doi:10.3847/1538-4357/aeb099}.
+
+\bibitem[JBP]{JBP}
+H. K. Jassal, J. S. Bagla and T. Padmanabhan, WMAP constraints on low redshift evolution of dark energy. \emph{Mon. Not. R. Astron. Soc. Lett.} \textbf{356} (2005), L11--L16, \href{https://doi.org/10.1111/j.1745-3933.2005.08577.x}{doi:10.1111/j.1745-3933.2005.08577.x}.
+
+\bibitem[Lcos]{Lcos}
+B. Shatto, $\Lambda$cos: code and data. Zenodo (2026), \href{https://doi.org/10.5281/zenodo.19798852}{doi:10.5281/zenodo.19798852}. The criteria are in the paper of versions v1.2.0 (7 May 2026) to v2.2.0, in the section on falsification.
+
+\bibitem[Lee]{Lee}
+S. Lee, The impact of $\Omega_{m0}$ prior bias on cosmological parameter estimation: reconciling DESI DR2 BAO and Pantheon+ SNe data. \emph{Mon. Not. R. Astron. Soc.} \textbf{544} (2025), 3388--3393, \href{https://doi.org/10.1093/mnras/staf1890}{doi:10.1093/mnras/staf1890}.
+
+\bibitem[Lima]{Lima}
+J. A. S. Lima, Note on solving for the dynamics of the Universe. \emph{Am. J. Phys.} \textbf{69} (2001), 1245--1247, \href{https://doi.org/10.1119/1.1405506}{doi:10.1119/1.1405506}.
+
+\bibitem[Linder]{Linder}
+E. V. Linder, Exploring the expansion history of the Universe. \emph{Phys. Rev. Lett.} \textbf{90} (2003), 091301, \href{https://doi.org/10.1103/PhysRevLett.90.091301}{doi:10.1103/PhysRevLett.90.091301}.
+
+\bibitem[Lodha]{Lodha}
+K. Lodha et al., Extended dark energy analysis using DESI DR2 BAO measurements. \emph{Phys. Rev. D} \textbf{112} (2025), 083511, \href{https://doi.org/10.1103/w4c6-1r5j}{doi:10.1103/w4c6-1r5j}.
+
+\bibitem[Niehof]{Niehof}
+L. F. Niehof, A. Venkatasubramanian, F. Toschi and S. Liberati, Freezing lakes as analog models of $\Lambda$CDM cosmology and beyond. \emph{Phys. Rev. D} \textbf{113} (2026), 123523, \href{https://doi.org/10.1103/cw4j-q9ch}{doi:10.1103/cw4j-q9ch}.
+
+\bibitem[NJP]{NJP}
+R. J. Nemiroff, R. Joshi and B. R. Patla, An exposition on Friedmann cosmology with negative energy densities. \emph{J. Cosmol. Astropart. Phys.} \textbf{2015} (06), 006, \href{https://doi.org/10.1088/1475-7516/2015/06/006}{doi:10.1088/1475-7516/2015/06/006}.
+
+\bibitem[PantheonPlus]{PantheonPlus}
+D. Brout et al., The Pantheon+ analysis: cosmological constraints. \emph{Astrophys. J.} \textbf{938} (2022), 110, \href{https://doi.org/10.3847/1538-4357/ac8e04}{doi:10.3847/1538-4357/ac8e04}.
+
+\bibitem[Planck18]{Planck18}
+Planck Collaboration, N. Aghanim et al., Planck 2018 results. VI. Cosmological parameters. \emph{Astron. Astrophys.} \textbf{641} (2020), A6, \href{https://doi.org/10.1051/0004-6361/201833910}{doi:10.1051/0004-6361/201833910}.
+
+\bibitem[PNP]{PNP}
+G. Pantazis, S. Nesseris and L. Perivolaropoulos, Comparison of thawing and freezing dark energy parametrizations. \emph{Phys. Rev. D} \textbf{93} (2016), 103503, \href{https://doi.org/10.1103/PhysRevD.93.103503}{doi:10.1103/PhysRevD.93.103503}.
+
+\bibitem[Popovic]{Popovic}
+B. Popovic, P. Shah, W. D. Kenworthy et al., The Dark Energy Survey supernova program: a reanalysis of cosmology results and evidence for evolving dark energy with an updated Type Ia supernova calibration. \emph{Mon. Not. R. Astron. Soc.} \textbf{548} (2026), stag632, \href{https://doi.org/10.1093/mnras/stag632}{doi:10.1093/mnras/stag632}.
+
+\bibitem[Scolnic]{Scolnic}
+D. Scolnic et al., The Pantheon+ analysis: the full data set and light-curve release. \emph{Astrophys. J.} \textbf{938} (2022), 113, \href{https://doi.org/10.3847/1538-4357/ac8b7a}{doi:10.3847/1538-4357/ac8b7a}.
+
+\bibitem[ShS]{ShS}
+D. Shlivko and P. J. Steinhardt, Assessing observational constraints on dark energy. \emph{Phys. Lett. B} \textbf{855} (2024), 138826, \href{https://doi.org/10.1016/j.physletb.2024.138826}{doi:10.1016/j.physletb.2024.138826}.
+
+\bibitem[SSS]{SSS}
+V. Sahni, A. Shafieloo and A. A. Starobinsky, Two new diagnostics of dark energy. \emph{Phys. Rev. D} \textbf{78} (2008), 103502, \href{https://doi.org/10.1103/PhysRevD.78.103502}{doi:10.1103/PhysRevD.78.103502}.
+
+\bibitem[Vazquez]{Vazquez}
+J. A. V\'azquez, S. Hee, M. P. Hobson, A. N. Lasenby, M. Ibison and M. Bridges, Observational constraints on conformal time symmetry, missing matter and double dark energy. \emph{J. Cosmol. Astropart. Phys.} \textbf{2018} (07), 062, \href{https://doi.org/10.1088/1475-7516/2018/07/062}{doi:10.1088/1475-7516/2018/07/062}.
+
+\bibitem[Weinberg]{Weinberg}
+S. Weinberg, \emph{Gravitation and Cosmology}. Wiley, New York, 1972.
+
+\bibitem[Zhang]{Zhang}
+Q. Zhang, G. Yang, Q. Zou, X. Meng and K. Shen, Exploring the low redshift universe: two parametric models for effective pressure. \emph{Eur. Phys. J. C} \textbf{75} (2015), 300, \href{https://doi.org/10.1140/epjc/s10052-015-3531-5}{doi:10.1140/epjc/s10052-015-3531-5}.
+
+\end{thebibliography}
 
 \end{document}

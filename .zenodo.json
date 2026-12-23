@@ -1,10 +1,10 @@
 {
-  "title": "Λcos: Code and Data for \"Apparent Phantom Crossing as Template Bias: A Bounded-Clock Deformation of ΛCDM\"",
-  "description": "Analysis pipeline, MCMC chains, figure-generation scripts, and LaTeX source for the paper \"Apparent Phantom Crossing as Template Bias: A Bounded-Clock Deformation of ΛCDM\" (B. Shatto, 2026). The Λcos model is a one-parameter bounded-clock deformation of the fiducial flat ΛCDM expansion history. This archive reproduces the joint Pantheon+ and DESI DR2 BAO fits for ΛCDM, Λcos, and wCDM; the template-bias mock fits across CPL, BA, JBP, and a three-parameter polynomial; the CPL threshold scan; the prior- and Ω_Λ-sensitivity scans; the CMB distance-prior fits; the clock-exponent comparison; and the DESI DR1 linear-growth consistency check. It also holds a second analysis on the Pantheon+ sample at z > 0.01: fits of the (1+z) term with either sign, limits with Ω_Λ free, growth with two assumptions about what clusters, and templates fitted with the matter density free.",
+  "title": "Λcos: Code and Data for \"A Sine-Clock Deformation of ΛCDM and the Sign of Its (1+z) Term\"",
+  "description": "Analysis pipeline, MCMC chains, records and LaTeX source for the paper \"A Sine-Clock Deformation of ΛCDM and the Sign of Its (1+z) Term\" (B. Shatto, 2026). Λcos is a one-parameter deformation of flat ΛCDM that adds a negative (1+z) term to H². The archive fits that term with either sign to Pantheon+ supernovae, DESI DR2 BAO distances and CMB distance priors, in every combination, and gives limits on the model, a growth comparison with DESI DR1, and fits of CPL, BA and JBP templates to noise-free Λcos distances. The main fits are repeated in a second code that uses only Python's standard library. The archive also keeps the scripts, chains and results of an earlier manuscript, \"Apparent Phantom Crossing as Template Bias: A Bounded-Clock Deformation of ΛCDM\", which versions v1.2.0 to v2.2.0 hold.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "creators": [
     {
       "name": "Shatto, B.",

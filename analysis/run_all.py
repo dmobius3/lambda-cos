@@ -24,7 +24,8 @@ import sys
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-AFTER = {"sign_fits": [], "cmb_grid": [], "template_density": [], "criterion_matter": [], "clock": [], "template_fits": [],
+AFTER = {"sign_fits": [], "cmb_grid": [], "template_density": [], "criterion_matter": [], "criteria_grid": [],
+         "template_cmb": [], "clock": [], "template_fits": [],
          "limits": ["sign_fits", "cmb_grid"], "sign_by_data": ["sign_fits"], "growth_fits": ["sign_by_data", "cmb_grid"],
          "growth_variants": ["limits"], "amplitude_and_profile": ["growth_fits"], "cmb_summary": ["sign_by_data"],
          "standard_library/fits": []}
