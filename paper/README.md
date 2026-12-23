@@ -13,20 +13,22 @@ Paths are from the top of the repository. The scripts are in `analysis/` under t
 | In the paper | Record |
 |---|---|
 | §2, Appendix A | `analysis/records/clock.json`; the fits of other clocks are in `analysis/records/sign_fits.json` and `results/standard_sample/clock_exponent_results.csv` |
-| Table 1 | `results/standard_sample/lcdm_summary.json`, `lcos_summary.json` |
 | §3.2 | `results/standard_sample/cpl_summary.json` |
+| Table 1 | `results/standard_sample/lcdm_summary.json`, `lcos_summary.json` |
+| §3.3 | `results/standard_sample/prior_sensitivity.csv` for the other priors; `analysis/records/sign_by_data.json`, `template_fits.json` for flat ΛCDM |
 | Table 2 | `results/standard_sample/omega_lambda_scan.csv` |
-| The limit s₀ < 0.42 (§3.4) | `analysis/records/limits.json`, `growth_fits.json` |
-| Table 3 | `results/standard_sample/model_comparison.json` |
-| Table 4 | `analysis/records/sign_fits.json`, `sign_by_data.json`; with C held, `criteria_grid.json`, and `analysis/standard_library/fits.json` for the intervals |
+| §3.4 | `analysis/records/growth_fits.json`, `limits.json` with Ω_Λ free; `analysis/records/amplitude_and_profile.json` without a prior |
+| Table 3, §3.5 | `results/standard_sample/model_comparison.json`, `wcdm_summary.json` |
+| Table 4 | `analysis/records/sign_fits.json`, `sign_by_data.json`; with C held, `template_density.json` |
 | Figure 1 | `analysis/records/sign_by_data.json`, drawn by `analysis/make_figure_sign.py` |
-| The fits with DESI's CMB summary (§4.3) | `analysis/records/cmb_summary.json` |
-| Table 5 and §4.4 | `analysis/records/criteria_grid.json`, `criterion_matter.json` |
+| §4.1, w fitted beside B | `analysis/records/template_density.json` |
+| §4.3, the fits with DESI's CMB summary | `analysis/records/cmb_summary.json` |
+| Table 5, §4.2, §4.4 | `analysis/records/criteria_grid.json`, `criterion_matter.json` |
 | §4.5 | `analysis/records/template_density.json` |
 | §5 | `analysis/records/growth_fits.json`, `growth_variants.json`, `amplitude_and_profile.json` |
-| Table 6 and Appendix B | `analysis/records/cmb_grid.json`, `results/standard_sample/cmb_prior_calibration.json`, `*_cmb*_summary.json` |
-| Table 7 and Appendix C | `analysis/records/template_density.json`, `template_fits.json`, `template_fits.csv`, `template_cmb.json` |
-| Appendix D | `results/standard_sample/diagnostics.json`, `prior_sensitivity.csv` |
+| Table 6, Appendix B | `analysis/records/cmb_grid.json`, `results/standard_sample/cmb_prior_calibration.json`, `*_cmb*_summary.json` |
+| Table 7, Appendix C | `analysis/records/template_density.json`, `template_fits.json`, `template_fits.csv`, `template_cmb.json` |
+| Appendix D | `results/standard_sample/diagnostics.json` |
 
 A limit on s₀ is printed rounded up: 0.1522 in `lcos_summary.json` is 0.153 in Table 1. `analysis/check_records.py` checks the records of the chains in seconds, and `analysis/run_all.py` reruns every script in `analysis/` and compares the results.
 
