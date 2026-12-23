@@ -28,4 +28,4 @@ python check_records.py      # the production records in ../results/, seconds
 python run_all.py            # reruns every script into rerun/ and compares it with records/, about ten minutes
 ```
 
-The records were made with Python 3.9.6, numpy 2.0.2 and scipy 1.13.1 (`records/stack.json`). On another stack the minimizers stop at slightly different points, and `run_all.py` reports the largest difference.
+The records were made with Python 3.9.6, numpy 2.0.2 and scipy 1.13.1 (`records/stack.json`). On another stack the minimizers stop at slightly different points, and `run_all.py` reports the largest difference. It was also run on Python 3.13, numpy 2.5.0 and scipy 1.18.0, where every record agrees within its tolerances. The few numbers that the data or the chains do not pin down are named in the script; they may move without counting as a failure.
