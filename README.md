@@ -30,16 +30,16 @@ The paper uses the sample in DESI's own Pantheon+ likelihood: the 1590 light cur
 |---|---|---|
 | B, supernovae + BAO, Ω_Λ free | +0.175 (2.09σ) | +0.306 (3.63σ) |
 | B, supernovae + BAO, Ω_Λ = 0.685 held | +0.013 (1.55σ) | +0.008 (0.92σ) |
-| B, with the CMB distance priors too, R built from α | +0.012 (0.33σ) | +0.062 (1.62σ) |
-| B, with the CMB distance priors too, R built from Ω_m | +0.004 (1.98σ) | +0.003 (1.82σ) |
+| B, with the CMB distance priors too, Ω_Λ free, R built from α | +0.012 (0.33σ) | +0.062 (1.62σ) |
+| B, with the CMB distance priors too, Ω_Λ free, R built from Ω_m | +0.004 (1.98σ) | +0.003 (1.82σ) |
 | 95% limit on s₀ for Λcos, Ω_Λ = 0.685 held | 0.153 | 0.171 |
 | 95% limit on s₀ for Λcos, Ω_Λ free | 0.42 | 0.35 |
 
 Every B here has the sign Λcos excludes. The lean is largest with Ω_Λ free and no CMB, where it grows when the supernovae below z = 0.01 are kept. With Ω_Λ free and z > 0.01, two other combinations have the allowed sign, neither past 1.2σ: BAO with the CMB priors when R is built from α = Ω_m/(1 − s₀²), −0.054 (1.11σ), and supernovae with the CMB priors when R is built from Ω_m, −0.003 (0.75σ). BAO with the CMB priors has the excluded sign when R is built from Ω_m, +0.004 (2.15σ). On the full file, supernovae with the CMB priors and no BAO give +0.121 (2.53σ) with R built from α and −0.010 (2.26σ) with R built from Ω_m. [`criteria_grid.json`](analysis/records/criteria_grid.json) has all 15 combinations. Each σ is the square root of the change in χ² against B = 0. The fits in both columns use the heliocentric prefactor, except for the limit 0.171, which is the earlier manuscript's and has zHD throughout.
 
-**The published criteria.** The earlier manuscript said what would falsify the model, first in v1.2.0 (7 May 2026). [`criteria_grid.py`](analysis/criteria_grid.py) reads those criteria on every combination of the data, which is Table 5 of the paper.
+**The published criteria.** The earlier manuscript said what would falsify the model, first in v1.2.0 (7 May 2026). [`criteria_grid.py`](analysis/criteria_grid.py) reads the sign and w_eff parts of those criteria on every combination of the data, which is Table 5 of the paper. The size of a negative coefficient is not tested, because these fits take s₀ from it. Read at 2σ, the criterion for B is met by supernovae and BAO on both samples when Ω_Λ is free and there are no CMB priors. With those priors, and R built from α, it is the reverse: neither sample meets it when Ω_Λ is free, and both do when Ω_Λ = 0.685 is held, at 3.28σ and 3.03σ, where flat ΛCDM with a fitted matter density gains nearly as much. No Λcos fit that combines supernovae with BAO improves on flat ΛCDM.
 
-**Templates.** Fitted to the supernova and BAO distances of Λcos at s₀ = 0.153, CPL, BA and JBP all cross w = −1 when the matter density is held at the input's 0.315. With the density fitted none does, at any s₀ tried between 0.01 and 0.40. With the CMB distance priors of the same history added and the density still fitted, none crosses if R is built from α. If R is built from Ω_m, all three cross, at every s₀ tried up to 0.153 ([`template_cmb.json`](analysis/records/template_cmb.json)).
+**Templates.** Fitted to the supernova and BAO distances of Λcos at s₀ = 0.153, CPL, BA and JBP all cross w = −1 when the matter density is held at the input's 0.315. With the density fitted none does, at any s₀ tried between 0.01 and 0.40. With the CMB distance priors of the same history added to those distances and the density still fitted, none crosses if R is built from α. If R is built from Ω_m, all three cross, at every s₀ tried up to 0.153 ([`template_cmb.json`](analysis/records/template_cmb.json)).
 
 - [`analysis/`](analysis/): the fits that are not chains, each script with its record. [`analysis/README.md`](analysis/README.md) lists them.
 - [`results/standard_sample/`](results/standard_sample/): the production records of `scripts/run_standard_sample.py`, 28 jobs with their seeds, inputs and SHA-256 hashes in `provenance.json`. [`results/README.md`](results/README.md) says what was left out for size.
@@ -154,7 +154,7 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 │   ├── template_conditions.py                 CPL fitted to Λcos with the matter density and H₀r_d each held or free
 │   ├── forecast_1z.py                         Fisher forecast for the (1+z) term
 │   ├── make_pantheon_zhel.py                  Writes data/pantheon_plus_zhel.csv from the released file
-│   ├── lcos_z001_robustness.py                Paper 1 robustness under the z>0.01 cut (apples-to-apples s0 UL)
+│   ├── lcos_z001_robustness.py                The earlier manuscript's fit under the z>0.01 cut (apples-to-apples s0 UL)
 │   ├── fit_clock_asymmetry.py                 Continuous clock-asymmetry (ε) fit, two tiers (paper2 precursor)
 │   ├── diagnose_clock_asymmetry.py            Post-run diagnostics for the ε fit (audit, Ω_Λ-free scan, SN/BAO split)
 │   └── gamma_gate.py                          γ-CDM gate: fits, evidence, and threshold scan for paper2
@@ -192,7 +192,7 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 │   ├── rsd_chi2.csv, rsd_residuals.csv        §VI.C χ²_RSD summary and per-tracer pulls
 │   ├── fig5_fsigma8.{png,pdf}                 Fig. 5 (fσ_8 + DR1 FS data)
 │   ├── fig6_omegam_z.{png,pdf}                Fig. 6 (Ω_m(z) diagnostic)
-│   ├── lcos_z001_robustness.{json,log}, lcos_z001_s0_profile.csv, lcos_all_s0_profile.csv   Paper 1 z>0.01 robustness
+│   ├── lcos_z001_robustness.{json,log}, lcos_z001_s0_profile.csv, lcos_all_s0_profile.csv   The earlier manuscript's fit under the z>0.01 cut
 │   ├── clock_asymmetry_*.{json,csv,log,npy}   ε-fit tiers, gates, and post-run diagnostics (audit, Ω_Λ-free scan, SN/BAO split)
 │   ├── gamma_gate_*.{json,csv,log}            γ-CDM gate: fits, evidence (primary/robust priors), threshold-scan splits
 │   └── corrected_input/<test>/                The four registered tests rerun on the corrected DESI DR2 BAO files, beside their registered records; not re-grades
@@ -216,7 +216,7 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
     └── gamma_cdm_note.pdf                     Compiled output
 ```
 
-`figures/` holds the earlier manuscript's figures at their published filenames. They are stable copies of the corresponding script outputs in `results/`.
+`figures/` holds the earlier manuscript's figures at their published filenames, with Fig. 1 redrawn for the published BA form. They are stable copies of the corresponding script outputs in `results/`.
 
 ---
 
@@ -250,7 +250,7 @@ Total install footprint about 200 MB. The primary SN+BAO MCMC fit takes roughly 
 
 ## Quickstart: reproducing the earlier manuscript's main fit
 
-The paper's own fits are the jobs of `run_standard_sample.py`, above. The earlier manuscript's main fit is the joint Pantheon+ + DESI DR2 BAO Λcos fit (§V.B). All scripts are written to be run from the `scripts/` directory and resolve paths via `../data/` and `../results/`.
+The paper's chains are the jobs of `run_standard_sample.py`, and its other fits are in `analysis/`, both above. The earlier manuscript's main fit is the joint Pantheon+ + DESI DR2 BAO Λcos fit (§V.B). All scripts are written to be run from the `scripts/` directory and resolve paths via `../data/` and `../results/`.
 
 ```bash
 cd scripts

@@ -1,5 +1,5 @@
 {
- "what": "The two published falsification criteria on every combination of the data (Table 5 of the paper).",
+ "what": "The sign and w_eff parts of the published falsification criteria, on every combination of data (Table 5 of the paper).",
  "top": 2.33,
  "fits": {
   "BAO": {

@@ -17,7 +17,7 @@ Paths are from the top of the repository. The scripts are in `analysis/` under t
 | Table 1 | `results/standard_sample/lcdm_summary.json`, `lcos_summary.json` |
 | §3.3 | `results/standard_sample/prior_sensitivity.csv` for the other priors; `analysis/records/sign_by_data.json`, `template_fits.json` for flat ΛCDM |
 | Table 2 | `results/standard_sample/omega_lambda_scan.csv` |
-| §3.4 | `analysis/records/growth_fits.json`, `limits.json` with Ω_Λ free; `analysis/records/amplitude_and_profile.json` without a prior |
+| §3.4 | `analysis/records/growth_fits.json`, `limits.json` with Ω_Λ free; `amplitude_and_profile.json` without a prior; `cmb_grid.json` with the CMB priors |
 | Table 3, §3.5 | `results/standard_sample/model_comparison.json`, `wcdm_summary.json` |
 | Table 4 | `analysis/records/sign_fits.json`, `sign_by_data.json`; with C held, `template_density.json` |
 | Figure 1 | `analysis/records/sign_by_data.json`, drawn by `analysis/make_figure_sign.py` |
@@ -26,7 +26,7 @@ Paths are from the top of the repository. The scripts are in `analysis/` under t
 | Table 5, §4.2, §4.4 | `analysis/records/criteria_grid.json`, `criterion_matter.json` |
 | §4.5 | `analysis/records/template_density.json` |
 | §5 | `analysis/records/growth_fits.json`, `growth_variants.json`, `amplitude_and_profile.json` |
-| Table 6, Appendix B | `analysis/records/cmb_grid.json`, `results/standard_sample/cmb_prior_calibration.json`, `*_cmb*_summary.json` |
+| Table 6, Appendix B | `analysis/records/cmb_grid.json`, `results/standard_sample/cmb_prior_calibration.json`, `*_cmb*_summary.json`; for the radiation correction to Table 5, `analysis/records/criteria_grid.json` |
 | Table 7, Appendix C | `analysis/records/template_density.json`, `template_fits.json`, `template_fits.csv`, `template_cmb.json` |
 | Appendix D | `results/standard_sample/diagnostics.json` |
 

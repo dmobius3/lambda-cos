@@ -1,11 +1,11 @@
-"""The two published falsification criteria on every combination of the data (Table 5 of the paper).
+"""The sign and w_eff parts of the published falsification criteria, on every combination of data (Table 5 of the paper).
 
 The data are BAO, either supernova sample (z > 0.01, or the full file), or both; without the CMB distance priors,
 or with them and A or A + B as the matter density in R. That is 15 combinations. For each:
 
-free        the significance of B against B = 0 with C free, with the sign of B. If the fit's own 1 - C is
-            subtracted as matter, this is also the significance of w_eff < -1 today, as long as C > 0.
-sigma_C     the significance of C > 0.
+free        the significance of B against B = 0 with C free, with the sign of B.
+sigma_C     the significance of C > 0. If the fit's own A + B is subtracted as matter, w_eff < -1 today needs both
+            B > 0 and C > 0, so its significance is the smaller of free and sigma_C.
 held        the significance of B with C held at 0.685, where the two criteria are one test. gain: what a free B
             gains in χ² there, and what flat ΛCDM gains by fitting its density.
 held_plain  held, when 0.315 itself is subtracted with the CMB priors, not 0.315 less radiation. The remainder is

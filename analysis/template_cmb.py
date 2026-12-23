@@ -1,4 +1,4 @@
-"""CPL, BA and JBP on noise-free Λcos data: the CMB distance priors added, and Ω_Λ fitted (Appendix C).
+"""CPL, BA and JBP on noise-free Λcos supernovae and BAO: CMB priors added, and Ω_Λ fitted (Appendix C of the paper).
 
 1. templates  the matter density fitted, to supernovae (z > 0.01), BAO and the CMB distance priors of the same
               history. If the shift parameter reads α, s0 runs from 0.01 to 0.40; if it reads Ω_m, to 0.153.
