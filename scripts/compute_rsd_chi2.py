@@ -27,14 +27,27 @@ Outputs:
 import numpy as np
 import pandas as pd
 
+import sample
+
 DATA_PATH = "../data/desi_dr1_fs_fsigma8.csv"
-OUT_DIR   = "../results/"
+OUT_DIR   = sample.out("../results/")
 
 GROWTH_FILES = {
     "ΛCDM (Ω_m=0.315)":         "growth_LCDM_Om0p315.csv",
     "Λcos (s_0=0.067, median)": "growth_Lcos_s00p067.csv",
     "Λcos (s_0=0.171, 95% UL)": "growth_Lcos_s00p171.csv",
 }
+if sample.active():   # the Λcos rows at this sample's printed median and bound
+    import json
+    with open(OUT_DIR + "lcos_summary.json", encoding="utf-8") as f:
+        _s = json.load(f)
+    sample.matches(_s, OUT_DIR + "lcos_summary.json")
+    _med, _ul = sample.printed(_s)
+    GROWTH_FILES = {
+        "ΛCDM (Ω_m=0.315)": "growth_LCDM_Om0p315.csv",
+        f"Λcos (s_0={_med:.3f}, median)": f"growth_Lcos_s0{_med:.3f}".replace(".", "p") + ".csv",
+        f"Λcos (s_0={_ul:.3f}, 95% UL)": f"growth_Lcos_s0{_ul:.3f}".replace(".", "p") + ".csv",
+    }
 
 data = pd.read_csv(DATA_PATH, comment="#")
 z_eff = data["z_eff"].values

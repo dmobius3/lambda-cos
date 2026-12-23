@@ -1,0 +1,103 @@
+{
+ "what": "check 5 of temporal-budget/ap_floor_data.py, ported, at the printed s0 values and at the record's exact bound",
+ "rounding": "E-D1: a bound derived from s0's bound (the share of H^2) is computed at the exact bound, bound_exact, and rounded up; figures quoted at s0 = a printed value use that value",
+ "Omega_Lambda": 0.685,
+ "at": {
+  "median": {
+   "s0": 0.057,
+   "share_of_H2_at_z1": 0.0006395014753465905,
+   "H_gap_at": {
+    "1.0": 0.0009606346706181323,
+    "1.5": 0.001201050590101005,
+    "2.0": 0.0013398262355415191
+   },
+   "per_bin_0p5pct": {
+    "0.9": {
+     "gap_sigma": 0.17885537004298513,
+     "term_alone_sigma": 0.06843514807299042
+    },
+    "1.2": {
+     "gap_sigma": 0.21463856489289945,
+     "term_alone_sigma": 0.05580560828015867
+    },
+    "1.5": {
+     "gap_sigma": 0.24021011802020098,
+     "term_alone_sigma": 0.045672010141388567
+    },
+    "1.8": {
+     "gap_sigma": 0.25858320902765186,
+     "term_alone_sigma": 0.03773137172143178
+    }
+   },
+   "thirteen_values_0p5pct": {
+    "sigma_fixed_Om": 0.25388270461510415,
+    "sigma_Om_refitted": 0.016320617748937522,
+    "Om_refitted": 0.3159909757311988
+   }
+  },
+  "bound": {
+   "s0": 0.153,
+   "share_of_H2_at_z1": 0.004646080981040879,
+   "H_gap_at": {
+    "1.0": 0.007042831106201186,
+    "1.5": 0.008798784860212683,
+    "2.0": 0.009811178355270345
+   },
+   "per_bin_0p5pct": {
+    "0.9": {
+     "gap_sigma": 1.3115401376287306,
+     "term_alone_sigma": 0.4976057433632599
+    },
+    "1.2": {
+     "gap_sigma": 1.5730527135563666,
+     "term_alone_sigma": 0.40486633651550696
+    },
+    "1.5": {
+     "gap_sigma": 1.7597569720425366,
+     "term_alone_sigma": 0.33081921865374875
+    },
+    "1.8": {
+     "gap_sigma": 1.8938115823744717,
+     "term_alone_sigma": 0.2729895175982457
+    }
+   },
+   "thirteen_values_0p5pct": {
+    "sigma_fixed_Om": 1.850161170004547,
+    "sigma_Om_refitted": 0.11873549522576009,
+    "Om_refitted": 0.32229136684730303
+   }
+  },
+  "bound_exact": {
+   "s0": 0.15220248208118617,
+   "share_of_H2_at_z1": 0.004597307917878306,
+   "H_gap_at": {
+    "1.0": 0.006968123161609441,
+    "1.5": 0.008705530453039012,
+    "2.0": 0.009707245391793906
+   },
+   "per_bin_0p5pct": {
+    "0.9": {
+     "gap_sigma": 1.29762446253876,
+     "term_alone_sigma": 0.4923770547577194
+    },
+    "1.2": {
+     "gap_sigma": 1.5563730210343074,
+     "term_alone_sigma": 0.400623040867427
+    },
+    "1.5": {
+     "gap_sigma": 1.7411060906078024,
+     "term_alone_sigma": 0.3273583379479279
+    },
+    "1.8": {
+     "gap_sigma": 1.8737464805495652,
+     "term_alone_sigma": 0.27013737668493726
+    }
+   },
+   "thirteen_values_0p5pct": {
+    "sigma_fixed_Om": 1.8306701061574473,
+    "sigma_Om_refitted": 0.11748704971120547,
+    "Om_refitted": 0.3222136667839862
+   }
+  }
+ }
+}

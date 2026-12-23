@@ -1,0 +1,34 @@
+{
+ "what": "provenance of data/pantheon_plus_zhel.csv, and of data/pantheon_plus.csv and data/pantheon_plus_cov.npy against the release",
+ "source": {
+  "repository": "https://github.com/PantheonPlusSH0ES/DataRelease",
+  "path": "Pantheon+_Data/4_DISTANCES_AND_COVAR",
+  "commit": "82af1443540fa9e046c317545c9b93cbbad573f8",
+  "file": "Pantheon+SH0ES.dat",
+  "git_blob": "cce857db0c15e9ce7a0e0ce77452b6ff62af969a",
+  "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+  "covariance": {
+   "file": "Pantheon+SH0ES_STAT+SYS.cov",
+   "git_blob": "d1a1498154e7ba826df14bdbef35ebcb7f5efba1"
+  }
+ },
+ "generator": {
+  "script": "scripts/make_pantheon_zhel.py",
+  "sha256": "cf99e214ec25effb47e2856740795171d370bbe5ba58f91475eae0245e0c335b"
+ },
+ "checks": {
+  "zHD_and_m_b_corr_equal_pantheon_plus_csv": true,
+  "covariance_equal_pantheon_plus_cov_npy": true
+ },
+ "counts": {
+  "light_curves": 1701,
+  "zHD_above_0.01": 1590,
+  "below": 111,
+  "calibrators_below": 67,
+  "calibrators_kept": 10
+ },
+ "max_abs_zHEL_minus_zHD_above_0.01": 0.0029399999999999427,
+ "outputs_sha256": {
+  "pantheon_plus_zhel.csv": "1776db8aefc5c899eb6c3e97a40c5acc69c368da39a585aea3fee0cbc0093daa"
+ }
+}

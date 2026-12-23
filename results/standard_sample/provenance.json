@@ -1,0 +1,951 @@
+{
+ "clock": {
+  "argv": [
+   "fit_clock_exponents.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcdm_chain.npy": "0fbba30477e5f4689557739a12d7bebedb3f9dec6d0a63129e3069fd3c476c1c",
+   "lcdm_corner.png": "09308b631125ab5fa6be2585e9699ca2810bf3c014044aac81f501a5acdb7295",
+   "lcdm_post.csv": "37d7fdf452ef6b01877786685270cef9f98723beb3798f3c35e890ed3dd19bbc",
+   "lcdm_summary.json": "927f6de96a1ce87c1ea52423b10f08e062e2e5086bb6e89b05edd1c011a5970f"
+  },
+  "k": 1,
+  "outputs": {
+   "clock_exponent_A_chain.npy": "5b389fad93d45266b13d8d0ebf456e1ed1b735e3a9d1f5a7b0dfc71e48a7edad",
+   "clock_exponent_A_postburn.csv": "46c57ae9891ff6082e1cf3a4e3d78b7c3216810553aac0da244d190a76326a14",
+   "clock_exponent_B_chain.npy": "21b4fc6ba17ad26994b3413f14870178a7448cf489668086a550c1986f38603e",
+   "clock_exponent_B_postburn.csv": "07d4c2b8ccaa8c2a1b36bf4b84e00cd7bce30f52e63d323963ebcf243fe57a66",
+   "clock_exponent_C_chain.npy": "8a3417c5474deca65a2331d1776980452eb391708f0704b5d517bef89033cadd",
+   "clock_exponent_C_postburn.csv": "07d7bc53ecba31dc3f64620ed8ab940fd2390ee0f68b92b1a460694a915bb63e",
+   "clock_exponent_D_chain.npy": "670871405760ce7ed65345246265d5578859d808bf909126c5f3658eacf1d709",
+   "clock_exponent_D_postburn.csv": "718beeb646de4a51ccc5b8aa703586eb5935445412fe137a4dd35836783c5446",
+   "clock_exponent_results.csv": "91d10604fbbdabf503d56a83dae6dd8479c7687d3ff04d85ab5dbba53533d4e5",
+   "clock_exponent_sample.json": "a2ec312376bae21d518d931ccd761ceac2bfd0e8f8a623851020b8e8a9ae3a33"
+  },
+  "seed": 2026122031
+ },
+ "cmb_prior_calibration": {
+  "argv": [
+   "cmb_prior_calibration.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcdm_cmb_nonflat_chain.npy": "f8cd2971dd7054f5dbeeab57d34dfaacfbcf86e1d58f44771e860e1fe8ffa1db",
+   "lcdm_cmb_nonflat_corner.png": "0ed6ee27877d942acfe23629e5ed66d1b827f9a7f21d32ec8f3ba472dc26bb01",
+   "lcdm_cmb_nonflat_post.csv": "f9099423ee385374158c24b9332c6e94688711012a1a74e39332f8c6828acdb7",
+   "lcdm_cmb_nonflat_summary.json": "e24de3cc900662d816859debf009288de92abb77e16bf2b45586fa0b4ae6a832",
+   "lcos_cmb_freeOL_chain.npy": "7581a0ad23fd040ba8fbfd64a7e62e03a598faec1edd9b1832c907745dd7e416",
+   "lcos_cmb_freeOL_corner.png": "adbf265b5d0d0d8568d560b2500976654fd6d88935ae299f254adcd0cf8386c7",
+   "lcos_cmb_freeOL_post.csv": "68257c45774071a33d4316c40932ee90b2db72cfb9af6e01d8b5af1a0e8be39f",
+   "lcos_cmb_freeOL_summary.json": "c7a484b1ab6ae3b8fbb0d39e0c719365f95d3259d604fca8c484451674353bce"
+  },
+  "k": null,
+  "outputs": {
+   "cmb_prior_calibration.json": "24a1f928b71e0ca2c9ca96fcf19ecef80dfd41983185e847fc2ce9daaf603c34"
+  },
+  "seed": null
+ },
+ "cpl": {
+  "argv": [
+   "fit_cpl.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcdm_chain.npy": "0fbba30477e5f4689557739a12d7bebedb3f9dec6d0a63129e3069fd3c476c1c",
+   "lcdm_corner.png": "09308b631125ab5fa6be2585e9699ca2810bf3c014044aac81f501a5acdb7295",
+   "lcdm_post.csv": "37d7fdf452ef6b01877786685270cef9f98723beb3798f3c35e890ed3dd19bbc",
+   "lcdm_summary.json": "927f6de96a1ce87c1ea52423b10f08e062e2e5086bb6e89b05edd1c011a5970f"
+  },
+  "k": 2,
+  "outputs": {
+   "cpl_chain.npy": "e0642f1a993b5f3f7f797baf057825c03b155fd52226a3e1a11cc08b9f16339f",
+   "cpl_corner.png": "216329548113f9371664842046e8079aa1fe52490b51f4d61a4a97317d12cd52",
+   "cpl_post.csv": "7b800354209631f22649090065a64a24536935e8700dc6982d009c4bb031fc5d",
+   "cpl_summary.json": "7cc9c15e82d07ada663f84d8b4cb794fd8d2df7a09644643cb013e1295ac4355"
+  },
+  "seed": 2026122022
+ },
+ "diagnostics": {
+  "argv": [
+   "chain_diagnostics.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "clock_exponent_A_chain.npy": "5b389fad93d45266b13d8d0ebf456e1ed1b735e3a9d1f5a7b0dfc71e48a7edad",
+   "clock_exponent_A_postburn.csv": "46c57ae9891ff6082e1cf3a4e3d78b7c3216810553aac0da244d190a76326a14",
+   "clock_exponent_B_chain.npy": "21b4fc6ba17ad26994b3413f14870178a7448cf489668086a550c1986f38603e",
+   "clock_exponent_B_postburn.csv": "07d4c2b8ccaa8c2a1b36bf4b84e00cd7bce30f52e63d323963ebcf243fe57a66",
+   "clock_exponent_C_chain.npy": "8a3417c5474deca65a2331d1776980452eb391708f0704b5d517bef89033cadd",
+   "clock_exponent_C_postburn.csv": "07d7bc53ecba31dc3f64620ed8ab940fd2390ee0f68b92b1a460694a915bb63e",
+   "clock_exponent_D_chain.npy": "670871405760ce7ed65345246265d5578859d808bf909126c5f3658eacf1d709",
+   "clock_exponent_D_postburn.csv": "718beeb646de4a51ccc5b8aa703586eb5935445412fe137a4dd35836783c5446",
+   "clock_exponent_results.csv": "91d10604fbbdabf503d56a83dae6dd8479c7687d3ff04d85ab5dbba53533d4e5",
+   "clock_exponent_sample.json": "a2ec312376bae21d518d931ccd761ceac2bfd0e8f8a623851020b8e8a9ae3a33",
+   "cpl_chain.npy": "e0642f1a993b5f3f7f797baf057825c03b155fd52226a3e1a11cc08b9f16339f",
+   "cpl_corner.png": "216329548113f9371664842046e8079aa1fe52490b51f4d61a4a97317d12cd52",
+   "cpl_post.csv": "7b800354209631f22649090065a64a24536935e8700dc6982d009c4bb031fc5d",
+   "cpl_summary.json": "7cc9c15e82d07ada663f84d8b4cb794fd8d2df7a09644643cb013e1295ac4355",
+   "lcdm_chain.npy": "0fbba30477e5f4689557739a12d7bebedb3f9dec6d0a63129e3069fd3c476c1c",
+   "lcdm_cmb_chain.npy": "d4328be1161de4e2b8788e6bee6059b1f5c662d1f599a0da66ebd99689ee3e65",
+   "lcdm_cmb_corner.png": "12da82af66e4826b774bc467633e35579b2a96ddc622cae9c19a5580afd8d70b",
+   "lcdm_cmb_nonflat_chain.npy": "f8cd2971dd7054f5dbeeab57d34dfaacfbcf86e1d58f44771e860e1fe8ffa1db",
+   "lcdm_cmb_nonflat_corner.png": "0ed6ee27877d942acfe23629e5ed66d1b827f9a7f21d32ec8f3ba472dc26bb01",
+   "lcdm_cmb_nonflat_post.csv": "f9099423ee385374158c24b9332c6e94688711012a1a74e39332f8c6828acdb7",
+   "lcdm_cmb_nonflat_summary.json": "e24de3cc900662d816859debf009288de92abb77e16bf2b45586fa0b4ae6a832",
+   "lcdm_cmb_post.csv": "6ef36920a1e7c938175ed9a5810b1984c62a9640e20ba6a77ec88c703924a324",
+   "lcdm_cmb_summary.json": "8daac4b37f9b1d92d86d9c01992abaca3c943a47efa49acaadb336fca2fe6eb7",
+   "lcdm_corner.png": "09308b631125ab5fa6be2585e9699ca2810bf3c014044aac81f501a5acdb7295",
+   "lcdm_post.csv": "37d7fdf452ef6b01877786685270cef9f98723beb3798f3c35e890ed3dd19bbc",
+   "lcdm_summary.json": "927f6de96a1ce87c1ea52423b10f08e062e2e5086bb6e89b05edd1c011a5970f",
+   "lcos_chain.npy": "65015a156b9441e2a33eb62ec90368bf1ba680e6aa71e21a2731445fae2b2b24",
+   "lcos_cmb_chain.npy": "dc7fd2a3edca4f51cbfb80aad75800ec067b853d4436dc7bc40ed9f30a935beb",
+   "lcos_cmb_corner.png": "a40b0b5406e7506c4fe70ffe3f453f12ae03710e8e40bd072ad62b61668b08f8",
+   "lcos_cmb_freeOL_bareR_chain.npy": "e69128785214e637f8f99e3a6123e23ce18a875a4d4e77bdf8ec9772f80ac954",
+   "lcos_cmb_freeOL_bareR_corner.png": "18eace443f6978ebca3a5bdecf1e6bd5c3cd3d6d2792a4a98f1cf3795ebfc50a",
+   "lcos_cmb_freeOL_bareR_post.csv": "bae7e6b6671148171104fcf71947907323639b43235f92839ffb044e623625d0",
+   "lcos_cmb_freeOL_bareR_summary.json": "4ed18a163161a4292413e9f02fa8cc4ad278ee4db16c23636f4649b944422d8b",
+   "lcos_cmb_freeOL_chain.npy": "7581a0ad23fd040ba8fbfd64a7e62e03a598faec1edd9b1832c907745dd7e416",
+   "lcos_cmb_freeOL_corner.png": "adbf265b5d0d0d8568d560b2500976654fd6d88935ae299f254adcd0cf8386c7",
+   "lcos_cmb_freeOL_post.csv": "68257c45774071a33d4316c40932ee90b2db72cfb9af6e01d8b5af1a0e8be39f",
+   "lcos_cmb_freeOL_summary.json": "c7a484b1ab6ae3b8fbb0d39e0c719365f95d3259d604fca8c484451674353bce",
+   "lcos_cmb_post.csv": "7a107d0f179b229e633c4542c7fc80cf47001e04db2c937b2e0b30798bda8ec4",
+   "lcos_cmb_summary.json": "ca53668450d8086a165d21e018e411db5160080b4d75322a49fd26701c80a874",
+   "lcos_corner.png": "a8bbb142d9400cbb51bd3d7a9c807226f16d898bd8513ab83b2ff7cf90f0e607",
+   "lcos_omegaL_0p680_chain.npy": "7dea70c8747c058732b873eeddf45519aeee86f514411e5201f3db1cb4d905d7",
+   "lcos_omegaL_0p680_corner.png": "c5ada6333ca197957631fef241ac6b0aadba6f3482675a5374bcc1dcda83adfc",
+   "lcos_omegaL_0p680_post.csv": "ce0962f268cf3b3efbab140bd36ed35a0a3807e3ebf12f0084fb52e89fd15e0e",
+   "lcos_omegaL_0p680_summary.json": "183c01fe0edd5430ef620c51eb7edbae6f3ae23a764b229757c266f140fc5669",
+   "lcos_omegaL_0p690_chain.npy": "3dbfcf043153cce4185c3bbe16983c9622b191c06347ee76e3ef281597e2957c",
+   "lcos_omegaL_0p690_corner.png": "3bf8c36380bf16379081c7444b7e16954d2c0fb251703de3ee00e3b0d2e5189a",
+   "lcos_omegaL_0p690_post.csv": "0fff3afa894af84676a96ce2a25e7fb7d8f7fbd154efec52b3345c6b5d2274fb",
+   "lcos_omegaL_0p690_summary.json": "99b6c6bb004ca3e2eec15d5973fe057a510664d97527a122218a2f42efcd94e6",
+   "lcos_omegaL_0p700_chain.npy": "dfc13c45bcad2b8fe6345753f77c9f8b718cbe374ed56e427ff9a680f4b80a35",
+   "lcos_omegaL_0p700_corner.png": "3d401edafb458412f5877bd7694a61414d25802a530561c9ec03326c6ebad9bc",
+   "lcos_omegaL_0p700_post.csv": "c5449b804f4da34ae85429d42ac3fb6ff75eb59bdfe08a01963098d3bcb5ba4f",
+   "lcos_omegaL_0p700_summary.json": "ec2787cf1c438658096d3fcabe94cd1ddc6c9ca38f741a90308b04c142e742dd",
+   "lcos_omegaL_0p715_chain.npy": "0e68855942d389897f0a1167b1c40ca2d91248df2f80eb369649a5afea4294a5",
+   "lcos_omegaL_0p715_corner.png": "d4079a2f869315c8d508e40965063d1137181c836c359adfd37ca3f50cdf152c",
+   "lcos_omegaL_0p715_post.csv": "aeace816ce997d990513002c857fa2e3c4e1b4eee07c2ef91762843dc1409ef4",
+   "lcos_omegaL_0p715_summary.json": "b89e87ca049b1515252637cf626a3ccfaa4d464b396ad0badd6a2ba58811f1a7",
+   "lcos_post.csv": "04278fcd1d63588e54ec2ea4322409fbae34ed908ccf64a99ce87e30fd47698d",
+   "lcos_summary.json": "747a200d31eecd03e9b1524a5213103dbc290d67ff8e64e5945cca9accab8b7d",
+   "wcdm_chain.npy": "9b9ca8185fb1007002da19e4ca81763b0fa98d3958562b47259aceadc1fb103d",
+   "wcdm_corner.png": "14b3a9a54a959eaf7cf358b46c7e2f9df8be4324d6e106071a0efef8d01a2a98",
+   "wcdm_post.csv": "e3da1e8e28211f057361f838d2873d89fe62623c40ea40f22c89f32df7baf19c",
+   "wcdm_summary.json": "d918b342e5e8a6ee6692a771b7a9cecbf92e73c95c2a1e7ea9bb27c051720e35"
+  },
+  "k": null,
+  "outputs": {
+   "diagnostics.json": "d4dcb6614d12aa8bf6b80067168c74c608919e411a34d0defdaa25c9b47a3b6c"
+  },
+  "seed": null
+ },
+ "forecast": {
+  "argv": [
+   "forecast_1z.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcos_chain.npy": "65015a156b9441e2a33eb62ec90368bf1ba680e6aa71e21a2731445fae2b2b24",
+   "lcos_corner.png": "a8bbb142d9400cbb51bd3d7a9c807226f16d898bd8513ab83b2ff7cf90f0e607",
+   "lcos_post.csv": "04278fcd1d63588e54ec2ea4322409fbae34ed908ccf64a99ce87e30fd47698d",
+   "lcos_summary.json": "747a200d31eecd03e9b1524a5213103dbc290d67ff8e64e5945cca9accab8b7d"
+  },
+  "k": null,
+  "outputs": {
+   "forecast_1z.json": "85de067599d55cfd1f86288208b63f44a1f55365e1ecc8ee540157c1010b75ac"
+  },
+  "seed": null
+ },
+ "growth_bound": {
+  "argv": [
+   "growth.py",
+   "--model",
+   "Lcos",
+   "--s0",
+   "0.153",
+   "--out_dir",
+   "../results/standard_sample/"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcos_chain.npy": "65015a156b9441e2a33eb62ec90368bf1ba680e6aa71e21a2731445fae2b2b24",
+   "lcos_corner.png": "a8bbb142d9400cbb51bd3d7a9c807226f16d898bd8513ab83b2ff7cf90f0e607",
+   "lcos_post.csv": "04278fcd1d63588e54ec2ea4322409fbae34ed908ccf64a99ce87e30fd47698d",
+   "lcos_summary.json": "747a200d31eecd03e9b1524a5213103dbc290d67ff8e64e5945cca9accab8b7d"
+  },
+  "k": null,
+  "outputs": {
+   "growth_Lcos_s00p153.csv": "3acceaf3423f0f44278076521ac4edba40fb6eafdbfc2c3f50bb099187bdf6e7"
+  },
+  "seed": null
+ },
+ "growth_lcdm": {
+  "argv": [
+   "growth.py",
+   "--model",
+   "LCDM",
+   "--Om",
+   "0.315",
+   "--out_dir",
+   "../results/standard_sample/"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": null,
+  "outputs": {
+   "growth_LCDM_Om0p315.csv": "922304ccc8a665391a3b7f0c3d26f8dd5fef4b81fc3ddc63e8f87ec3b2de72c4"
+  },
+  "seed": null
+ },
+ "growth_median": {
+  "argv": [
+   "growth.py",
+   "--model",
+   "Lcos",
+   "--s0",
+   "0.057",
+   "--out_dir",
+   "../results/standard_sample/"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcos_chain.npy": "65015a156b9441e2a33eb62ec90368bf1ba680e6aa71e21a2731445fae2b2b24",
+   "lcos_corner.png": "a8bbb142d9400cbb51bd3d7a9c807226f16d898bd8513ab83b2ff7cf90f0e607",
+   "lcos_post.csv": "04278fcd1d63588e54ec2ea4322409fbae34ed908ccf64a99ce87e30fd47698d",
+   "lcos_summary.json": "747a200d31eecd03e9b1524a5213103dbc290d67ff8e64e5945cca9accab8b7d"
+  },
+  "k": null,
+  "outputs": {
+   "growth_Lcos_s00p057.csv": "5c811012a905bce8d307c0951592eab1765b41b78d3a03ecf0b20a3b77eca084"
+  },
+  "seed": null
+ },
+ "lcdm": {
+  "argv": [
+   "fit_lcdm.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": 1,
+  "outputs": {
+   "lcdm_chain.npy": "0fbba30477e5f4689557739a12d7bebedb3f9dec6d0a63129e3069fd3c476c1c",
+   "lcdm_corner.png": "09308b631125ab5fa6be2585e9699ca2810bf3c014044aac81f501a5acdb7295",
+   "lcdm_post.csv": "37d7fdf452ef6b01877786685270cef9f98723beb3798f3c35e890ed3dd19bbc",
+   "lcdm_summary.json": "927f6de96a1ce87c1ea52423b10f08e062e2e5086bb6e89b05edd1c011a5970f"
+  },
+  "seed": 2026122001
+ },
+ "lcdm_cmb": {
+  "argv": [
+   "fit_lcdm_cmb.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": 1,
+  "outputs": {
+   "lcdm_cmb_chain.npy": "d4328be1161de4e2b8788e6bee6059b1f5c662d1f599a0da66ebd99689ee3e65",
+   "lcdm_cmb_corner.png": "12da82af66e4826b774bc467633e35579b2a96ddc622cae9c19a5580afd8d70b",
+   "lcdm_cmb_post.csv": "6ef36920a1e7c938175ed9a5810b1984c62a9640e20ba6a77ec88c703924a324",
+   "lcdm_cmb_summary.json": "8daac4b37f9b1d92d86d9c01992abaca3c943a47efa49acaadb336fca2fe6eb7"
+  },
+  "seed": 2026122011
+ },
+ "lcdm_cmb_nonflat": {
+  "argv": [
+   "fit_lcdm_cmb.py",
+   "--non_flat"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": 1,
+  "outputs": {
+   "lcdm_cmb_nonflat_chain.npy": "f8cd2971dd7054f5dbeeab57d34dfaacfbcf86e1d58f44771e860e1fe8ffa1db",
+   "lcdm_cmb_nonflat_corner.png": "0ed6ee27877d942acfe23629e5ed66d1b827f9a7f21d32ec8f3ba472dc26bb01",
+   "lcdm_cmb_nonflat_post.csv": "f9099423ee385374158c24b9332c6e94688711012a1a74e39332f8c6828acdb7",
+   "lcdm_cmb_nonflat_summary.json": "e24de3cc900662d816859debf009288de92abb77e16bf2b45586fa0b4ae6a832"
+  },
+  "seed": 2026122012
+ },
+ "lcos": {
+  "argv": [
+   "fit_lcos.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": 32,
+  "outputs": {
+   "lcos_chain.npy": "65015a156b9441e2a33eb62ec90368bf1ba680e6aa71e21a2731445fae2b2b24",
+   "lcos_corner.png": "a8bbb142d9400cbb51bd3d7a9c807226f16d898bd8513ab83b2ff7cf90f0e607",
+   "lcos_post.csv": "04278fcd1d63588e54ec2ea4322409fbae34ed908ccf64a99ce87e30fd47698d",
+   "lcos_summary.json": "747a200d31eecd03e9b1524a5213103dbc290d67ff8e64e5945cca9accab8b7d"
+  },
+  "seed": 2026122002
+ },
+ "lcos_0p680": {
+  "argv": [
+   "fit_lcos.py",
+   "--omega_lambda",
+   "0.680"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": 16,
+  "outputs": {
+   "lcos_omegaL_0p680_chain.npy": "7dea70c8747c058732b873eeddf45519aeee86f514411e5201f3db1cb4d905d7",
+   "lcos_omegaL_0p680_corner.png": "c5ada6333ca197957631fef241ac6b0aadba6f3482675a5374bcc1dcda83adfc",
+   "lcos_omegaL_0p680_post.csv": "ce0962f268cf3b3efbab140bd36ed35a0a3807e3ebf12f0084fb52e89fd15e0e",
+   "lcos_omegaL_0p680_summary.json": "183c01fe0edd5430ef620c51eb7edbae6f3ae23a764b229757c266f140fc5669"
+  },
+  "seed": 2026122003
+ },
+ "lcos_0p690": {
+  "argv": [
+   "fit_lcos.py",
+   "--omega_lambda",
+   "0.690"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": 16,
+  "outputs": {
+   "lcos_omegaL_0p690_chain.npy": "3dbfcf043153cce4185c3bbe16983c9622b191c06347ee76e3ef281597e2957c",
+   "lcos_omegaL_0p690_corner.png": "3bf8c36380bf16379081c7444b7e16954d2c0fb251703de3ee00e3b0d2e5189a",
+   "lcos_omegaL_0p690_post.csv": "0fff3afa894af84676a96ce2a25e7fb7d8f7fbd154efec52b3345c6b5d2274fb",
+   "lcos_omegaL_0p690_summary.json": "99b6c6bb004ca3e2eec15d5973fe057a510664d97527a122218a2f42efcd94e6"
+  },
+  "seed": 2026122004
+ },
+ "lcos_0p700": {
+  "argv": [
+   "fit_lcos.py",
+   "--omega_lambda",
+   "0.700"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": 16,
+  "outputs": {
+   "lcos_omegaL_0p700_chain.npy": "dfc13c45bcad2b8fe6345753f77c9f8b718cbe374ed56e427ff9a680f4b80a35",
+   "lcos_omegaL_0p700_corner.png": "3d401edafb458412f5877bd7694a61414d25802a530561c9ec03326c6ebad9bc",
+   "lcos_omegaL_0p700_post.csv": "c5449b804f4da34ae85429d42ac3fb6ff75eb59bdfe08a01963098d3bcb5ba4f",
+   "lcos_omegaL_0p700_summary.json": "ec2787cf1c438658096d3fcabe94cd1ddc6c9ca38f741a90308b04c142e742dd"
+  },
+  "seed": 2026122005
+ },
+ "lcos_0p715": {
+  "argv": [
+   "fit_lcos.py",
+   "--omega_lambda",
+   "0.715"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": 16,
+  "outputs": {
+   "lcos_omegaL_0p715_chain.npy": "0e68855942d389897f0a1167b1c40ca2d91248df2f80eb369649a5afea4294a5",
+   "lcos_omegaL_0p715_corner.png": "d4079a2f869315c8d508e40965063d1137181c836c359adfd37ca3f50cdf152c",
+   "lcos_omegaL_0p715_post.csv": "aeace816ce997d990513002c857fa2e3c4e1b4eee07c2ef91762843dc1409ef4",
+   "lcos_omegaL_0p715_summary.json": "b89e87ca049b1515252637cf626a3ccfaa4d464b396ad0badd6a2ba58811f1a7"
+  },
+  "seed": 2026122006
+ },
+ "lcos_cmb": {
+  "argv": [
+   "fit_lcos_cmb.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": 2,
+  "outputs": {
+   "lcos_cmb_chain.npy": "dc7fd2a3edca4f51cbfb80aad75800ec067b853d4436dc7bc40ed9f30a935beb",
+   "lcos_cmb_corner.png": "a40b0b5406e7506c4fe70ffe3f453f12ae03710e8e40bd072ad62b61668b08f8",
+   "lcos_cmb_post.csv": "7a107d0f179b229e633c4542c7fc80cf47001e04db2c937b2e0b30798bda8ec4",
+   "lcos_cmb_summary.json": "ca53668450d8086a165d21e018e411db5160080b4d75322a49fd26701c80a874"
+  },
+  "seed": 2026122013
+ },
+ "lcos_cmb_freeOL": {
+  "argv": [
+   "fit_lcos_cmb.py",
+   "--free_omega_lambda"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": 8,
+  "outputs": {
+   "lcos_cmb_freeOL_chain.npy": "7581a0ad23fd040ba8fbfd64a7e62e03a598faec1edd9b1832c907745dd7e416",
+   "lcos_cmb_freeOL_corner.png": "adbf265b5d0d0d8568d560b2500976654fd6d88935ae299f254adcd0cf8386c7",
+   "lcos_cmb_freeOL_post.csv": "68257c45774071a33d4316c40932ee90b2db72cfb9af6e01d8b5af1a0e8be39f",
+   "lcos_cmb_freeOL_summary.json": "c7a484b1ab6ae3b8fbb0d39e0c719365f95d3259d604fca8c484451674353bce"
+  },
+  "seed": 2026122015
+ },
+ "lcos_cmb_freeOL_bareR": {
+  "argv": [
+   "fit_lcos_cmb.py",
+   "--free_omega_lambda",
+   "--bare_R"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": 1,
+  "outputs": {
+   "lcos_cmb_freeOL_bareR_chain.npy": "e69128785214e637f8f99e3a6123e23ce18a875a4d4e77bdf8ec9772f80ac954",
+   "lcos_cmb_freeOL_bareR_corner.png": "18eace443f6978ebca3a5bdecf1e6bd5c3cd3d6d2792a4a98f1cf3795ebfc50a",
+   "lcos_cmb_freeOL_bareR_post.csv": "bae7e6b6671148171104fcf71947907323639b43235f92839ffb044e623625d0",
+   "lcos_cmb_freeOL_bareR_summary.json": "4ed18a163161a4292413e9f02fa8cc4ad278ee4db16c23636f4649b944422d8b"
+  },
+  "seed": 2026122014
+ },
+ "make_plots": {
+  "argv": [
+   "make_plots.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcdm_chain.npy": "0fbba30477e5f4689557739a12d7bebedb3f9dec6d0a63129e3069fd3c476c1c",
+   "lcdm_corner.png": "09308b631125ab5fa6be2585e9699ca2810bf3c014044aac81f501a5acdb7295",
+   "lcdm_post.csv": "37d7fdf452ef6b01877786685270cef9f98723beb3798f3c35e890ed3dd19bbc",
+   "lcdm_summary.json": "927f6de96a1ce87c1ea52423b10f08e062e2e5086bb6e89b05edd1c011a5970f",
+   "lcos_chain.npy": "65015a156b9441e2a33eb62ec90368bf1ba680e6aa71e21a2731445fae2b2b24",
+   "lcos_corner.png": "a8bbb142d9400cbb51bd3d7a9c807226f16d898bd8513ab83b2ff7cf90f0e607",
+   "lcos_post.csv": "04278fcd1d63588e54ec2ea4322409fbae34ed908ccf64a99ce87e30fd47698d",
+   "lcos_summary.json": "747a200d31eecd03e9b1524a5213103dbc290d67ff8e64e5945cca9accab8b7d"
+  },
+  "k": null,
+  "outputs": {
+   "lcos_corner.pdf": "3e3b88716d1b1a7f205dac7d3d67725076c2b76bb9939f863e8889c27e272f23",
+   "residuals.pdf": "6d65b2adc54a9b6fb022e2921c21714d381befe7640817d3831a258179e6dbbc",
+   "residuals.png": "ebad7b5dc9b97b6c8c35c860a61b0b9fb5d4cc46f0aeb8b4b7fd08cc56b48bb7"
+  },
+  "seed": null
+ },
+ "model_comparison": {
+  "argv": [
+   "model_comparison.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": null,
+  "outputs": {
+   "model_comparison.json": "7b62f5cd5ddcb4c617541f45eda6a33a77430e7718086894030ab7820418c537"
+  },
+  "seed": null
+ },
+ "omega_lambda_scan": {
+  "argv": [
+   "omega_lambda_scan.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcdm_chain.npy": "0fbba30477e5f4689557739a12d7bebedb3f9dec6d0a63129e3069fd3c476c1c",
+   "lcdm_corner.png": "09308b631125ab5fa6be2585e9699ca2810bf3c014044aac81f501a5acdb7295",
+   "lcdm_post.csv": "37d7fdf452ef6b01877786685270cef9f98723beb3798f3c35e890ed3dd19bbc",
+   "lcdm_summary.json": "927f6de96a1ce87c1ea52423b10f08e062e2e5086bb6e89b05edd1c011a5970f",
+   "lcos_chain.npy": "65015a156b9441e2a33eb62ec90368bf1ba680e6aa71e21a2731445fae2b2b24",
+   "lcos_corner.png": "a8bbb142d9400cbb51bd3d7a9c807226f16d898bd8513ab83b2ff7cf90f0e607",
+   "lcos_omegaL_0p680_chain.npy": "7dea70c8747c058732b873eeddf45519aeee86f514411e5201f3db1cb4d905d7",
+   "lcos_omegaL_0p680_corner.png": "c5ada6333ca197957631fef241ac6b0aadba6f3482675a5374bcc1dcda83adfc",
+   "lcos_omegaL_0p680_post.csv": "ce0962f268cf3b3efbab140bd36ed35a0a3807e3ebf12f0084fb52e89fd15e0e",
+   "lcos_omegaL_0p680_summary.json": "183c01fe0edd5430ef620c51eb7edbae6f3ae23a764b229757c266f140fc5669",
+   "lcos_omegaL_0p690_chain.npy": "3dbfcf043153cce4185c3bbe16983c9622b191c06347ee76e3ef281597e2957c",
+   "lcos_omegaL_0p690_corner.png": "3bf8c36380bf16379081c7444b7e16954d2c0fb251703de3ee00e3b0d2e5189a",
+   "lcos_omegaL_0p690_post.csv": "0fff3afa894af84676a96ce2a25e7fb7d8f7fbd154efec52b3345c6b5d2274fb",
+   "lcos_omegaL_0p690_summary.json": "99b6c6bb004ca3e2eec15d5973fe057a510664d97527a122218a2f42efcd94e6",
+   "lcos_omegaL_0p700_chain.npy": "dfc13c45bcad2b8fe6345753f77c9f8b718cbe374ed56e427ff9a680f4b80a35",
+   "lcos_omegaL_0p700_corner.png": "3d401edafb458412f5877bd7694a61414d25802a530561c9ec03326c6ebad9bc",
+   "lcos_omegaL_0p700_post.csv": "c5449b804f4da34ae85429d42ac3fb6ff75eb59bdfe08a01963098d3bcb5ba4f",
+   "lcos_omegaL_0p700_summary.json": "ec2787cf1c438658096d3fcabe94cd1ddc6c9ca38f741a90308b04c142e742dd",
+   "lcos_omegaL_0p715_chain.npy": "0e68855942d389897f0a1167b1c40ca2d91248df2f80eb369649a5afea4294a5",
+   "lcos_omegaL_0p715_corner.png": "d4079a2f869315c8d508e40965063d1137181c836c359adfd37ca3f50cdf152c",
+   "lcos_omegaL_0p715_post.csv": "aeace816ce997d990513002c857fa2e3c4e1b4eee07c2ef91762843dc1409ef4",
+   "lcos_omegaL_0p715_summary.json": "b89e87ca049b1515252637cf626a3ccfaa4d464b396ad0badd6a2ba58811f1a7",
+   "lcos_post.csv": "04278fcd1d63588e54ec2ea4322409fbae34ed908ccf64a99ce87e30fd47698d",
+   "lcos_summary.json": "747a200d31eecd03e9b1524a5213103dbc290d67ff8e64e5945cca9accab8b7d"
+  },
+  "k": null,
+  "outputs": {
+   "omega_lambda_scan.csv": "794fc209fc2610cf78ea7764b710d9161cc92e301636afd2847a9700a1d307d4"
+  },
+  "seed": null
+ },
+ "prior_sensitivity": {
+  "argv": [
+   "prior_sensitivity.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcos_chain.npy": "65015a156b9441e2a33eb62ec90368bf1ba680e6aa71e21a2731445fae2b2b24",
+   "lcos_corner.png": "a8bbb142d9400cbb51bd3d7a9c807226f16d898bd8513ab83b2ff7cf90f0e607",
+   "lcos_post.csv": "04278fcd1d63588e54ec2ea4322409fbae34ed908ccf64a99ce87e30fd47698d",
+   "lcos_summary.json": "747a200d31eecd03e9b1524a5213103dbc290d67ff8e64e5945cca9accab8b7d"
+  },
+  "k": null,
+  "outputs": {
+   "prior_sensitivity.csv": "01b4245a361a6a630da0e3a0fa31454055fd0ef9378c3f6585ba8b79cd082501"
+  },
+  "seed": null
+ },
+ "rsd": {
+  "argv": [
+   "compute_rsd_chi2.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "growth_LCDM_Om0p315.csv": "922304ccc8a665391a3b7f0c3d26f8dd5fef4b81fc3ddc63e8f87ec3b2de72c4",
+   "growth_Lcos_s00p057.csv": "5c811012a905bce8d307c0951592eab1765b41b78d3a03ecf0b20a3b77eca084",
+   "growth_Lcos_s00p153.csv": "3acceaf3423f0f44278076521ac4edba40fb6eafdbfc2c3f50bb099187bdf6e7",
+   "lcos_chain.npy": "65015a156b9441e2a33eb62ec90368bf1ba680e6aa71e21a2731445fae2b2b24",
+   "lcos_corner.png": "a8bbb142d9400cbb51bd3d7a9c807226f16d898bd8513ab83b2ff7cf90f0e607",
+   "lcos_post.csv": "04278fcd1d63588e54ec2ea4322409fbae34ed908ccf64a99ce87e30fd47698d",
+   "lcos_summary.json": "747a200d31eecd03e9b1524a5213103dbc290d67ff8e64e5945cca9accab8b7d"
+  },
+  "k": null,
+  "outputs": {
+   "rsd_chi2.csv": "474f56d75f5efe9bf64b6cfbe9d14c007519f72c6de3cc951eae856531bca4b7",
+   "rsd_residuals.csv": "b9fe26d5e836b331eff9b6e2600d2380bb36809fc049538a128babf345acb004"
+  },
+  "seed": null
+ },
+ "template_bias": {
+  "argv": [
+   "template_bias.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {},
+  "k": null,
+  "outputs": {
+   "template_bias.csv": "825d785acdd2ecb277c20a2432b67704ffcafc482b4ea07ca8d273aba732cb0b",
+   "template_bias.pdf": "9ae2f466d41bee47191a91391a26b00a8b382f7c857a6093338e7bf77f08f587",
+   "template_bias.png": "b0114564d69be5b8bdc41ebdf8509e4070ae46299c2d794ed4e248bb709435f2"
+  },
+  "seed": null
+ },
+ "template_conditions": {
+  "argv": [
+   "template_conditions.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcos_chain.npy": "65015a156b9441e2a33eb62ec90368bf1ba680e6aa71e21a2731445fae2b2b24",
+   "lcos_corner.png": "a8bbb142d9400cbb51bd3d7a9c807226f16d898bd8513ab83b2ff7cf90f0e607",
+   "lcos_post.csv": "04278fcd1d63588e54ec2ea4322409fbae34ed908ccf64a99ce87e30fd47698d",
+   "lcos_summary.json": "747a200d31eecd03e9b1524a5213103dbc290d67ff8e64e5945cca9accab8b7d",
+   "threshold_scan.csv": "694ea6df864963beea9036b4c0596d1e24cdeb88a52fb16410a4007d97d93dfa",
+   "threshold_scan.pdf": "029078156f6dc91472947ad4a151e00c4805f9496af111073ed4dc5b2ec5f170",
+   "threshold_scan.png": "ddbb24a2f1869e3e95a868f4e9953098aa20aa6dbeaad2185d1d225db7fb3077"
+  },
+  "k": null,
+  "outputs": {
+   "template_conditions.csv": "75a0cb7aa8d3e93f6741791de2fffe8340f7f16e22a33a8be4e9f547ad7e0b17",
+   "template_conditions.pdf": "5f7fe7006fda0a14d53a58447d38798fc4c149a6701a1e4c33fe4e40352bb27e",
+   "template_conditions.png": "fb59b18adf75ae0c2a6473bf3da187b4eeacd330acba2f0fc0edbe4cf0d9bec1"
+  },
+  "seed": null
+ },
+ "threshold_scan": {
+  "argv": [
+   "threshold_scan.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcos_chain.npy": "65015a156b9441e2a33eb62ec90368bf1ba680e6aa71e21a2731445fae2b2b24",
+   "lcos_corner.png": "a8bbb142d9400cbb51bd3d7a9c807226f16d898bd8513ab83b2ff7cf90f0e607",
+   "lcos_post.csv": "04278fcd1d63588e54ec2ea4322409fbae34ed908ccf64a99ce87e30fd47698d",
+   "lcos_summary.json": "747a200d31eecd03e9b1524a5213103dbc290d67ff8e64e5945cca9accab8b7d"
+  },
+  "k": null,
+  "outputs": {
+   "threshold_scan.csv": "694ea6df864963beea9036b4c0596d1e24cdeb88a52fb16410a4007d97d93dfa",
+   "threshold_scan.pdf": "029078156f6dc91472947ad4a151e00c4805f9496af111073ed4dc5b2ec5f170",
+   "threshold_scan.png": "ddbb24a2f1869e3e95a868f4e9953098aa20aa6dbeaad2185d1d225db7fb3077"
+  },
+  "seed": null
+ },
+ "wcdm": {
+  "argv": [
+   "fit_wcdm.py"
+  ],
+  "env": {
+   "clean": true,
+   "commit": "7f2175a2b07fccf41c63f18059b90777570704cf",
+   "files": "3c5e9d407e93e262c53ea01c2fe9ed7a16fbf4d7f3937635e291ae1cf5b03ab0",
+   "pin": "265744f615c8384757ece4ead211b27329d950092c43aab258596d74d61d3fbc",
+   "versions": {
+    "emcee": "3.1.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "scipy": "1.13.1"
+   }
+  },
+  "inputs": {
+   "lcdm_chain.npy": "0fbba30477e5f4689557739a12d7bebedb3f9dec6d0a63129e3069fd3c476c1c",
+   "lcdm_corner.png": "09308b631125ab5fa6be2585e9699ca2810bf3c014044aac81f501a5acdb7295",
+   "lcdm_post.csv": "37d7fdf452ef6b01877786685270cef9f98723beb3798f3c35e890ed3dd19bbc",
+   "lcdm_summary.json": "927f6de96a1ce87c1ea52423b10f08e062e2e5086bb6e89b05edd1c011a5970f"
+  },
+  "k": 1,
+  "outputs": {
+   "wcdm_chain.npy": "9b9ca8185fb1007002da19e4ca81763b0fa98d3958562b47259aceadc1fb103d",
+   "wcdm_corner.png": "14b3a9a54a959eaf7cf358b46c7e2f9df8be4324d6e106071a0efef8d01a2a98",
+   "wcdm_post.csv": "e3da1e8e28211f057361f838d2873d89fe62623c40ea40f22c89f32df7baf19c",
+   "wcdm_summary.json": "d918b342e5e8a6ee6692a771b7a9cecbf92e73c95c2a1e7ea9bb27c051720e35"
+  },
+  "seed": 2026122021
+ }
+}

@@ -17,11 +17,12 @@ from scipy.linalg import cho_factor, cho_solve
 import matplotlib.pyplot as plt, corner
 
 from _summary import write_summary
+import sample
 
 # ---------------- CONFIG ----------------
-nwalkers, nsteps, burn = 32, 5000, 1000
+nwalkers, nsteps, burn = sample.steps(32, 5000, 1000)
 data_dir = "../data/"
-out_dir = "../results/"
+out_dir = sample.out("../results/")
 c = 299792.458
 N_data = 1714  # 1701 SN + 13 BAO
 
@@ -44,16 +45,20 @@ def _lcdm_baseline():
     except Exception:
         return HARDCODED
 LCDM_chi2_baseline = _lcdm_baseline()
+if __name__ == "__main__":   # with LCOS_* options set: the folder's own ΛCDM minimum, or stop
+    LCDM_chi2_baseline = sample.lcdm_baseline(out_dir, LCDM_chi2_baseline)
 
 # ---------------- DATA ----------------
 sn = pd.read_csv(data_dir+"pantheon_plus.csv")
 z_sn, m = sn.zHD.values, sn.m_b_corr.values
 C = np.load(data_dir+"pantheon_plus_cov.npy")
+z_sn, m, C, z_hel = sample.sn(z_sn, m, C, data_dir)
 cfac = cho_factor(C)
 
 bao = pd.read_csv(data_dir+"desi_dr2_bao.csv")
 Cbao = np.load(data_dir+"desi_dr2_bao_cov.npy")
 Cbao_inv = np.linalg.inv(Cbao)
+N_data = sample.n_data(N_data, len(z_sn), len(bao))
 
 # ---------------- MODEL ----------------
 zgrid = np.linspace(0, 2.5, 4000)
@@ -64,7 +69,7 @@ def E(z, Om, w):
 def sn_chi2(Om, w, MB):
     Ez = E(zgrid, Om, w)
     I = cumulative_trapezoid(1/Ez, zgrid, initial=0)
-    mu = 5*np.log10((1+z_sn)*(c/70)*np.interp(z_sn,zgrid,I))+25
+    mu = 5*np.log10((1+z_hel)*(c/70)*np.interp(z_sn,zgrid,I))+25
     d = m - MB - mu
     return float(d @ cho_solve(cfac, d))
 

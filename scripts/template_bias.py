@@ -4,7 +4,9 @@ Template bias demo (Fig. 1, Table in §4.2).
 Generates a noise-free Λcos BAO mock at s0 = 0.389 across the 7 DESI DR2
 effective redshifts, fits four w(z) parameterizations (CPL, BA, JBP, and
 a three-parameter polynomial) using DESI covariance weighting, and plots
-each recovered w(z) overlaid on the exact Λcos w_eff(z).
+each recovered w(z) overlaid on the exact Λcos w_eff(z). Ω_m and H0 r_d are
+held at the mock's values. BA is Barboza and Alcaniz's published form,
+w0 + wa z(1+z)/(1+z^2); v2.1.0 coded a different function under that name.
 
 Run:
     python scripts/template_bias.py
@@ -12,11 +14,14 @@ Outputs:
     results/template_bias.csv   best-fit parameters and chi^2 per parameterization
     results/template_bias.png   Fig. 1 (also saved as .pdf)
     results/template_bias.pdf
+    (in results/<LCOS_OUT>/ when that option is set)
 """
 
 import numpy as np, pandas as pd, matplotlib.pyplot as plt
 from scipy.integrate import cumulative_trapezoid
 from scipy.optimize import minimize
+
+import sample
 
 # ---------------- CONFIG ----------------
 s0 = 0.389
@@ -28,7 +33,7 @@ H0rd = H0 * rd       # 9914.54 km/s
 c = 299792.458
 
 data_dir = "../data/"
-out_dir = "../results/"
+out_dir = sample.out("../results/")
 
 # ---------------- DESI DR2 BAO ----------------
 bao = pd.read_csv(data_dir+"desi_dr2_bao.csv")
@@ -63,7 +68,7 @@ bao_mock = bao_obs(E_lcos(zgrid, s0))
 
 # ---------------- W(Z) PARAMETERIZATIONS ----------------
 def w_cpl(a, w0, wa):  return w0 + wa*(1-a)
-def w_ba(a, w0, wa):   return w0 + wa*a*(1-a)/(a**2 - 2*a + 2)
+def w_ba(a, w0, wa):   return w0 + wa*(1-a)/(a**2 + (1-a)**2)   # z(1+z)/(1+z^2)
 def w_jbp(a, w0, wa):  return w0 + wa*a*(1-a)
 def w_poly(a, w0, w1, w2): return w0 + w1*(1-a) + w2*(1-a)**2
 
@@ -94,15 +99,24 @@ for name, w_func, x0 in [
     fits.append((name, w_func, res.x, res.fun))
 
 # ---------------- TABLE ----------------
+def crossings(w_func, params, z_max=2.5, n=25001):
+    """Redshifts in (0, z_max] where w(z) crosses -1, from sign changes on a 1e-4 grid."""
+    z = np.linspace(0, z_max, n)
+    d = w_func(1/(1+z), *params) + 1
+    k = np.where(np.sign(d[1:])*np.sign(d[:-1]) < 0)[0]
+    return [float(z[i] - d[i]*(z[i+1] - z[i])/(d[i+1] - d[i])) for i in k]
+
 rows = []
-for name, _, p, chi2 in fits:
+for name, w_func, p, chi2 in fits:
+    zx = crossings(w_func, p)
     row = {
         "parameterization": name,
         "w0": p[0],
         "w1_or_wa": p[1] if len(p) >= 2 else np.nan,
         "w2": p[2] if len(p) == 3 else np.nan,
         "chi2": chi2,
-        "crosses_w=-1": "Yes" if p[0] < -1 else "No",
+        "crosses_w=-1": "Yes" if zx else "No",
+        "crossing_z": ";".join(f"{x:.4f}" for x in zx),
     }
     rows.append(row)
 

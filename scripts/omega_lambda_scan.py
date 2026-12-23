@@ -18,16 +18,19 @@ Output:
 import json
 import numpy as np, pandas as pd
 
+import sample
+
 OMEGA_VALUES = [0.680, 0.685, 0.690, 0.700, 0.715]
 
 # Read flat ΛCDM baseline chi2_min from its summary, with a hardcoded fallback.
 import os
-LCDM_PATH = "../results/lcdm_summary.json"
+LCDM_PATH = sample.path("../results/lcdm_summary.json")
 if os.path.exists(LCDM_PATH):
     with open(LCDM_PATH) as f:
         LCDM_chi2_baseline = json.load(f)["chi2"]["total"]
 else:
     LCDM_chi2_baseline = 1772.865
+LCDM_chi2_baseline = sample.lcdm_baseline(os.path.dirname(LCDM_PATH), LCDM_chi2_baseline)   # LCOS_* set: the folder's, or stop
 
 rows = []
 for OL in OMEGA_VALUES:
@@ -37,9 +40,10 @@ for OL in OMEGA_VALUES:
     else:
         suffix = "_omegaL_" + f"{OL:.3f}".replace(".", "p")
         label = f"{OL}"
-    path = f"../results/lcos{suffix}_summary.json"
+    path = sample.path(f"../results/lcos{suffix}_summary.json")
     with open(path) as f:
         s = json.load(f)
+    sample.matches(s, path)
     rows.append({
         "Omega_Lambda": OL,
         "label": label,
@@ -59,6 +63,6 @@ for OL in OMEGA_VALUES:
     })
 
 df = pd.DataFrame(rows)
-df.to_csv("../tables/omega_lambda_scan.csv", index=False)
+df.to_csv(sample.path("../tables/omega_lambda_scan.csv"), index=False)
 print(df.to_string(index=False))
 print(f"\nLCDM baseline chi2_total used: {LCDM_chi2_baseline:.4f}")

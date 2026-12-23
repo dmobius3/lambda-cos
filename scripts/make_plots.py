@@ -18,6 +18,8 @@ import numpy as np, pandas as pd, matplotlib.pyplot as plt, corner
 from scipy.integrate import cumulative_trapezoid
 from scipy.linalg import cho_factor, cho_solve
 
+import sample
+
 # ---------------- CONFIG ----------------
 ΩΛ = 0.685
 c = 299792.458
@@ -25,12 +27,13 @@ H0_ref = 70.0  # km/s/Mpc, used in distance modulus (degenerate with MB)
 nbins = 50
 
 data_dir = "../data/"
-results_dir = "../results/"
+results_dir = sample.out("../results/")
 
 # ---------------- DATA ----------------
 sn = pd.read_csv(data_dir+"pantheon_plus.csv")
 z_sn, m = sn.zHD.values, sn.m_b_corr.values
 C = np.load(data_dir+"pantheon_plus_cov.npy")
+z_sn, m, C, z_hel = sample.sn(z_sn, m, C, data_dir)
 cfac = cho_factor(C)
 
 # ---------------- POSTERIORS ----------------
@@ -52,7 +55,7 @@ def E_lcos(z, s0):
 
 def mu_model(Ez_grid, z_sn):
     I = cumulative_trapezoid(1/Ez_grid, zgrid, initial=0)
-    return 5*np.log10((1+z_sn)*(c/H0_ref)*np.interp(z_sn, zgrid, I)) + 25
+    return 5*np.log10((1+z_hel)*(c/H0_ref)*np.interp(z_sn, zgrid, I)) + 25
 
 def profiled_MB(mu):
     """Analytic MB profile: m_b - MB - mu = 0 at SN-weighted mean."""
@@ -96,7 +99,8 @@ fig = corner.corner(
     fill_contours=True,
     levels=(0.68, 0.95),
 )
-plt.savefig(results_dir+"lcos_corner.png", dpi=200)
+if not sample.active():   # with LCOS_* options set, lcos_corner.png is fit_lcos.py's alone
+    plt.savefig(results_dir+"lcos_corner.png", dpi=200)
 plt.savefig(results_dir+"lcos_corner.pdf")
 plt.close()
 
