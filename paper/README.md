@@ -6,6 +6,18 @@ LaTeX source for the paper
 
 `paper.tex` is the single source of truth: edit directly.
 
+## Corrections (2026-12-23)
+
+The manuscript here is v2.1.0's, unchanged. The code and records in this repository now correct it on these points.
+
+1. **The BA template (§IV.B, Fig. 1).** The code used w₀ + w_a a(1−a)/(a²−2a+2), and the table prints that function. Barboza and Alcaniz's form is w₀ + w_a (1−a)/(a²+(1−a)²). With it the row reads w₀ = −1.010, w_a = 0.455, χ² = 1.54, in place of w₀ = −1.223, w_a = 2.869, χ² = 12.82. It still crosses w = −1, at z = 0.02. The other rows stand. `../figures/fig1_template_bias_overlay.pdf` is redrawn; the copy in `figures/` here is the manuscript's.
+2. **The crossings depend on the matter density.** Every fit in §IV holds Ω_m at the input's 0.315. With Ω_m fitted, none of CPL, BA and JBP crosses w = −1, at any s₀ tried between 0.01 and 0.40 (`results/standard_sample/template_conditions.csv`, `analysis/records/template_fits.csv`). The statement that the bias "operates at any s₀ > 0" holds for fits with the density held.
+3. **The shift parameter (§V.E).** The fits built R from Ω_m. The (1+z)³ coefficient of this model is α = Ω_m/(1 − s₀²), and R built from it changes the four-parameter fit's Ω_Λ from 0.696 to 0.701 and lets s₀ reach 0.32 (95%) instead of 0.07. The minimum χ² values and their differences stand. The chains the section quotes are `results/lcos_cmb_bareR_*` and `results/lcos_cmb_freeOL_bareR_*`.
+4. **The falsification table (§VI).** These fits came after the criteria were published (v1.2.0, 7 May 2026). The first criterion excludes a positive (1+z) coefficient. With Ω_Λ free, supernovae and BAO give a positive one at 2.09σ (z > 0.01) and 3.63σ (full file); with Ω_Λ = 0.685 held, at 1.55σ and 0.92σ. The second criterion has to name the density it subtracts when Ω_Λ is fitted. With 1 − Ω_Λ of the fit, it is the same test of sign and gives the same answer. With 0.315, w_eff < −1 means that what is left is positive and falls with redshift. Supernovae and BAO show the fall at up to 1.98σ (z > 0.01) and 1.80σ (full file) within the BAO range, and pass 2σ beyond it, at z = 2.4 and 2.8. The criteria themselves are unchanged.
+5. **Growth (§VI.C).** The comparison holds σ_8 fixed today. With the amplitude set early, by the CMB, the result depends on whether all of α clusters or only Ω_m does (`analysis/growth_fits.py`).
+6. **Two sources (§I, §VII).** The manuscript credits Linder and Huterer (2005) with demonstrating a CPL bias, and Shafieloo, Sahni and Starobinsky (2009) with showing spurious phantom crossings. Neither paper shows that.
+7. **One reference.** Barboza and Alcaniz (2008) is Phys. Lett. B 666, 415–419.
+
 ## Build
 
 ```bash

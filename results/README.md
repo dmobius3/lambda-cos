@@ -1,0 +1,8 @@
+# results/
+
+- **The files at this level** are the full-file fits: all 1701 Pantheon+ light curves, zHD in the distance prefactor. The manuscript in `../paper/` quotes them, with two exceptions, listed in `../paper/README.md`: `template_bias.*` has the published BA form, and `lcos_cmb_*` and `lcos_cmb_freeOL_*` build the shift parameter from α. The chains the manuscript quotes for those two fits are the `_bareR` files. The two α chains were run with `LCOS_SEED` 2026122301 and 2026122302 and `LCOS_STEPS_SCALE=2`; their posterior samples are the chain past step 2000.
+- **`standard_sample/`** holds the production records of `../scripts/run_standard_sample.py`: Pantheon+ at z > 0.01 with the heliocentric redshift in the prefactor. `provenance.json` has the seed, inputs, code hash and library versions of every job, and the SHA-256 of every file it wrote. Two kinds of file are left out for their size: the posterior samples as CSV, which repeat the chains, and the eight chains run for more than 5000 steps.
+- **`standard_sample_thinned/`** holds those eight chains with one step in k kept, so that every chain here has 5000 steps, 1000 of them burn-in. The limits in the summaries come from the full chains.
+- **`corrected_input/`** holds the four registered tests rerun on DESI's released BAO files.
+
+`../analysis/check_records.py` checks `standard_sample/` and the thinned chains against the hashes and the summaries. `run_standard_sample.py --rerun all` remakes the full files from their seeds, byte for byte on the recorded library stack (Python 3.9.6, numpy 2.0.2, scipy 1.13.1, emcee 3.1.6).
