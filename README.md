@@ -1,40 +1,28 @@
-# Λcos: Apparent Phantom Crossing as Template Bias
+# Λcos: a sine-clock deformation of ΛCDM
 
-Code and data for the paper:
+Code, data and source for the paper:
 
-**B. Shatto, "Apparent Phantom Crossing as Template Bias: A Bounded-Clock Deformation of ΛCDM" (2026).**
+**B. Shatto, "A Sine-Clock Deformation of ΛCDM and the Sign of Its (1+z) Term" (2026).**
 
-This repository contains the analysis pipeline, figure-generation scripts, and the LaTeX source for the paper itself (under [`paper/`](paper/)). The manuscript is v2.1.0's; [`paper/README.md`](paper/README.md) lists the points where the code and records here correct it.
+The [PDF](paper/paper.pdf) and its source are in [`paper/`](paper/), whose README lists the record behind each table.
 
----
-
-## Overview
-
-The Λcos model is a one-parameter deformation of the fiducial flat ΛCDM expansion history using a bounded auxiliary variable. It yields
-
-$$\frac{H^2(z)}{H_0^2} = \alpha\,(1+z)^3 \;-\; \beta\,(1+z) \;+\; \Omega_\Lambda$$
-
-with $\alpha$, $\beta$ determined by $s_0$ and a fixed reference $\Omega_\Lambda$. Under the fiducial-matter diagnostic split, the effective residual satisfies $w_\mathrm{eff}(z) > -1$.
-
-Reproducible results in this repository:
-
-- **Joint Pantheon+ + DESI DR2 BAO fit** for ΛCDM, Λcos, and wCDM (§V.B, §V.G)
-- **Template-bias mock fits** across CPL, BA, JBP, and a three-parameter polynomial, with the matter density held at the mock's value (§IV.B)
-- **CPL threshold scan** across $s_0 \in [0.01, 0.40]$ (§IV.C)
-- **Prior sensitivity** for Λcos under flat, $s_0^2$, and $\log_{10}(s_0)$ priors (§V.C)
-- **Ω_Λ sensitivity scan** across 0.680–0.715 (§V.D)
-- **CMB distance priors** for flat ΛCDM, non-flat ΛCDM, Λcos at fixed Ω_Λ, and Λcos with Ω_Λ free (§V.E)
-- **Savage-Dickey Bayes factor** at the $s_0$ prior boundary (§V.E)
-- **Clock exponent comparison** for Models A, B, C, D (Appendix A)
-- **Linear growth comparison** against DESI DR1 ShapeFit+BAO $f\sigma_{s8}$ at six tracer effective redshifts (§VI.C)
-- **Figure generation** for Figs. 1–6
-- **The standard-sample analysis**: DESI's own Pantheon+ sample, the (1+z) term with either sign, growth, and templates with the density fitted (section below)
+The paper replaces an earlier manuscript, "Apparent Phantom Crossing as Template Bias: A Bounded-Clock Deformation of ΛCDM", which versions v1.2.0 to v2.2.0 of this repository hold ([source and PDF](https://github.com/dmobius3/lambda-cos/tree/v2.2.0/paper), [corrections to it](https://github.com/dmobius3/lambda-cos/blob/v2.2.0/paper/README.md)). Its scripts and results are still here. **Section numbers in this README and in the scripts (§V.B or §5.2), Appendix A and Figs. 1–6 are the earlier manuscript's**, unless the text says "of the paper".
 
 ---
 
-## The standard-sample analysis
+## The model
 
-The results above belong to the manuscript in [`paper/`](paper/) and use the full Pantheon+ file. A second set uses the sample in DESI's own Pantheon+ likelihood: the 1590 light curves at z > 0.01, with the heliocentric redshift in the distance prefactor, and the same 13 DESI DR2 BAO distances. It also fits the (1+z) term with either sign, adds growth, and refits the templates with the matter density free.
+Λcos is a one-parameter deformation of flat ΛCDM:
+
+$$\frac{H^2(z)}{H_0^2} = \alpha\,(1+z)^3 \;-\; \beta\,(1+z) \;+\; \Omega_\Lambda, \qquad \alpha = \frac{1-\Omega_\Lambda}{1-s_0^2}, \quad \beta = \alpha\,s_0^2$$
+
+With s₀ = 0 it is flat ΛCDM. The (1+z) term is never positive, so its sign is something the data can count against the model.
+
+---
+
+## The paper's results
+
+The paper uses the sample in DESI's own Pantheon+ likelihood: the 1590 light curves at z > 0.01, with the heliocentric redshift in the distance prefactor, and the 13 DESI DR2 BAO distances. The full file, all 1701 light curves, is fitted beside it.
 
 Λcos needs a (1+z) coefficient B = −β ≤ 0. Fitted with either sign:
 
@@ -47,12 +35,14 @@ The results above belong to the manuscript in [`paper/`](paper/) and use the ful
 | 95% limit on s₀ for Λcos, Ω_Λ = 0.685 held | 0.153 | 0.171 |
 | 95% limit on s₀ for Λcos, Ω_Λ free | 0.42 | 0.35 |
 
-Every B here has the sign Λcos excludes. The lean is largest with Ω_Λ free and no CMB, where it grows when the supernovae below z = 0.01 are kept. With Ω_Λ free and z > 0.01, two other combinations have the allowed sign, neither past 1.2σ: BAO with the CMB priors when R is built from α = Ω_m/(1 − s₀²), −0.054 (1.11σ), and supernovae with the CMB priors when R is built from Ω_m, −0.003 (0.75σ). BAO with the CMB priors has the excluded sign when R is built from Ω_m, +0.004 (2.15σ). On the full file, supernovae with the CMB priors and no BAO give +0.121 (2.53σ) with R built from α and −0.010 (2.26σ) with R built from Ω_m. [`sign_by_data.json`](analysis/records/sign_by_data.json) has the nine at z > 0.01. Each σ is the square root of the change in χ² against B = 0. The fits in both columns use the heliocentric prefactor, except for the limit 0.171, which is the manuscript's own and has zHD throughout.
+Every B here has the sign Λcos excludes. The lean is largest with Ω_Λ free and no CMB, where it grows when the supernovae below z = 0.01 are kept. With Ω_Λ free and z > 0.01, two other combinations have the allowed sign, neither past 1.2σ: BAO with the CMB priors when R is built from α = Ω_m/(1 − s₀²), −0.054 (1.11σ), and supernovae with the CMB priors when R is built from Ω_m, −0.003 (0.75σ). BAO with the CMB priors has the excluded sign when R is built from Ω_m, +0.004 (2.15σ). On the full file, supernovae with the CMB priors and no BAO give +0.121 (2.53σ) with R built from α and −0.010 (2.26σ) with R built from Ω_m. [`criteria_grid.json`](analysis/records/criteria_grid.json) has all 15 combinations. Each σ is the square root of the change in χ² against B = 0. The fits in both columns use the heliocentric prefactor, except for the limit 0.171, which is the earlier manuscript's and has zHD throughout.
 
-The template crossings of §IV need the matter density held at the input's 0.315. With the density fitted, none of CPL, BA and JBP crosses w = −1, at any s₀ tried between 0.01 and 0.40.
+**The published criteria.** The earlier manuscript said what would falsify the model, first in v1.2.0 (7 May 2026). [`criteria_grid.py`](analysis/criteria_grid.py) reads those criteria on every combination of the data, which is Table 5 of the paper.
 
-- [`results/standard_sample/`](results/standard_sample/): the production records of `scripts/run_standard_sample.py`, 28 jobs with their seeds, inputs and SHA-256 hashes in `provenance.json`. [`results/README.md`](results/README.md) says what was left out for size.
+**Templates.** Fitted to the supernova and BAO distances of Λcos at s₀ = 0.153, CPL, BA and JBP all cross w = −1 when the matter density is held at the input's 0.315. With the density fitted none does, at any s₀ tried between 0.01 and 0.40. With the CMB distance priors of the same history added and the density still fitted, none crosses if R is built from α. If R is built from Ω_m, all three cross, at every s₀ tried up to 0.153 ([`template_cmb.json`](analysis/records/template_cmb.json)).
+
 - [`analysis/`](analysis/): the fits that are not chains, each script with its record. [`analysis/README.md`](analysis/README.md) lists them.
+- [`results/standard_sample/`](results/standard_sample/): the production records of `scripts/run_standard_sample.py`, 28 jobs with their seeds, inputs and SHA-256 hashes in `provenance.json`. [`results/README.md`](results/README.md) says what was left out for size.
 
 ```bash
 cd analysis
@@ -65,9 +55,26 @@ python run_standard_sample.py --rerun all    # reruns the 28 production jobs (ho
 
 ---
 
+## The earlier manuscript's results
+
+These use the full Pantheon+ file, with zHD in the distance prefactor.
+
+- **Joint Pantheon+ + DESI DR2 BAO fit** for ΛCDM, Λcos, and wCDM (§V.B, §V.G)
+- **Template-bias mock fits** across CPL, BA, JBP, and a three-parameter polynomial, with the matter density held at the mock's value (§IV.B)
+- **CPL threshold scan** across $s_0 \in [0.01, 0.40]$ (§IV.C)
+- **Prior sensitivity** for Λcos under flat, $s_0^2$, and $\log_{10}(s_0)$ priors (§V.C)
+- **Ω_Λ sensitivity scan** across 0.680–0.715 (§V.D)
+- **CMB distance priors** for flat ΛCDM, non-flat ΛCDM, Λcos at fixed Ω_Λ, and Λcos with Ω_Λ free (§V.E)
+- **Savage-Dickey Bayes factor** at the $s_0$ prior boundary (§V.E)
+- **Clock exponent comparison** for Models A, B, C, D (Appendix A)
+- **Linear growth comparison** against DESI DR1 ShapeFit+BAO $f\sigma_{s8}$ at six tracer effective redshifts (§VI.C)
+- **Figure generation** for Figs. 1–6
+
+---
+
 ## Follow-up note: the γ-CDM diagnostic check
 
-[`paper2/gamma_cdm_note.tex`](paper2/gamma_cdm_note.tex) ([compiled PDF](paper2/gamma_cdm_note.pdf)) is a short, standalone two-page note, **"A Diagnostic Check on a One-Parameter Matter-Exponent Deformation of ΛCDM."** It is not a revision of the paper above and does not depend on it: a separate one-parameter deformation,
+[`paper2/gamma_cdm_note.tex`](paper2/gamma_cdm_note.tex) ([compiled PDF](paper2/gamma_cdm_note.pdf)) is a short, standalone two-page note, **"A Diagnostic Check on a One-Parameter Matter-Exponent Deformation of ΛCDM."** It is not a revision of either paper above and does not depend on them: it studies a separate one-parameter deformation,
 
 $$\frac{H^2(z)}{H_0^2} = \Omega_m\,(1+z)^\gamma + \Omega_\Lambda, \qquad \gamma = 3 \text{ recovers } \Lambda\text{CDM},$$
 
@@ -87,15 +94,14 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 
 ```bibtex
 @article{Shatto2026Lambdacos,
-  title  = {Apparent Phantom Crossing as Template Bias: A Bounded-Clock
-            Deformation of ΛCDM},
+  title  = {A Sine-Clock Deformation of ΛCDM and the Sign of Its (1+z) Term},
   author = {Shatto, B.},
   year   = {2026}
 }
 
 @misc{ShattoLambdacosCode2026,
   author = {Shatto, B.},
-  title  = {Λcos: Code and Data for "Apparent Phantom Crossing as Template Bias"},
+  title  = {Λcos: Code and Data for "A Sine-Clock Deformation of ΛCDM and the Sign of Its (1+z) Term"},
   year   = {2026},
   doi    = {10.5281/zenodo.19798852}
 }
@@ -152,9 +158,10 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 │   ├── fit_clock_asymmetry.py                 Continuous clock-asymmetry (ε) fit, two tiers (paper2 precursor)
 │   ├── diagnose_clock_asymmetry.py            Post-run diagnostics for the ε fit (audit, Ω_Λ-free scan, SN/BAO split)
 │   └── gamma_gate.py                          γ-CDM gate: fits, evidence, and threshold scan for paper2
-├── analysis/                                  Fits that are not chains: the sign of the (1+z) term, limits, growth, templates
+├── analysis/                                  Fits that are not chains: the sign of the (1+z) term, the published criteria, limits, growth, templates
 │   ├── run_all.py, check_records.py           Rerun and compare; check the production records
 │   ├── records/                               What each script wrote
+│   ├── make_figure_sign.py, figures/          Figure 1 of the paper
 │   └── standard_library/                      The main fits again, in separate code that needs no packages
 ├── results/                                   MCMC chains, post-burn samples, summaries, generated figures
 │   ├── README.md                              What each part of this folder is
@@ -199,19 +206,17 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 │   ├── fig4_hubble_residuals.pdf              §V.B: Pantheon+ binned residuals for ΛCDM and Λcos
 │   ├── fig5_fsigma8.pdf                       §VI.C: fσ_8(z) trajectories + DESI DR1 FS data
 │   └── fig6_omegam_z.pdf                      §VI.C: Ω_m(z) diagnostic out to z = 3
-├── paper/                                     LaTeX source for the manuscript
-│   ├── paper.tex                              REVTeX 4.2 single-source LaTeX (preamble + body + bibliography)
-│   ├── references.bib                         23 entries
-│   ├── figures/                               Self-contained copies of ../figures/*.pdf
-│   ├── paper.pdf                              Compiled output (single-column, JCAP submission format)
-│   ├── Makefile                               Build pipeline (pdflatex + bibtex + pdflatex × 2)
-│   └── README.md                              Build instructions
+├── paper/                                     The paper
+│   ├── paper.tex, paper.pdf                   amsart source, with the bibliography inside, and the compiled PDF
+│   ├── figures/fig_sign.pdf                   Copy of analysis/figures/fig_sign.pdf
+│   ├── Makefile                               Build pipeline (pdflatex × 3)
+│   └── README.md                              The record behind each table; where the earlier manuscript is
 └── paper2/                                    LaTeX source for the follow-up diagnostic note
     ├── gamma_cdm_note.tex                     REVTeX 4.2 two-page note (see "Follow-up note" above)
     └── gamma_cdm_note.pdf                     Compiled output
 ```
 
-`figures/` holds the paper-facing PDFs at their published filenames. They are stable copies of the corresponding script outputs in `results/`.
+`figures/` holds the earlier manuscript's figures at their published filenames. They are stable copies of the corresponding script outputs in `results/`.
 
 ---
 
@@ -243,9 +248,9 @@ Total install footprint about 200 MB. The primary SN+BAO MCMC fit takes roughly 
 
 ---
 
-## Quickstart: reproducing the primary fit
+## Quickstart: reproducing the earlier manuscript's main fit
 
-The headline result is the joint Pantheon+ + DESI DR2 BAO Λcos fit (§V.B). All scripts are written to be run from the `scripts/` directory and resolve paths via `../data/` and `../results/`.
+The paper's own fits are the jobs of `run_standard_sample.py`, above. The earlier manuscript's main fit is the joint Pantheon+ + DESI DR2 BAO Λcos fit (§V.B). All scripts are written to be run from the `scripts/` directory and resolve paths via `../data/` and `../results/`.
 
 ```bash
 cd scripts
@@ -288,7 +293,7 @@ wCDM:    Ω_m       ≈ 0.297
 
 ---
 
-## Reproducing each figure
+## Reproducing the earlier manuscript's figures
 
 ```bash
 cd scripts
@@ -314,7 +319,7 @@ python make_growth_figures.py
 # -> results/fig6_omegam_z.{png,pdf} (Fig. 6)
 ```
 
-The paper-facing PDFs in `figures/` (`fig1_template_bias_overlay.pdf`, `fig2_threshold_scan.pdf`, `fig3_lcos_corner.pdf`, `fig4_hubble_residuals.pdf`, `fig5_fsigma8.pdf`, `fig6_omegam_z.pdf`) are stable copies of the corresponding `results/` outputs renamed to match the in-paper figure numbers.
+The PDFs in `figures/` (`fig1_template_bias_overlay.pdf`, `fig2_threshold_scan.pdf`, `fig3_lcos_corner.pdf`, `fig4_hubble_residuals.pdf`, `fig5_fsigma8.pdf`, `fig6_omegam_z.pdf`) are stable copies of the corresponding `results/` outputs renamed to match that manuscript's figure numbers.
 
 ---
 
@@ -327,7 +332,7 @@ python threshold_scan.py
 
 Iterates CPL fits across $s_0 \in [0.01, 0.40]$ in steps of $0.01$, recording $(w_0, w_a, \chi^2)$ at each value to `results/threshold_scan.csv` and producing Fig. 2.
 
-The single-$s_0$ mock comparison across all four parameterizations (Table in §IV.B) is produced separately by `template_bias.py`, which writes `results/template_bias.csv` and Fig. 1. BA is Barboza and Alcaniz's published form, w₀ + w_a z(1+z)/(1+z²); up to v2.1.0 the script coded a different function under that name, and the manuscript's BA row has that function's numbers.
+The single-$s_0$ mock comparison across all four parameterizations (Table in §IV.B) is produced separately by `template_bias.py`, which writes `results/template_bias.csv` and Fig. 1. BA is Barboza and Alcaniz's published form, w₀ + w_a z(1+z)/(1+z²); up to v2.1.0 the script coded a different function under that name, and the earlier manuscript's BA row has that function's numbers.
 
 ---
 
@@ -374,7 +379,7 @@ python fit_lcdm_cmb.py                       # Flat ΛCDM + CMB priors  (3 param
 python fit_lcdm_cmb.py --non_flat            # Non-flat ΛCDM + CMB     (4 params, Ω_k = 1 - Ω_m - Ω_Λ - Ω_r)
 python fit_lcos_cmb.py                       # Λcos at Ω_Λ = 0.685 + CMB priors (3 params)
 python fit_lcos_cmb.py --free_omega_lambda   # Λcos with Ω_Λ free + CMB priors  (4 params)
-python fit_lcos_cmb.py --bare_R              # either Λcos fit with R built from Ω_m, as the manuscript has it
+python fit_lcos_cmb.py --bare_R              # either Λcos fit with R built from Ω_m, as the earlier manuscript has it
 python cmb_prior_calibration.py              # the two 4-parameter fits under each calibration of the priors (after both)
 ```
 
@@ -395,7 +400,7 @@ R   = sqrt(Ω_m) * S_k(∫₀^z* dz/E(z)),  with α = Ω_m/(1 - s₀²) in place
 
 with z* = 1090 and Ω_r = 9.15 × 10⁻⁵ included in E(z) for the high-z integral. r_drag / r* = 147.05 / 144.39 is Planck 2018's base-ΛCDM ratio (TT,TE,EE+lowE), so the test assumes base-ΛCDM physics before recombination. S_k is the transverse comoving distance (sinh or sin of √|Ω_k| times the integral, over √|Ω_k|; the integral itself when flat), which non-flat ΛCDM also uses for its SN and BAO distances. R and ℓ_A enter as correlated Gaussians (correlation 0.46, Chen, Huang & Wang Table 1), and the z* integral runs on 6000 points uniform in ln(1+z).
 
-In R's definition one density is both the prefactor and the (1+z)³ coefficient inside the integral, and in Λcos that coefficient is α. The manuscript and the code up to v2.1.0 used Ω_m in the prefactor. The best fits do not move, because they sit at the floor of s₀. The limits can. On the full file, with Ω_Λ = 0.685 held, s₀ < 0.080 (Ω_m in R: 0.072). With Ω_Λ free, s₀ < 0.32 (Ω_m in R: 0.07) and Ω_Λ = 0.701 (Ω_m in R: 0.696). With Ω_Λ free, R and ℓ_A fix α and leave s₀ and Ω_Λ to trade against each other, so the choice matters most there. Building R from α takes α to be the matter density that the CMB measures. That is an assumption: the priors come from ΛCDM fits and do not test it for Λcos. `--bare_R` keeps the other reading, Ω_m.
+In R's definition one density is both the prefactor and the (1+z)³ coefficient inside the integral, and in Λcos that coefficient is α. The earlier manuscript and the code up to v2.1.0 used Ω_m in the prefactor. The best fits do not move, because they sit at the floor of s₀. The limits can. On the full file, with Ω_Λ = 0.685 held, s₀ < 0.080 (Ω_m in R: 0.072). With Ω_Λ free, s₀ < 0.32 (Ω_m in R: 0.07) and Ω_Λ = 0.701 (Ω_m in R: 0.696). With Ω_Λ free, R and ℓ_A fix α and leave s₀ and Ω_Λ to trade against each other, so the choice matters most there. Building R from α takes α to be the matter density that the CMB measures. That is an assumption: the priors come from ΛCDM fits and do not test it for Λcos. `--bare_R` keeps the other reading, Ω_m.
 
 ---
 
