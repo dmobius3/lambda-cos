@@ -80,7 +80,7 @@ $$\frac{H^2(z)}{H_0^2} = \Omega_m\,(1+z)^\gamma + \Omega_\Lambda, \qquad \gamma 
 
 used purely as a diagnostic for how much of the DESI-era preference for dynamical dark energy is driven by the very-low-redshift supernova sample.
 
-On the full Pantheon+ + DESI DR2 BAO vector the deformation prefers $\gamma < 3$ at $\Delta\chi^2 \approx -8.75$. The standard $z > 0.01$ cosmology cut (removing 111 low-$z$ SNe on the usual peculiar-velocity/calibration grounds) reduces this to $\Delta\chi^2 \approx -2.97$, and a $z > 0.1$ stress cut to $-1.89$; a Savage-Dickey comparison favors ΛCDM under both a narrow and a wide prior on $\gamma$. Conclusion: the large apparent preference is substantially a property of the very-low-redshift supernova sample, not evidence for this or any nonstandard late-time expansion history. The note is offered as a small independent data point for the low-redshift supernova-systematics discussion, not as a candidate cosmology.
+On the full Pantheon+ + DESI DR2 BAO vector the deformation prefers $\gamma < 3$ at $\Delta\chi^2 \approx -8.75$. The standard $z > 0.01$ cosmology cut (removing 111 low-redshift SNe on the usual peculiar-velocity/calibration grounds) reduces this to $\Delta\chi^2 \approx -2.97$, and a $z > 0.1$ stress cut to $-1.89$; a Savage-Dickey comparison favors ΛCDM under both a narrow and a wide prior on $\gamma$. Conclusion: the large apparent preference is substantially a property of the very-low-redshift supernova sample, not evidence for this or any nonstandard late-time expansion history. The note is offered as a small independent data point for the low-redshift supernova-systematics discussion, not as a candidate cosmology.
 
 **Note (2026-12-19).** The DESI DR2 BAO files used above were replaced by DESI's released DR2 Gaussian likelihood (`data/desi_dr2_bao_provenance.json`). The γ gate's instrument, rerun on the corrected files, gives Δχ² ≈ −9.36 on the full vector, −3.21 under the z > 0.01 cut and −2.04 under the z > 0.1 cut. The Savage-Dickey comparison still favors ΛCDM under both priors, and each gate's pass or fail is unchanged. The registered result above stands as registered; the corrected-input record is in [`results/corrected_input/gamma_gate/`](results/corrected_input/gamma_gate/).
 
@@ -332,7 +332,7 @@ python threshold_scan.py
 
 Iterates CPL fits across $s_0 \in [0.01, 0.40]$ in steps of $0.01$, recording $(w_0, w_a, \chi^2)$ at each value to `results/threshold_scan.csv` and producing Fig. 2.
 
-The single-$s_0$ mock comparison across all four parameterizations (Table in §IV.B) is produced separately by `template_bias.py`, which writes `results/template_bias.csv` and Fig. 1. BA is Barboza and Alcaniz's published form, w₀ + w_a z(1+z)/(1+z²); up to v2.1.0 the script coded a different function under that name, and the earlier manuscript's BA row has that function's numbers.
+The mock comparison at a single s₀, across all four parameterizations (Table in §IV.B), is produced separately by `template_bias.py`, which writes `results/template_bias.csv` and Fig. 1. BA is Barboza and Alcaniz's published form, w₀ + w_a z(1+z)/(1+z²); up to v2.1.0 the script coded a different function under that name, and the earlier manuscript's BA row has that function's numbers.
 
 ---
 
