@@ -2,7 +2,7 @@
 
 Code, data and source for the paper:
 
-**B. Shatto, "A Sine-Clock Deformation of ΛCDM and the Sign of Its (1+z) Term" (2026).**
+**B. Shatto, "A Sine-Clock Deformation of ΛCDM and the Sign of Its (1+z) Term" (2026).** [SSRN 7859883](https://ssrn.com/abstract=7859883)
 
 The [PDF](paper/paper.pdf) and its source are in [`paper/`](paper/), whose README lists the record behind each table.
 
@@ -94,9 +94,11 @@ If you use this code or data, please cite the paper and the Zenodo archive of th
 
 ```bibtex
 @article{Shatto2026Lambdacos,
-  title  = {A Sine-Clock Deformation of ΛCDM and the Sign of Its (1+z) Term},
-  author = {Shatto, B.},
-  year   = {2026}
+  title   = {A Sine-Clock Deformation of ΛCDM and the Sign of Its (1+z) Term},
+  author  = {Shatto, B.},
+  journal = {SSRN},
+  year    = {2026},
+  url     = {https://ssrn.com/abstract=7859883}
 }
 
 @misc{ShattoLambdacosCode2026,

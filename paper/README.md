@@ -2,7 +2,7 @@
 
 Source and PDF of
 
-> **B. Shatto, "A Sine-Clock Deformation of ΛCDM and the Sign of Its (1+z) Term" (2026).**
+> **B. Shatto, "A Sine-Clock Deformation of ΛCDM and the Sign of Its (1+z) Term" (2026).** [SSRN 7859883](https://ssrn.com/abstract=7859883)
 
 `make` builds `paper.pdf` with pdflatex, run three times. The class is `amsart`, and the bibliography is inside `paper.tex`.
 
